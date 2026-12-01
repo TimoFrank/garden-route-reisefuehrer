@@ -1,0 +1,212 @@
+window.GUIDE_STOPS = [
+  {
+    id: 'kapstadt',
+    name: 'Kapstadt',
+    region: 'Westkap',
+    photo: 'kapstadt-stadt',
+    alt: 'Kapstadt am Fuß des Tafelbergs',
+    summary: 'Vom Stadtzentrum auf den Tafelberg und durch die Baumkronen von Kirstenbosch.',
+    detail: 'Ein klarer Tag eignet sich für die Aussicht vom Tafelberg. Unterhalb des Berges führt in Kirstenbosch ein geschwungener Steg zwischen den Baumkronen hindurch. Beides lässt sich je nach Wind und Sicht auf verschiedene Tage verteilen.',
+    category: 'Stadt',
+    activities: [
+      {
+        title: 'Mit der Seilbahn auf den Tafelberg',
+        detail: 'Vor der Fahrt zur Talstation lohnt sich ein Blick auf den Betriebsstatus. Starker Wind kann den Betrieb unterbrechen. Die Uhrzeit der letzten Talfahrt steht auf der Seite der Seilbahn.',
+        url: 'https://www.tablemountain.net/plan-your-visit/operating-hours/',
+        label: 'Table Mountain Aerial Cableway'
+      },
+      {
+        title: 'Zwischen den Baumkronen von Kirstenbosch',
+        detail: 'Der Boomslang ist ein Fußgängersteg im botanischen Garten. Auf seinen breiteren Abschnitten öffnet sich der Blick über die Baumkronen auf die Berge.',
+        url: 'https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/',
+        label: 'Kirstenbosch Botanical Garden'
+      },
+      {
+        title: 'Kapstadt aus der Luft sehen',
+        detail: 'Bei einem Tandemflug kommen Signal Hill und Lion’s Head als Startplätze infrage. Welcher Hang sich eignet, richtet sich nach dem Wind.',
+        url: 'https://www.paraglide.co.za/bookings/',
+        label: 'Cape Town Tandem Paragliding'
+      }
+    ]
+  },
+  {
+    id: 'simons-town',
+    name: 'Simon’s Town',
+    region: 'Kaphalbinsel',
+    photo: 'simons-town',
+    alt: 'Brillenpinguine an der Küste bei Simon’s Town',
+    summary: 'Pinguine bei Boulders und Tauchgänge in den Kelpwäldern der False Bay.',
+    detail: 'Südlich von Kapstadt erreicht die Route die False Bay. An Land führen Holzstege bis zur Pinguinkolonie. Unter Wasser wechseln sich Kelpwälder und Riffe ab. Von Simon’s Town führt die Küstenroute weiter zum Cape Point.',
+    category: 'Küste',
+    activities: [
+      {
+        title: 'Die Pinguine von Boulders',
+        detail: 'Von den Holzstegen bei Foxy Beach lassen sich die Brillenpinguine am Ufer beobachten. Die Parkverwaltung informiert über Zugang und Öffnungszeiten.',
+        url: 'https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony',
+        label: 'SANParks'
+      },
+      {
+        title: 'Vom Ufer in die False Bay tauchen',
+        detail: 'Bei geführten Ufertauchgängen wählt die Tauchbasis den Einstieg nach Seegang und Sicht. In der Bucht gehören Kelpwälder zu den möglichen Tauchplätzen.',
+        url: 'https://piscesdivers.co.za/guided-shore-dives/',
+        label: 'Pisces Divers'
+      },
+      {
+        title: 'Zum alten Leuchtturm am Cape Point',
+        detail: 'Der Weg steigt zum Aussichtspunkt am alten Leuchtturm an. Auf einem Teil des Anstiegs fährt die Standseilbahn Flying Dutchman.',
+        url: 'https://capepoint.co.za/',
+        label: 'Cape Point'
+      }
+    ]
+  },
+  {
+    id: 'pearly-beach',
+    name: 'Pearly Beach',
+    region: 'Overberg',
+    photo: 'pearly-beach',
+    alt: 'Abendlicht über dem Strand von Pearly Beach',
+    summary: 'Dünen, langer Sandstrand und die Küstenhöhlen bei De Kelders.',
+    detail: 'Bei Pearly Beach führt ein Ritt durch die Dünen bis ans Meer. Weiter westlich zeigt sich die Küste von einer anderen Seite. Bei De Kelders liegen Felsstufen und die Klipgat Cave über der Walker Bay.',
+    category: 'Küste',
+    activities: [
+      {
+        title: 'Durch die Dünen zum Strand reiten',
+        detail: 'Die geführte Reittour erreicht den Strand über die Dünen. Wie nah die Pferde ans Wasser kommen, hängt von Brandung und Gezeiten ab.',
+        url: 'https://pbhorsetrails.co.za/trails/#premium-beach-trail',
+        label: 'Pearly Beach Horse Trails'
+      },
+      {
+        title: 'Die Klipgat Cave erkunden',
+        detail: 'Im Walker Bay Nature Reserve führt ein Holzsteg in Richtung Höhle. Das letzte Stück verläuft über Felsen.',
+        url: 'https://www.capenature.co.za/activities/klipgat-cave-walker-bay-nature-reserve-1',
+        label: 'CapeNature'
+      }
+    ]
+  },
+  {
+    id: 'swellendam',
+    name: 'Swellendam',
+    region: 'Overberg',
+    photo: 'swellendam',
+    alt: 'Das Drostdy Museum in Swellendam',
+    summary: 'Swellendam am Fuß der Langeberge und ein Abstecher zu den Dünen von De Hoop.',
+    detail: 'Im Landesinneren liegt Swellendam vor den Langebergen. Wer zwischen Küste und Bergland unterwegs ist, kann bei Koppie Alleen in De Hoop anhalten. Dort liegen weiße Dünen und flache Gezeitenbecken nahe beieinander.',
+    category: 'Stadt',
+    activities: [
+      {
+        title: 'Zu den Dünen von Koppie Alleen',
+        detail: 'An diesem Küstenabschnitt des De Hoop Nature Reserve reichen die Dünen bis ans Meer. Für den Abstecher und die anschließende Fahrt nach Swellendam lohnt sich ein eigener Zeitpuffer.',
+        url: 'https://www.dehoopcollection.com/location/',
+        label: 'De Hoop Collection'
+      },
+      {
+        title: 'Mit einem Guide an die Felsküste',
+        detail: 'Bei Niedrigwasser führt der Marine Walk zu den Gezeitenbecken. Zur Startzeit gibt der Anbieter Auskunft, da sie sich nach der Tide richtet.',
+        url: 'https://www.dehoopcollection.com/interpretive-marine-walk/',
+        label: 'De Hoop Collection'
+      }
+    ]
+  },
+  {
+    id: 'wilderness',
+    name: 'Wilderness',
+    region: 'Garden Route',
+    photo: 'wilderness',
+    alt: 'Wilderness zwischen Lagune und Indischem Ozean',
+    summary: 'Vom Touw River durch den Wald zum Wasserfall oder bei Ebbe zu den Felsbecken.',
+    detail: 'Der Touw River verbindet in Wilderness eine Paddelstrecke mit einem Waldweg. Östlich des Ortes beginnt bei Swartvlei der Strandweg zu Gericke’s Point. Für den Flussausflug zählt die verfügbare Zeit, für den Strandweg vor allem die Tide.',
+    category: 'Natur',
+    activities: [
+      {
+        title: 'Auf dem Touw River paddeln',
+        detail: 'Das erste Stück zum Wasserfall führt im Kanu flussaufwärts. Danach geht es zu Fuß durch den Wald weiter.',
+        url: 'https://eden.co.za/services/',
+        label: 'Eden Adventures'
+      },
+      {
+        title: 'Gericke’s Point bei Ebbe',
+        detail: 'Vom Strand bei Swartvlei führt der Weg zu den Felsbecken. Hinweg und Rückweg lassen sich mit der örtlichen Gezeitentabelle planen.',
+        url: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/',
+        label: 'Visit Knysna'
+      }
+    ]
+  },
+  {
+    id: 'plettenberg',
+    name: 'Plettenberg Bay',
+    region: 'Garden Route',
+    photo: 'plettenberg-bay',
+    alt: 'Sandstrand auf der Robberg-Halbinsel bei Plettenberg Bay',
+    summary: 'Küstenwanderungen auf Robberg und ein Blick in die Weberei bei Old Nick Village.',
+    detail: 'Die Robberg-Halbinsel schließt die Bucht auf einer Seite ab. Über Klippen und Dünen führen mehrere Rundwege mit unterschiedlicher Länge. Für eine Pause von der Küste bietet sich die Mungo Mill an.',
+    category: 'Küste',
+    activities: [
+      {
+        title: 'Über die Halbinsel Robberg wandern',
+        detail: 'Der Witsand Circuit führt an der Klippe entlang zur großen Düne. Der Gap Circuit ist die kürzere Runde. Die Wegbeschreibungen stehen bei der Parkverwaltung.',
+        url: 'https://www.capenature.co.za/activities/hiking-and-walking-robberg-nature-reserve',
+        label: 'CapeNature'
+      },
+      {
+        title: 'Webstühle in der Mungo Mill',
+        detail: 'In der Weberei in Old Nick Village lässt sich beobachten, wie Stoffe auf den Webstühlen entstehen.',
+        url: 'https://oldnickvillage.co.za/merchants/mungo-mill/',
+        label: 'Old Nick Village'
+      }
+    ]
+  },
+  {
+    id: 'paradise-beach',
+    name: 'Paradise Beach',
+    region: 'Jeffreys Bay',
+    photo: 'paradise-beach',
+    alt: 'Dünen und Sandstrand an der Küste bei Jeffreys Bay',
+    summary: 'Strand und Vogelbeobachtung rund um die Seekoei-Lagune bei Jeffreys Bay.',
+    detail: 'Zwischen Paradise Beach und Aston Bay liegt die Seekoei-Lagune. Auf kurzen Wegen lässt sich das Feuchtgebiet erkunden. Wer von Westen anreist, kommt vorher an Tsitsikamma mit der Mündung des Storms River vorbei.',
+    category: 'Küste',
+    activities: [
+      {
+        title: 'Vögel an der Seekoei-Lagune beobachten',
+        detail: 'Im Seekoei River Nature Reserve führen kurze Wege durch die Landschaft an der Lagune. Danach bleibt Zeit für einen Spaziergang am Strand von Paradise Beach.',
+        url: 'https://www.jeffreysbaytourism.co.za/2024/07/15/trails/',
+        label: 'Jeffreys Bay Tourism'
+      },
+      {
+        title: 'Unterwegs in die Storms River Gorge',
+        detail: 'Von Plettenberg Bay aus liegt Storms River Mouth auf der Strecke nach Osten. Geführte Kajaktouren starten an der Mündung und führen in die Schlucht.',
+        url: 'https://www.untouchedadventures.com/adventure-activities/kayak-lilo-up-the-storms-river-gorge-in-tsitsikamma/',
+        label: 'Untouched Adventures'
+      }
+    ]
+  },
+  {
+    id: 'addo',
+    name: 'Addo',
+    region: 'Ostkap',
+    photo: 'addo',
+    alt: 'Elefanten am Hapoor-Wasserloch im Addo Elephant National Park',
+    summary: 'Wasserlöcher und Tierbeobachtung im Addo Elephant National Park.',
+    detail: 'Am östlichen Ende der Route führt der Weg von der Küste ins Landesinnere. Im Addo Elephant National Park lässt sich am Wasserloch auf Tiere warten oder mit dem Auto zwischen den Beobachtungsplätzen wechseln.',
+    category: 'Natur',
+    activities: [
+      {
+        title: 'Am Wasserloch im Main Camp',
+        detail: 'Vom Beobachtungsplatz im Camp geht der Blick direkt aufs Wasser. Auch ein unterirdischer Beobachtungsraum ist zu Fuß erreichbar.',
+        url: 'https://www.sanparks.org/parks/addo-elephant/camps/addo',
+        label: 'SANParks'
+      },
+      {
+        title: 'Im Park selbst fahren',
+        detail: 'Das Hapoor-Wasserloch ist ein mögliches Ziel für eine Runde im eigenen Auto. Die Straßenkarte des Parks und die Öffnungszeiten der Tore helfen bei der Rückwegplanung.',
+        url: 'https://www.sanparks.org/parks/addo-elephant/travel/how-to-get-there',
+        label: 'SANParks'
+      },
+      {
+        title: 'Mit einem Guide in der Abenddämmerung',
+        detail: 'Beim Sunset Drive begleitet ein Guide die Fahrt ab Main Camp. Wer außerhalb des Parks übernachtet, klärt die Ausfahrt nach der Rückkehr mit der Parkverwaltung.',
+        url: 'https://www.sanparks.org/parks/addo-elephant/what-to-do/activities/game-drives',
+        label: 'SANParks Game Drives'
+      }
+    ]
+  }
+];

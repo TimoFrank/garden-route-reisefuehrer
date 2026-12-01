@@ -1,0 +1,226 @@
+'use strict';
+
+const stops = window.GUIDE_STOPS;
+const main = document.querySelector('main');
+const storageKey = 'reisestudio.guide.garden-route.merkliste.v1';
+const activityList = stops.flatMap(stop => stop.activities.map(activity => ({
+  ...activity, stop, key: stop.id + '/' + activity.title
+})));
+const knownKeys = new Set([...stops.map(stop => stop.id), ...activityList.map(item => item.key)]);
+const themes = [...new Set(stops.map(stop => stop.category))];
+const slides = [
+  {photo: 'kapstadt', label: 'Camps Bay, Kapstadt', alt: 'Camps Bay und die Zwölf Apostel vom Lion’s Head aus', position: 'center 72%'},
+  {photo: 'tsitsikamma', label: 'Storms River Mouth, Tsitsikamma', alt: 'Hängebrücke an der Mündung des Storms River', position: 'center 54%'},
+  {photo: 'addo', label: 'Addo Elephant National Park', alt: 'Elefanten am Wasserloch im Addo Elephant National Park', position: 'center 85%'}
+];
+const icons = {
+  route: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',
+  map: '<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/>',
+  bookmark: '<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/>',
+  pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
+  right: '<path d="m9 5 7 7-7 7"/>', left: '<path d="m15 5-7 7 7 7"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>', back: '<path d="M20 12H5m6-6-6 6 6 6"/>',
+  external: '<path d="M6 18 18 6M8 6h10v10"/>'
+};
+function icon(name) {
+  return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">' + icons[name] + '</svg>';
+}
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+}
+function photo(name) { return 'assets/photos/' + encodeURIComponent(name) + '.webp'; }
+function stopLink(stop) { return '#etappe/' + stop.id; }
+function planLink(stop) { return '#reiseplan/' + stop.id; }
+function step(stop) { return String(stops.indexOf(stop) + 1).padStart(2, '0'); }
+
+let saved = new Set();
+let localStorageAvailable = true;
+let filter = '';
+let slideIndex = 0;
+let messageTimer;
+function loadSelection() {
+  try {
+    const keys = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    saved = new Set(Array.isArray(keys) ? keys.filter(key => knownKeys.has(key)) : []);
+  } catch {
+    localStorageAvailable = false;
+  }
+}
+function message(text) {
+  clearTimeout(messageTimer);
+  const toast = document.querySelector('#toast');
+  toast.textContent = text;
+  messageTimer = setTimeout(() => { toast.textContent = ''; }, 2500);
+}
+function bookmark(key, name) {
+  const active = saved.has(key);
+  const label = name + (active ? ' aus Merkliste entfernen' : ' merken');
+  return `<button class="bookmark" data-save="${esc(key)}" data-label="${esc(name)}" aria-label="${esc(label)}" aria-pressed="${active}" title="${esc(label)}">${icon('bookmark')}</button>`;
+}
+function refreshSaved() {
+  document.querySelector('#saved-count').textContent = saved.size;
+  for (const button of main.querySelectorAll('[data-save]')) {
+    const active = saved.has(button.dataset.save);
+    const label = button.dataset.label + (active ? ' aus Merkliste entfernen' : ' merken');
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+}
+function toggleSave(key) {
+  if (!knownKeys.has(key)) return;
+  if (localStorageAvailable) loadSelection();
+  const add = !saved.has(key);
+  if (add) saved.add(key); else saved.delete(key);
+  if (localStorageAvailable) {
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); }
+    catch { localStorageAvailable = false; }
+  }
+  message(localStorageAvailable
+    ? (add ? 'In der Merkliste gespeichert.' : 'Aus der Merkliste entfernt.')
+    : 'Deine Auswahl gilt für diese Sitzung.');
+  if (location.hash === '#merkliste') render();
+  else refreshSaved();
+}
+function card(stop) {
+  return `<article class="stop-card"><div class="card-photo">
+    <img src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}" loading="lazy">
+    <span class="stage-tag">Etappe ${step(stop)}</span>${bookmark(stop.id, stop.name)}</div>
+    <div class="card-content"><div class="mini">${esc(stop.region)}</div>
+    <h3><a href="${stopLink(stop)}">${esc(stop.name)}</a></h3><p>${esc(stop.summary)}</p>
+    <div class="card-bottom"><span class="pill neutral">${esc(stop.category)}</span>${icon('arrow')}</div></div></article>`;
+}
+function activityItem(item, showPlace = false) {
+  const more = /^https:\/\//.test(item.url || '') ? `<a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label || 'Mehr erfahren')} ${icon('external')}</a>` : '';
+  return `<article class="activity"><div>${showPlace ? `<a class="mini" href="${stopLink(item.stop)}">${esc(item.stop.name)}</a>` : ''}
+    <h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p>${more}</div>${bookmark(item.key, item.title)}</article>`;
+}
+function heading(kicker, title, description) {
+  return `<div class="view-heading"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></div>`;
+}
+function itineraryList(linkTo) {
+  return `<div class="map-list">${stops.map(stop => `<a href="${linkTo(stop)}"><span class="map-index">${step(stop)}</span><span><strong>${esc(stop.name)}</strong><small>${esc(stop.region)}</small></span>${icon('right')}</a>`).join('')}</div>`;
+}
+function applySlide(index) {
+  slideIndex = (index + slides.length) % slides.length;
+  const slide = slides[slideIndex];
+  const image = main.querySelector('.hero-photo');
+  image.src = photo(slide.photo);
+  image.alt = slide.alt;
+  image.style.objectPosition = slide.position;
+  main.querySelector('.slide-caption').innerHTML = icon('pin') + esc(slide.label);
+}
+function filterCards() {
+  main.querySelector('.filters').innerHTML = ['', ...themes].map(theme => {
+    const total = theme ? stops.filter(stop => stop.category === theme).length : stops.length;
+    return `<button data-theme="${esc(theme)}" aria-pressed="${filter === theme}" class="${filter === theme ? 'active' : ''}">${esc(theme || 'Alle')} <span class="filter-num">${total}</span></button>`;
+  }).join('');
+  main.querySelector('#cards').innerHTML = stops.filter(stop => !filter || stop.category === filter).map(card).join('');
+}
+function overview() {
+  main.innerHTML = `<section class="hero"><img class="hero-photo" alt=""><div class="hero-shade"></div>
+    <div class="wrap hero-inner"><div class="kicker">Südafrika</div><h1>Kapstadt <em>&amp;</em><br>Garden Route</h1>
+    <p class="hero-copy">Vom Tafelberg entlang der Küste bis zu den Elefanten in Addo.</p>
+    <div class="hero-meta"><span>${icon('route')}${stops.length} Etappen</span><span>${icon('pin')}${activityList.length} Ausflugsideen</span></div>
+    <div class="slide-control"><span class="slide-caption" aria-live="polite"></span><div class="slide-buttons"><button class="round-button" data-slide="-1" aria-label="Vorheriges Reisefoto">${icon('left')}</button>
+    <button class="round-button" data-slide="1" aria-label="Nächstes Reisefoto">${icon('right')}</button></div></div></div></section>
+    <section class="route-band" aria-label="Routenverlauf"><div class="wrap route-inside"><a class="route-label" href="#karte">${icon('route')} Die Route</a>
+    <div class="route-scroll"><div class="route-stops">${stops.map(stop => `<a href="${stopLink(stop)}"><span class="route-dot" aria-hidden="true"></span>${esc(stop.name)}</a>`).join('')}</div></div></div></section>
+    <div class="wrap section-main"><div class="section-head"><div><div class="kicker">Von West nach Ost</div><h2>Die Reiseetappen</h2></div>
+    <div class="filters" role="group" aria-label="Etappen nach Thema filtern"></div></div><div class="grid" id="cards"></div></div>`;
+  applySlide(slideIndex);
+  filterCards();
+}
+function detail(stop) {
+  const index = stops.indexOf(stop);
+  const ideas = activityList.filter(item => item.stop === stop);
+  return `<div class="wrap page"><a class="back" href="#uebersicht">${icon('back')} Alle Reiseetappen</a>
+    <section class="detail-hero"><img data-place="${stop.id}" src="${photo(stop.photo)}" alt="${esc(stop.alt)}"><div class="detail-shade"></div>${bookmark(stop.id, stop.name)}
+    <div class="detail-inner"><div class="kicker">Etappe ${step(stop)} von ${stops.length}</div><h1>${esc(stop.name)}</h1>
+    <div class="hero-meta"><span>${icon('pin')}${esc(stop.region)}</span><span>${icon('route')}${esc(stop.category)}</span></div></div></section>
+    <div class="columns"><section class="panel"><h2>Ausflüge in der Umgebung</h2>${ideas.map(item => activityItem(item)).join('')}</section>
+    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p><a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a></aside></div>
+    <div class="detail-nav">${index ? `<a class="link" href="${stopLink(stops[index - 1])}">${icon('back')}${esc(stops[index - 1].name)}</a>` : '<span></span>'}
+    ${index + 1 < stops.length ? `<a class="link" href="${stopLink(stops[index + 1])}">${esc(stops[index + 1].name)} ${icon('arrow')}</a>` : '<a class="link" href="#karte">Zur Reisekarte '+icon('arrow')+'</a>'}</div></div>`;
+}
+function routePlan(stop) {
+  const ideas = activityList.filter(item => item.stop === stop);
+  const index = stops.indexOf(stop);
+  return `<div class="wrap page">${heading('Von West nach Ost', 'Der Reiseplan', 'Wähle einen Ort für einen Blick auf die nächste Etappe und mögliche Unternehmungen.')}
+    <div class="month-layout"><section class="panel"><h2>Etappe wählen</h2>${itineraryList(planLink)}</section><section class="panel day-panel" id="plan-stop">
+    <img class="day-image" src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}"><div class="day-content"><div class="mini">Etappe ${step(stop)}</div>
+    <h2>${esc(stop.name)}</h2><p>${esc(stop.detail)}</p>${ideas.slice(0, 1).map(item => activityItem(item)).join('')}<a class="link" href="${stopLink(stop)}">Alle Ideen für diese Etappe ${icon('arrow')}</a>
+    <div class="day-foot">${index ? `<a class="action secondary" href="${planLink(stops[index - 1])}">${icon('left')} Zurück</a>` : '<span></span>'}
+    ${index + 1 < stops.length ? `<a class="action" href="${planLink(stops[index + 1])}">Nächste Etappe ${icon('right')}</a>` : '<a class="action" href="#karte">Zur Reisekarte</a>'}</div></div></section></div></div>`;
+}
+function excursions() {
+  return `<div class="wrap page">${heading('Unterwegs in Südafrika', 'Ausflüge entlang der Route', 'Wanderwege, Naturerlebnisse und Kultur von der Kapregion bis ins Ostkap.')}
+    <div class="stack">${stops.map(stop => `<section class="panel"><div class="mini">Etappe ${step(stop)}</div><h2><a href="${stopLink(stop)}">${esc(stop.name)}</a></h2>${activityList.filter(item => item.stop === stop).map(item => activityItem(item)).join('')}</section>`).join('')}</div></div>`;
+}
+function mapView() {
+  return `<div class="wrap page">${heading('Westkap und Ostkap', 'Die Reisekarte', 'Die Etappen folgen der Küste von Kapstadt bis in die Region um Addo.')}
+    <div class="map-layout"><section class="panel map-panel"><a href="assets/route.svg" target="_blank" rel="noopener" aria-label="Routenkarte in voller Größe öffnen"><img class="map-image" src="assets/route.svg" alt="Karte mit acht Etappen zwischen Kapstadt und Addo"></a>
+    <div class="page-actions"><a class="action secondary" href="assets/route.svg" target="_blank" rel="noopener">Karte vergrößern ${icon('external')}</a></div></section>
+    <aside class="panel"><h2>Die Etappen</h2>${itineraryList(stopLink)}</aside></div></div>`;
+}
+function savedPage() {
+  const places = stops.filter(stop => saved.has(stop.id));
+  const ideas = activityList.filter(item => saved.has(item.key));
+  return `<div class="wrap page">${heading('Reiseplanung', 'Deine Merkliste', 'Gemerkte Orte und Ausflüge findest du in diesem Browser wieder.')}
+    ${!saved.size ? `<section class="panel empty">${icon('bookmark')}<h2>Noch keine Einträge</h2><p>Tippe auf das Lesezeichen bei einem Ort oder Ausflug, um ihn hier zu merken.</p><a class="action" href="#uebersicht">Etappen entdecken ${icon('arrow')}</a></section>` : ''}
+    ${places.length ? `<h2 class="subhead">Etappen</h2><div class="grid">${places.map(card).join('')}</div>` : ''}
+    ${ideas.length ? `<section class="panel saved-activities"><h2>Ausflüge</h2>${ideas.map(item => activityItem(item, true)).join('')}</section>` : ''}</div>`;
+}
+function render(moveFocus = false) {
+  const [route, place] = location.hash.slice(1).split('/');
+  const stop = stops.find(item => item.id === place);
+  let title = 'Kapstadt & Garden Route';
+  let active = route || 'uebersicht';
+  if (route === 'etappe' && stop) { main.innerHTML = detail(stop); title = stop.name; active = 'uebersicht'; }
+  else if (route === 'reiseplan') { main.innerHTML = routePlan(stop || stops[0]); title = 'Reiseplan'; }
+  else if (route === 'ausfluege') { main.innerHTML = excursions(); title = 'Ausflüge'; }
+  else if (route === 'karte') { main.innerHTML = mapView(); title = 'Reisekarte'; }
+  else if (route === 'merkliste') { main.innerHTML = savedPage(); title = 'Merkliste'; }
+  else { overview(); active = 'uebersicht'; }
+  document.title = title + ' | Reisestudio';
+  for (const link of document.querySelectorAll('.navigation a,.saved-nav')) {
+    const current = link.hash === '#' + active;
+    link.classList.toggle('active', current);
+    if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  }
+  if (route === 'reiseplan') {
+    const current = main.querySelector('.map-list a[href="'+planLink(stop || stops[0])+'"]');
+    current.setAttribute('aria-current', 'step');
+    current.querySelector('.map-index').style.cssText = 'background:var(--ink);color:white';
+  }
+  refreshSaved();
+  if (moveFocus) {
+    const plan = route === 'reiseplan' && place && matchMedia('(max-width:750px)').matches ? document.querySelector('#plan-stop') : null;
+    const target = plan || main;
+    target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    if (plan) plan.scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
+  }
+}
+main.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.hasAttribute('data-save')) { toggleSave(button.dataset.save); return; }
+  if (button.hasAttribute('data-slide')) { applySlide(slideIndex + Number(button.dataset.slide)); return; }
+  if (button.hasAttribute('data-theme')) {
+    filter = button.dataset.theme;
+    filterCards();
+    [...main.querySelectorAll('[data-theme]')].find(item => item.dataset.theme === filter).focus({preventScroll: true});
+  }
+});
+window.addEventListener('hashchange', () => render(true));
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) {
+    loadSelection();
+    if (location.hash === '#merkliste') render(); else refreshSaved();
+  }
+});
+document.querySelector('.skip').addEventListener('click', event => { event.preventDefault(); main.focus(); });
+document.querySelector('#saved-icon').innerHTML = icon('bookmark');
+loadSelection();
+render();
