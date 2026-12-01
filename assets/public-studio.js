@@ -98,6 +98,19 @@ function activityItem(item, showPlace = false) {
 function heading(kicker, title, description) {
   return `<div class="view-heading"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></div>`;
 }
+function stayLink(stop) {
+  const stay = stop.stay;
+  const label = stay.provider === 'Airbnb' ? 'Auf Airbnb ansehen' : 'Zur Lodge';
+  return `<a class="link stay-link" href="${esc(stay.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(stay.name)} bei ${esc(stay.provider)} ansehen">${label} ${icon('external')}</a>`;
+}
+function staySection(stop) {
+  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayLink(stop)}</section>`;
+}
+function accommodations() {
+  return `<div class="wrap page stays-page">${heading('Von West nach Ost', 'Unterkünfte entlang der Route', 'Vom Studio am Tafelberg bis zur Lodge bei Addo. Hier findet ihr für jede Etappe das öffentliche Angebot.')}
+    <ol class="stay-list">${stops.map(stop => `<li><a class="stay-place" href="${stopLink(stop)}"><span class="map-index">${step(stop)}</span>${esc(stop.name)}</a>
+      <h2>${esc(stop.stay.name)}</h2>${stayLink(stop)}</li>`).join('')}</ol></div>`;
+}
 function itineraryList(linkTo) {
   return `<div class="map-list">${stops.map(stop => `<a href="${linkTo(stop)}"><span class="map-index">${step(stop)}</span><span><strong>${esc(stop.name)}</strong><small>${esc(stop.region)}</small></span>${icon('right')}</a>`).join('')}</div>`;
 }
@@ -139,7 +152,7 @@ function detail(stop) {
     <div class="detail-inner"><div class="kicker">Etappe ${step(stop)} von ${stops.length}</div><h1>${esc(stop.name)}</h1>
     <div class="hero-meta"><span>${icon('pin')}${esc(stop.region)}</span><span>${icon('route')}${esc(stop.category)}</span></div></div></section>
     <div class="columns"><section class="panel"><h2>Ausflüge in der Umgebung</h2>${ideas.map(item => activityItem(item)).join('')}</section>
-    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p><a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a></aside></div>
+    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p><a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a>${staySection(stop)}</aside></div>
     <div class="detail-nav">${index ? `<a class="link" href="${stopLink(stops[index - 1])}">${icon('back')}${esc(stops[index - 1].name)}</a>` : '<span></span>'}
     ${index + 1 < stops.length ? `<a class="link" href="${stopLink(stops[index + 1])}">${esc(stops[index + 1].name)} ${icon('arrow')}</a>` : '<a class="link" href="#karte">Zur Reisekarte '+icon('arrow')+'</a>'}</div></div>`;
 }
@@ -150,7 +163,7 @@ function routePlan(stop) {
     <div class="month-layout"><section class="panel"><h2>Etappe wählen</h2>${itineraryList(planLink)}</section><section class="panel day-panel" id="plan-stop">
     <img class="day-image" src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}"><div class="day-content"><div class="mini">Etappe ${step(stop)}</div>
     <h2>${esc(stop.name)}</h2><p>${esc(stop.detail)}</p>${ideas.slice(0, 1).map(item => activityItem(item)).join('')}<a class="link" href="${stopLink(stop)}">Alle Ideen für diese Etappe ${icon('arrow')}</a>
-    <div class="day-foot">${index ? `<a class="action secondary" href="${planLink(stops[index - 1])}">${icon('left')} Zurück</a>` : '<span></span>'}
+    ${staySection(stop)}<div class="day-foot">${index ? `<a class="action secondary" href="${planLink(stops[index - 1])}">${icon('left')} Zurück</a>` : '<span></span>'}
     ${index + 1 < stops.length ? `<a class="action" href="${planLink(stops[index + 1])}">Nächste Etappe ${icon('right')}</a>` : '<a class="action" href="#karte">Zur Reisekarte</a>'}</div></div></section></div></div>`;
 }
 function excursions() {
@@ -179,6 +192,7 @@ function render(moveFocus = false) {
   if (route === 'etappe' && stop) { main.innerHTML = detail(stop); title = stop.name; active = 'uebersicht'; }
   else if (route === 'reiseplan') { main.innerHTML = routePlan(stop || stops[0]); title = 'Reiseplan'; }
   else if (route === 'ausfluege') { main.innerHTML = excursions(); title = 'Ausflüge'; }
+  else if (route === 'unterkuenfte') { main.innerHTML = accommodations(); title = 'Unterkünfte'; }
   else if (route === 'karte') { main.innerHTML = mapView(); title = 'Reisekarte'; }
   else if (route === 'merkliste') { main.innerHTML = savedPage(); title = 'Merkliste'; }
   else { overview(); active = 'uebersicht'; }

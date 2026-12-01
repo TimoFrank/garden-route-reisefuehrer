@@ -1,6 +1,7 @@
 window.GUIDE_STOPS = [
   {
     id: 'kapstadt',
+    stay: {name: 'Ruhige Auszeit in den Bergen in der Stadt', url: 'https://www.airbnb.de/rooms/1066710568762707054', provider: 'Airbnb'},
     name: 'Kapstadt',
     region: 'Westkap',
     photo: 'kapstadt-stadt',
@@ -31,6 +32,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'simons-town',
+    stay: {name: 'Ruhiger azurblauer Rückzugsort', url: 'https://www.airbnb.de/rooms/32202033', provider: 'Airbnb'},
     name: 'Simon’s Town',
     region: 'Kaphalbinsel',
     photo: 'simons-town',
@@ -61,6 +63,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'pearly-beach',
+    stay: {name: 'Strandbungalow in der ersten Reihe', url: 'https://www.airbnb.de/rooms/1739067350215890180', provider: 'Airbnb'},
     name: 'Pearly Beach',
     region: 'Overberg',
     photo: 'pearly-beach',
@@ -85,6 +88,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'swellendam',
+    stay: {name: 'Wohnung Ten Damme', url: 'https://www.airbnb.de/rooms/41725799', provider: 'Airbnb'},
     name: 'Swellendam',
     region: 'Overberg',
     photo: 'swellendam',
@@ -109,6 +113,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'wilderness',
+    stay: {name: 'Hidden Leaf Cabin 1', url: 'https://www.airbnb.de/rooms/965635265912742243', provider: 'Airbnb'},
     name: 'Wilderness',
     region: 'Garden Route',
     photo: 'wilderness',
@@ -133,6 +138,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'plettenberg',
+    stay: {name: 'Wohnung mit Aussicht', url: 'https://www.airbnb.de/rooms/32095204', provider: 'Airbnb'},
     name: 'Plettenberg Bay',
     region: 'Garden Route',
     photo: 'plettenberg-bay',
@@ -157,6 +163,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'paradise-beach',
+    stay: {name: 'Blaue Libelle', url: 'https://www.airbnb.de/rooms/18558528', provider: 'Airbnb'},
     name: 'Paradise Beach',
     region: 'Jeffreys Bay',
     photo: 'paradise-beach',
@@ -181,6 +188,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'addo',
+    stay: {name: 'Goshawk Suite, Charihandra Game Lodge', url: 'https://addogamelodge.co.za/tented-suites/', provider: 'Charihandra Game Lodge'},
     name: 'Addo',
     region: 'Ostkap',
     photo: 'addo',
