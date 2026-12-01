@@ -18,18 +18,24 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Mit der Seilbahn auf den Tafelberg',
+        image: 'assets/excursions/tafelberg-seilbahn.webp',
+        imageAlt: 'Gondel der Tafelberg-Seilbahn über der Küste von Kapstadt',
         detail: 'Vor der Fahrt zur Talstation lohnt sich ein Blick auf den Betriebsstatus. Starker Wind kann den Betrieb unterbrechen. Die Uhrzeit der letzten Talfahrt steht auf der Seite der Seilbahn.',
         url: 'https://www.tablemountain.net/plan-your-visit/operating-hours/',
         label: 'Table Mountain Aerial Cableway'
       },
       {
         title: 'Zwischen den Baumkronen von Kirstenbosch',
+        image: 'assets/excursions/kirstenbosch-baumkronen.webp',
+        imageAlt: 'Der Boomslang-Steg windet sich über die Baumkronen von Kirstenbosch',
         detail: 'Der Boomslang ist ein Fußgängersteg im botanischen Garten. Auf seinen breiteren Abschnitten öffnet sich der Blick über die Baumkronen auf die Berge.',
         url: 'https://www.sanbi.org/gardens/kirstenboch/tours/tree-canopy-walkway/',
         label: 'Kirstenbosch Botanical Garden'
       },
       {
         title: 'Kapstadt aus der Luft sehen',
+        image: 'assets/excursions/kapstadt-gleitschirm.webp',
+        imageAlt: 'Ein Gleitschirm über Kapstadt mit Blick auf den Lion’s Head und das Meer',
         detail: 'Bei einem Tandemflug kommen Signal Hill und Lion’s Head als Startplätze infrage. Welcher Hang sich eignet, richtet sich nach dem Wind.',
         url: 'https://www.paraglide.co.za/bookings/',
         label: 'Cape Town Tandem Paragliding'
@@ -55,18 +61,24 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Die Pinguine von Boulders',
+        image: 'assets/photos/simons-town.webp',
+        imageAlt: 'Brillenpinguine am Strand von Boulders bei Simon’s Town',
         detail: 'Von den Holzstegen bei Foxy Beach lassen sich die Brillenpinguine am Ufer beobachten. Die Parkverwaltung informiert über Zugang und Öffnungszeiten.',
         url: 'https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony',
         label: 'SANParks'
       },
       {
         title: 'Vom Ufer in die False Bay tauchen',
+        image: 'assets/excursions/false-bay-kelpwald.webp',
+        imageAlt: 'Unterwasserblick zwischen die goldbraunen Kelpblätter am Partridge Point in der False Bay',
         detail: 'Bei geführten Ufertauchgängen wählt die Tauchbasis den Einstieg nach Seegang und Sicht. In der Bucht gehören Kelpwälder zu den möglichen Tauchplätzen.',
         url: 'https://piscesdivers.co.za/guided-shore-dives/',
         label: 'Pisces Divers'
       },
       {
         title: 'Zum alten Leuchtturm am Cape Point',
+        image: 'assets/excursions/cape-point-leuchtturm.webp',
+        imageAlt: 'Die Laterne des alten Leuchtturms am Cape Point',
         detail: 'Der Weg steigt zum Aussichtspunkt am alten Leuchtturm an. Auf einem Teil des Anstiegs fährt die Standseilbahn Flying Dutchman.',
         url: 'https://capepoint.co.za/',
         label: 'Cape Point'
@@ -92,12 +104,16 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Durch die Dünen zum Strand reiten',
+        image: 'https://pbhorsetrails.co.za/wp-content/uploads/2019/06/Premium-Beach-3-600x382.jpg',
+        imageAlt: 'Reitgruppe am sandigen Ufer von Pearly Beach vor der Brandung',
         detail: 'Die geführte Reittour erreicht den Strand über die Dünen. Wie nah die Pferde ans Wasser kommen, hängt von Brandung und Gezeiten ab.',
         url: 'https://pbhorsetrails.co.za/trails/#premium-beach-trail',
         label: 'Pearly Beach Horse Trails'
       },
       {
         title: 'Die Klipgat Cave erkunden',
+        image: 'https://www.capenature.co.za/uploads/imager/files/3569/Klipgat-Cave-view_W600_P50-50.jpg',
+        imageAlt: 'Blick aus der Klipgat Cave durch eine Felsöffnung auf die Brandung',
         detail: 'Im Walker Bay Nature Reserve führt ein Holzsteg in Richtung Höhle. Das letzte Stück verläuft über Felsen.',
         url: 'https://www.capenature.co.za/activities/klipgat-cave-walker-bay-nature-reserve-1',
         label: 'CapeNature'
@@ -123,12 +139,16 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Zu den Dünen von Koppie Alleen',
+        image: 'assets/photos/de-hoop.webp',
+        imageAlt: 'Küstendünen bei Koppie Alleen im De Hoop Nature Reserve',
         detail: 'An diesem Küstenabschnitt des De Hoop Nature Reserve reichen die Dünen bis ans Meer. Für den Abstecher und die anschließende Fahrt nach Swellendam lohnt sich ein eigener Zeitpuffer.',
         url: 'https://www.dehoopcollection.com/location/',
         label: 'De Hoop Collection'
       },
       {
         title: 'Mit einem Guide an die Felsküste',
+        image: 'https://www.dehoopcollection.com/wp-content/uploads/MarineWalk-2.jpg',
+        imageAlt: 'Eine geführte Gruppe am Strand vor der freiliegenden Felsküste von De Hoop',
         detail: 'Bei Niedrigwasser führt der Marine Walk zu den Gezeitenbecken. Zur Startzeit gibt der Anbieter Auskunft, da sie sich nach der Tide richtet.',
         url: 'https://www.dehoopcollection.com/interpretive-marine-walk/',
         label: 'De Hoop Collection'
@@ -154,12 +174,16 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Auf dem Touw River paddeln',
+        image: 'https://eden.co.za/wp-content/uploads/2019/07/Canoe-River-600x377.jpg',
+        imageAlt: 'Ein Kanu auf dem Touw River zwischen bewaldeten Ufern',
         detail: 'Das erste Stück zum Wasserfall führt im Kanu flussaufwärts. Danach geht es zu Fuß durch den Wald weiter.',
         url: 'https://eden.co.za/services/',
         label: 'Eden Adventures'
       },
       {
         title: 'Gericke’s Point bei Ebbe',
+        image: 'https://www.visitknysna.co.za/wp-content/uploads/2022/11/Gerickes-Point-Tidal-Pools-Small-1024x684.jpg',
+        imageAlt: 'Gezeitenbecken zwischen den Felsen vor der Brandung am Gericke’s Point',
         detail: 'Vom Strand bei Swartvlei führt der Weg zu den Felsbecken. Hinweg und Rückweg lassen sich mit der örtlichen Gezeitentabelle planen.',
         url: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/',
         label: 'Visit Knysna'
@@ -185,12 +209,16 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Über die Halbinsel Robberg wandern',
+        image: 'assets/photos/plettenberg-bay.webp',
+        imageAlt: 'Blick vom Wanderweg auf den Sandstrand und die Halbinsel Robberg',
         detail: 'Der Witsand Circuit führt an der Klippe entlang zur großen Düne. Der Gap Circuit ist die kürzere Runde. Die Wegbeschreibungen stehen bei der Parkverwaltung.',
         url: 'https://www.capenature.co.za/activities/hiking-and-walking-robberg-nature-reserve',
         label: 'CapeNature'
       },
       {
         title: 'Webstühle in der Mungo Mill',
+        image: 'https://oldnickvillage.co.za/wp-content/uploads/2017/12/MG_0462-750x500.jpg',
+        imageAlt: 'Reihen grüner Webstühle in der Werkhalle der Mungo Mill',
         detail: 'In der Weberei in Old Nick Village lässt sich beobachten, wie Stoffe auf den Webstühlen entstehen.',
         url: 'https://oldnickvillage.co.za/merchants/mungo-mill/',
         label: 'Old Nick Village'
@@ -216,12 +244,16 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Vögel an der Seekoei-Lagune beobachten',
+        image: 'https://www.zawebsdata.co.za/image/large/seekoei_nature_reserve.png',
+        imageAlt: 'Flaches Ufer und Wasserfläche im Seekoei Nature Reserve',
         detail: 'Im Seekoei River Nature Reserve führen kurze Wege durch die Landschaft an der Lagune. Danach bleibt Zeit für einen Spaziergang am Strand von Paradise Beach.',
         url: 'https://www.jeffreysbaytourism.co.za/2024/07/15/trails/',
         label: 'Jeffreys Bay Tourism'
       },
       {
         title: 'Unterwegs in die Storms River Gorge',
+        image: 'https://www.untouchedadventures.com/wp-content/uploads/2019/05/kayak-and-lilo-storms-river-gorge.jpg',
+        imageAlt: 'Rote Kajaks zwischen den Felswänden der Storms River Gorge',
         detail: 'Von Plettenberg Bay aus liegt Storms River Mouth auf der Strecke nach Osten. Geführte Kajaktouren starten an der Mündung und führen in die Schlucht.',
         url: 'https://www.untouchedadventures.com/adventure-activities/kayak-lilo-up-the-storms-river-gorge-in-tsitsikamma/',
         label: 'Untouched Adventures'
@@ -247,18 +279,24 @@ window.GUIDE_STOPS = [
     activities: [
       {
         title: 'Am Wasserloch im Main Camp',
+        image: 'assets/excursions/addo-main-camp.webp',
+        imageAlt: 'Elefanten versammeln sich am Wasserloch vor dem Addo Main Camp',
         detail: 'Vom Beobachtungsplatz im Camp geht der Blick direkt aufs Wasser. Auch ein unterirdischer Beobachtungsraum ist zu Fuß erreichbar.',
         url: 'https://www.sanparks.org/parks/addo-elephant/camps/addo',
         label: 'SANParks'
       },
       {
         title: 'Im Park selbst fahren',
+        image: 'assets/photos/addo.webp',
+        imageAlt: 'Elefanten baden am Hapoor-Wasserloch im Addo Elephant National Park',
         detail: 'Das Hapoor-Wasserloch ist ein mögliches Ziel für eine Runde im eigenen Auto. Die Straßenkarte des Parks und die Öffnungszeiten der Tore helfen bei der Rückwegplanung.',
         url: 'https://www.sanparks.org/parks/addo-elephant/travel/how-to-get-there',
         label: 'SANParks'
       },
       {
         title: 'Mit einem Guide in der Abenddämmerung',
+        image: 'assets/excursions/addo-safarifahrt.webp',
+        imageAlt: 'Offener Safariwagen hinter zwei Elefanten im Addo Elephant National Park',
         detail: 'Beim Sunset Drive begleitet ein Guide die Fahrt ab Main Camp. Wer außerhalb des Parks übernachtet, klärt die Ausfahrt nach der Rückkehr mit der Parkverwaltung.',
         url: 'https://www.sanparks.org/parks/addo-elephant/what-to-do/activities/game-drives',
         label: 'SANParks Game Drives'

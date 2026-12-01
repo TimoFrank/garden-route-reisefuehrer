@@ -77,7 +77,7 @@ img[data-place="addo"]{object-position:center 86%}
 .stage-tag{position:absolute;top:13px;left:13px;background:#fffcf0f5;color:#254238;font-size:9px;line-height:1;font-weight:750;letter-spacing:1.3px;border-radius:4px;padding:7px 8px;text-transform:uppercase}
 .bookmark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d7dcd3;border-radius:50%;padding:0;background:var(--white);color:var(--ink);flex:none}
 .bookmark .ico{width:17px;height:17px}
-.card-photo .bookmark{position:absolute;right:12px;top:11px;z-index:2;border:0;background:#fffdf3ed}
+.card-photo .bookmark,.activity-media .bookmark{position:absolute;right:12px;top:11px;z-index:2;border:0;background:#fffdf3ed}
 .bookmark[aria-pressed=true]{color:var(--terra);background:#fff0df}
 .bookmark[aria-pressed=true] .ico{fill:#b85a3b;stroke:#a04629}
 .bookmark:hover{color:var(--terra)}
@@ -122,11 +122,11 @@ img[data-place="addo"]{object-position:center 86%}
 .stay-link{min-height:32px}
 .stay-list{list-style:none;padding:0;margin:0}
 .stay-list li{display:flex;flex-direction:column;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.stay-photo{position:relative;display:grid;place-items:center;isolation:isolate;aspect-ratio:1.9;overflow:hidden;background:var(--sage);color:var(--ink)}
-.stay-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stay-image[hidden]{display:none}
-.stay-photo-fallback{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
-.stay-photo-fallback .ico{width:15px;height:15px}
+.stay-photo,.activity-photo{position:relative;display:grid;place-items:center;isolation:isolate;aspect-ratio:1.9;overflow:hidden;background:var(--sage);color:var(--ink)}
+.stay-image,.activity-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stay-image[hidden],.activity-image[hidden]{display:none}
+.photo-fallback{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.photo-fallback .ico{width:15px;height:15px}
 .stay-section .stay-photo{max-width:31rem;margin:10px 0 4px;border-radius:8px}
 .stay-copy{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:15px 19px}
 .stay-place{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
@@ -134,10 +134,19 @@ img[data-place="addo"]{object-position:center 86%}
 .stay-place .map-index{flex:none}
 .stay-list h2{margin:8px 0 11px;font-size:clamp(21px,1.8vw,26px);letter-spacing:-.4px}
 .stay-list .stay-link{margin-top:auto}
-.activity{padding:16px 0;border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:20px;justify-content:space-between}
+.activity{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(104px,28%) minmax(0,1fr);align-items:start;gap:17px}
 .activity:last-child{padding-bottom:0}
-.activity h3{margin:0 0 6px}
-.activity p{margin:0 0 7px}
+.activity-media{position:relative;overflow:hidden;border-radius:8px}
+.activity-photo{aspect-ratio:4/3}
+.activity h3{margin:0 0 6px;font-size:23px;letter-spacing:-.4px}
+.activity p{margin:0 0 9px;color:var(--muted);font-size:14px;line-height:1.55}
+.excursion-group+.excursion-group{margin-top:32px}
+.excursion-group .subhead{margin:4px 0 14px}
+.activity-grid .activity{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}
+.activity-grid .activity-media{border-radius:0}
+.activity-grid .activity-photo{aspect-ratio:1.9}
+.activity-grid .activity-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:16px 18px}
+.activity-grid .activity-copy .link{margin-top:auto}
 .link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--terra);font-weight:650}
 .link .ico{width:14px;height:14px}
 .action{display:inline-flex;justify-content:center;align-items:center;gap:7px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:7px;padding:9px 14px;font-size:13px;font-weight:600}
@@ -221,6 +230,8 @@ img[data-place="addo"]{object-position:center 86%}
 }
 @media(min-width:751px){.route-scroll{flex:1;min-width:0}}
 @media(max-width:530px){
+  .activity{grid-template-columns:1fr;gap:11px}
+  .activity-photo{aspect-ratio:1.9}
   .navigation{gap:6px}
   .grid{grid-template-columns:1fr;gap:18px}.hero-inner{min-height:340px}.hero h1{font-size:55px;line-height:.99;letter-spacing:-1.8px;margin:12px 0}
   .hero-copy{max-width:32ch;font-size:14px}.hero-meta{font-size:11px;gap:13px}.hero-meta .ico{width:14px;height:14px}

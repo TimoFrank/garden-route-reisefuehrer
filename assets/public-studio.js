@@ -91,9 +91,12 @@ function card(stop) {
     <div class="card-bottom"><span class="pill neutral">${esc(stop.category)}</span>${icon('arrow')}</div></div></article>`;
 }
 function activityItem(item, showPlace = false) {
-  const more = /^https:\/\//.test(item.url || '') ? `<a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label || 'Mehr erfahren')} ${icon('external')}</a>` : '';
-  return `<article class="activity"><div>${showPlace ? `<a class="mini" href="${stopLink(item.stop)}">${esc(item.stop.name)}</a>` : ''}
-    <h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p>${more}</div>${bookmark(item.key, item.title)}</article>`;
+  return `<article class="activity"><div class="activity-media"><a class="activity-photo" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)} bei ${esc(item.label)} ansehen">
+    <span class="photo-fallback" aria-hidden="true">Zum Ausflug ${icon('external')}</span>
+    <img class="activity-image" src="${esc(item.image)}" alt="${esc(item.imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    </a>${bookmark(item.key, item.title)}</div><div class="activity-copy">${showPlace ? `<a class="mini" href="${stopLink(item.stop)}">${esc(item.stop.name)}</a>` : ''}
+    <h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p>
+    <a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)} ${icon('external')}</a></div></article>`;
 }
 function heading(kicker, title, description) {
   return `<div class="view-heading"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></div>`;
@@ -106,7 +109,7 @@ function stayLink(stop) {
 function stayPhoto(stop) {
   const {name, url, image, imageAlt} = stop.stay;
   return `<a class="stay-photo" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} beim Anbieter ansehen">
-    <span class="stay-photo-fallback" aria-hidden="true">Foto beim Anbieter ansehen ${icon('external')}</span>
+    <span class="photo-fallback" aria-hidden="true">Foto beim Anbieter ansehen ${icon('external')}</span>
     <img class="stay-image" src="${esc(image)}" alt="${esc(imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
   </a>`;
 }
@@ -176,7 +179,9 @@ function routePlan(stop) {
 }
 function excursions() {
   return `<div class="wrap page">${heading('Unterwegs in Südafrika', 'Ausflüge entlang der Route', 'Wanderwege, Naturerlebnisse und Kultur von der Kapregion bis ins Ostkap.')}
-    <div class="stack">${stops.map(stop => `<section class="panel"><div class="mini">Etappe ${step(stop)}</div><h2><a href="${stopLink(stop)}">${esc(stop.name)}</a></h2>${activityList.filter(item => item.stop === stop).map(item => activityItem(item)).join('')}</section>`).join('')}</div></div>`;
+    ${stops.map(stop => `<section class="excursion-group"><div class="mini">Etappe ${step(stop)}</div>
+      <h2 class="subhead"><a href="${stopLink(stop)}">${esc(stop.name)}</a></h2>
+      <div class="grid activity-grid">${activityList.filter(item => item.stop === stop).map(item => activityItem(item)).join('')}</div></section>`).join('')}</div>`;
 }
 function mapView() {
   return `<div class="wrap page">${heading('Westkap und Ostkap', 'Die Reisekarte', 'Die Etappen folgen der Küste von Kapstadt bis in die Region um Addo.')}
@@ -225,7 +230,7 @@ function render(moveFocus = false) {
   }
 }
 main.addEventListener('error', event => {
-  if (event.target.matches?.('img.stay-image')) event.target.hidden = true;
+  if (event.target.matches?.('.stay-image, .activity-image')) event.target.hidden = true;
 }, true);
 main.addEventListener('click', event => {
   const button = event.target.closest('button');
