@@ -103,13 +103,21 @@ function stayLink(stop) {
   const label = stay.provider === 'Airbnb' ? 'Auf Airbnb ansehen' : 'Zur Lodge';
   return `<a class="link stay-link" href="${esc(stay.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(stay.name)} bei ${esc(stay.provider)} ansehen">${label} ${icon('external')}</a>`;
 }
+function stayPhoto(stop) {
+  const {name, url, image, imageAlt} = stop.stay;
+  return `<a class="stay-photo" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} beim Anbieter ansehen">
+    <span class="stay-photo-fallback" aria-hidden="true">Foto beim Anbieter ansehen ${icon('external')}</span>
+    <img class="stay-image" src="${esc(image)}" alt="${esc(imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  </a>`;
+}
 function staySection(stop) {
-  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayLink(stop)}</section>`;
+  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayPhoto(stop)}${stayLink(stop)}</section>`;
 }
 function accommodations() {
-  return `<div class="wrap page stays-page">${heading('Von West nach Ost', 'Unterkünfte entlang der Route', 'Vom Studio am Tafelberg bis zur Lodge bei Addo. Hier findet ihr für jede Etappe das öffentliche Angebot.')}
-    <ol class="stay-list">${stops.map(stop => `<li><a class="stay-place" href="${stopLink(stop)}"><span class="map-index">${step(stop)}</span>${esc(stop.name)}</a>
-      <h2>${esc(stop.stay.name)}</h2>${stayLink(stop)}</li>`).join('')}</ol></div>`;
+  return `<div class="wrap page stays-page">${heading('Von West nach Ost', 'Unterkünfte entlang der Route', 'Vom Studio am Tafelberg bis zur Lodge bei Addo.')}
+    <ol class="stay-list grid">${stops.map(stop => `<li>${stayPhoto(stop)}<div class="stay-copy">
+      <a class="stay-place" href="${stopLink(stop)}"><span class="map-index">${step(stop)}</span>${esc(stop.name)}</a>
+      <h2>${esc(stop.stay.name)}</h2>${stayLink(stop)}</div></li>`).join('')}</ol></div>`;
 }
 function itineraryList(linkTo) {
   return `<div class="map-list">${stops.map(stop => `<a href="${linkTo(stop)}"><span class="map-index">${step(stop)}</span><span><strong>${esc(stop.name)}</strong><small>${esc(stop.region)}</small></span>${icon('right')}</a>`).join('')}</div>`;
@@ -216,6 +224,9 @@ function render(moveFocus = false) {
     if (plan) plan.scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
   }
 }
+main.addEventListener('error', event => {
+  if (event.target.matches?.('img.stay-image')) event.target.hidden = true;
+}, true);
 main.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;

@@ -1,7 +1,13 @@
 window.GUIDE_STOPS = [
   {
     id: 'kapstadt',
-    stay: {name: 'Ruhige Auszeit in den Bergen in der Stadt', url: 'https://www.airbnb.de/rooms/1066710568762707054', provider: 'Airbnb'},
+    stay: {
+      name: 'Ruhige Auszeit in den Bergen in der Stadt',
+      url: 'https://www.airbnb.de/rooms/1066710568762707054',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1066710568762707054/original/763efbc6-af11-491f-bf9b-6b003c93066a.jpeg?im_w=720',
+      imageAlt: 'Holzbank unter der Pergola mit Bergblick'
+    },
     name: 'Kapstadt',
     region: 'Westkap',
     photo: 'kapstadt-stadt',
@@ -32,7 +38,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'simons-town',
-    stay: {name: 'Ruhiger azurblauer Rückzugsort', url: 'https://www.airbnb.de/rooms/32202033', provider: 'Airbnb'},
+    stay: {
+      name: 'Ruhiger azurblauer Rückzugsort',
+      url: 'https://www.airbnb.de/rooms/32202033',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/d22c3939-db27-4684-b21d-74645fa21fbe.jpg?im_w=720',
+      imageAlt: 'Balkon mit Blick auf die False Bay'
+    },
     name: 'Simon’s Town',
     region: 'Kaphalbinsel',
     photo: 'simons-town',
@@ -63,7 +75,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'pearly-beach',
-    stay: {name: 'Strandbungalow in der ersten Reihe', url: 'https://www.airbnb.de/rooms/1739067350215890180', provider: 'Airbnb'},
+    stay: {
+      name: 'Strandbungalow in der ersten Reihe',
+      url: 'https://www.airbnb.de/rooms/1739067350215890180',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1739067350215890180/original/ec0edfaa-48f3-4fcf-bd3d-fb1f0bf3c086.png?im_w=720',
+      imageAlt: 'Esstisch im Strandbungalow mit Blick auf das Meer'
+    },
     name: 'Pearly Beach',
     region: 'Overberg',
     photo: 'pearly-beach',
@@ -88,7 +106,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'swellendam',
-    stay: {name: 'Wohnung Ten Damme', url: 'https://www.airbnb.de/rooms/41725799', provider: 'Airbnb'},
+    stay: {
+      name: 'Wohnung Ten Damme',
+      url: 'https://www.airbnb.de/rooms/41725799',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/miso/Hosting-41725799/original/afc4971d-0f43-4c55-8a4f-c6ebefced8ee.jpeg?im_w=720',
+      imageAlt: 'Kaffeetafel auf der Terrasse mit Bergblick'
+    },
     name: 'Swellendam',
     region: 'Overberg',
     photo: 'swellendam',
@@ -113,7 +137,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'wilderness',
-    stay: {name: 'Hidden Leaf Cabin 1', url: 'https://www.airbnb.de/rooms/965635265912742243', provider: 'Airbnb'},
+    stay: {
+      name: 'Hidden Leaf Cabin 1',
+      url: 'https://www.airbnb.de/rooms/965635265912742243',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-965635265912742243/original/34decc80-578f-46ad-8652-4afa1a25a847.jpeg?im_w=720',
+      imageAlt: 'Holzhütte mit Rundbogenfenster zwischen Bäumen'
+    },
     name: 'Wilderness',
     region: 'Garden Route',
     photo: 'wilderness',
@@ -138,7 +168,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'plettenberg',
-    stay: {name: 'Wohnung mit Aussicht', url: 'https://www.airbnb.de/rooms/32095204', provider: 'Airbnb'},
+    stay: {
+      name: 'Wohnung mit Aussicht',
+      url: 'https://www.airbnb.de/rooms/32095204',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-32095204/original/eb5c311c-1137-49f7-b6d4-d517717bef58.jpeg?im_w=720',
+      imageAlt: 'Wohnzimmer mit Sofas und Zugang zur Terrasse'
+    },
     name: 'Plettenberg Bay',
     region: 'Garden Route',
     photo: 'plettenberg-bay',
@@ -163,7 +199,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'paradise-beach',
-    stay: {name: 'Blaue Libelle', url: 'https://www.airbnb.de/rooms/18558528', provider: 'Airbnb'},
+    stay: {
+      name: 'Blaue Libelle',
+      url: 'https://www.airbnb.de/rooms/18558528',
+      provider: 'Airbnb',
+      image: 'https://a0.muscache.com/im/pictures/cf10e0ef-242c-4176-b181-2d7ccf54c83d.jpg?im_w=720',
+      imageAlt: 'Beleuchtetes Holzhaus mit Veranda am Abend'
+    },
     name: 'Paradise Beach',
     region: 'Jeffreys Bay',
     photo: 'paradise-beach',
@@ -188,7 +230,13 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'addo',
-    stay: {name: 'Goshawk Suite, Charihandra Game Lodge', url: 'https://addogamelodge.co.za/tented-suites/', provider: 'Charihandra Game Lodge'},
+    stay: {
+      name: 'Goshawk Suite, Charihandra Game Lodge',
+      url: 'https://addogamelodge.co.za/tented-suites/',
+      provider: 'Charihandra Game Lodge',
+      image: 'https://addogamelodge.co.za/wp-content/uploads/2025/11/goshawk-suite-nov25-02-768x576.webp',
+      imageAlt: 'Überdachte Holzveranda mit Korbsesseln vor der Goshawk Suite'
+    },
     name: 'Addo',
     region: 'Ostkap',
     photo: 'addo',
