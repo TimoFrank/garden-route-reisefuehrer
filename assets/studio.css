@@ -148,6 +148,21 @@ img[data-place="addo"]{object-position:center 86%}
 .activity-grid .activity-photo{aspect-ratio:1.9}
 .activity-grid .activity-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:16px 18px}
 .activity-grid .activity-copy .link{margin-top:auto}
+.activity.activity-text{display:block}
+.activity-text-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.activity-grid .activity-text .activity-copy{height:100%}
+.idea-label{display:inline-block;align-self:flex-start;background:var(--sage);border-radius:4px;padding:3px 8px;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.tip-card .idea-label{margin:12px 0 0}
+.idea-links{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:auto}
+.idea-links .link{min-height:36px;font-size:14px}
+.plan-calendar-link{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+.plan-calendar-link p{font-size:14px;color:var(--muted)}
+.route-ideas{margin-top:30px}
+.route-ideas ul{list-style:none;padding:0;margin:12px 0 0}
+.route-ideas li{padding:12px 0;border-top:1px solid var(--line)}
+.route-ideas li .link{font-size:16px}
+.route-ideas li span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.map-calendar-link{margin-top:18px;font-size:14px}
 .link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--terra);font-weight:650}
 .link .ico{width:14px;height:14px}
 .action{display:inline-flex;justify-content:center;align-items:center;gap:7px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:7px;padding:9px 14px;font-size:13px;font-weight:600}
@@ -271,3 +286,9 @@ img[data-place="addo"]{object-position:center 86%}
   .panel{padding:19px}.day-panel{padding:0}.map-panel{padding:8px}.detail-inner h1{font-size:41px}.detail-inner{padding:21px}.page-actions{align-items:stretch}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:1100px){
+  .topbar{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:14px;min-height:0}
+  .saved-nav{grid-row:1;grid-column:2;justify-self:end}
+  .navigation{grid-row:2;grid-column:1/-1;display:flex;width:100%;min-width:0;gap:23px;margin:8px 0 0;overflow-x:auto;scrollbar-width:thin;justify-content:flex-start}
+  .navigation a{flex:none;min-height:44px;font-size:14px;white-space:nowrap}
+}

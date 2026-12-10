@@ -103,20 +103,54 @@ window.GUIDE_STOPS = [
     category: 'Küste',
     activities: [
       {
+        id: 'pearly-beach-horse-trails',
         title: 'Durch die Dünen zum Strand reiten',
+        date: '',
+        status: 'idea',
+        userIdea: true,
+        area: 'Pearly Beach',
+        mapQuery: 'Pearly Beach Horse Trails, Pearly Beach, South Africa',
         image: 'https://pbhorsetrails.co.za/wp-content/uploads/2019/06/Premium-Beach-3-600x382.jpg',
         imageAlt: 'Reitgruppe am sandigen Ufer von Pearly Beach vor der Brandung',
         detail: 'Die geführte Reittour erreicht den Strand über die Dünen. Wie nah die Pferde ans Wasser kommen, hängt von Brandung und Gezeiten ab.',
         url: 'https://pbhorsetrails.co.za/trails/#premium-beach-trail',
-        label: 'Pearly Beach Horse Trails'
+        label: 'Pearly Beach Horse Trails',
+        provider: 'Pearly Beach Horse Trails',
+        source: 'https://pbhorsetrails.co.za/trails/'
       },
       {
+        id: 'klipgat-cave',
         title: 'Die Klipgat Cave erkunden',
+        date: '',
+        status: 'idea',
+        userIdea: true,
+        area: 'De Kelders bei Gansbaai',
+        mapQuery: 'Klipgat Cave, Walker Bay Nature Reserve, De Kelders, South Africa',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=-34.546350,19.378728',
         image: 'https://www.capenature.co.za/uploads/imager/files/3569/Klipgat-Cave-view_W600_P50-50.jpg',
         imageAlt: 'Blick aus der Klipgat Cave durch eine Felsöffnung auf die Brandung',
-        detail: 'Im Walker Bay Nature Reserve führt ein Holzsteg in Richtung Höhle. Das letzte Stück verläuft über Felsen.',
+        detail: 'Cave Exploring bei De Kelders im Walker Bay Nature Reserve. Der Zugang führt ab dem De Kelders Gate über einen Holzsteg und zuletzt über Felsen. CapeNature informiert über den Zugang. Point of Human Origins ist ein weiterer Höhlenausflug bei Mossel Bay.',
         url: 'https://www.capenature.co.za/activities/klipgat-cave-walker-bay-nature-reserve-1',
-        label: 'CapeNature'
+        label: 'CapeNature',
+        provider: 'CapeNature',
+        source: 'https://www.capenature.co.za/reserves/walker-bay-nature-reserve/'
+      },
+      {
+        id: 'salted-charters',
+        title: 'Salted Charters',
+        date: '',
+        status: 'idea',
+        userIdea: true,
+        area: 'Pearly Beach',
+        mapQuery: 'Salted Charters, Pearly Beach, South Africa',
+        mapUrl: 'https://maps.app.goo.gl/Qsv1j3nLRyJkUWqx6',
+        image: '',
+        imageAlt: '',
+        detail: 'Bootsausflug ab Pearly Beach mit Strandstart. Zur Wahl stehen eine Angeltour von etwa fünf Stunden oder eine Sunset Cruise von etwa 90 Minuten. Den Treffpunkt mit dem Anbieter vereinbaren. Die Ausfahrt hängt vom Wetter ab.',
+        url: 'https://www.salted-charters.com/',
+        label: 'Salted Charters',
+        provider: 'Salted Charters',
+        source: 'https://www.salted-charters.com/'
       }
     ]
   },
@@ -187,6 +221,23 @@ window.GUIDE_STOPS = [
         detail: 'Vom Strand bei Swartvlei führt der Weg zu den Felsbecken. Hinweg und Rückweg lassen sich mit der örtlichen Gezeitentabelle planen.',
         url: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/',
         label: 'Visit Knysna'
+      },
+      {
+        id: 'point-of-human-origins',
+        title: 'Point of Human Origins',
+        date: '',
+        status: 'idea',
+        userIdea: true,
+        area: 'Mossel Bay, unterwegs nach Wilderness',
+        mapQuery: 'Point of Human Origins, Pinnacle Point Estate, Mossel Bay, South Africa',
+        image: '',
+        imageAlt: '',
+        detail: 'Geführter Besuch der archäologischen Höhle am Pinnacle Point bei Mossel Bay. Die Cave Tour dauert etwa 60 bis 90 Minuten und muss vorab vereinbart werden. Zum Zugang gehören rund 200 Stufen je Richtung. Ein möglicher Zwischenstopp auf dem Weg nach Wilderness.',
+        url: 'https://www.humanorigin.co.za/activities/cave-visits/',
+        label: 'Point of Human Origins',
+        provider: 'Point of Human Origins',
+        source: 'https://www.humanorigin.co.za/activities/cave-visits/',
+        directionsUrl: 'https://www.humanorigin.co.za/maps/find-us/'
       }
     ]
   },
