@@ -9,7 +9,7 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
     "paradise-beach"
   ],
   "status": "Geplant",
-  "notice": "Alle Uhrzeiten sind Vorschläge in südafrikanischer Ortszeit. Gewünscht ist ein Buchungstermin gegen 10:00 Uhr mit Aktivitätsbeginn etwa 10:30 Uhr. Termin und Verfügbarkeit sind noch offen.",
+  "notice": "Alle Uhrzeiten sind südafrikanische Ortszeiten. Für zwei Erwachsene war am 11. Dezember der Termin am 19. Dezember um 10:00 Uhr auswählbar und wurde bis zur Abschlussseite vorbereitet. Die Tour ist noch nicht gebucht. Der Aktivitätsbeginn folgt nach etwa 30 Minuten Einweisung. Verfügbarkeit und Zeiten vor dem Abschluss erneut prüfen.",
   "hero": {
     "src": "assets/photos/tsitsikamma.webp",
     "alt": "Hängebrücke über die Mündung des Storms River im Tsitsikamma Nationalpark",
@@ -66,8 +66,8 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
     {
       "time": "Etwa 09:45 Uhr",
       "title": "Bei Untouched Adventures ankommen",
-      "detail": "Den roten Schildern vom Parkplatz zum Büro am Hafen folgen. Für den gewünschten Buchungstermin gegen 10:00 Uhr anmelden. Etwa 30 Minuten für Ausrüstung und Einweisung vorsehen.",
-      "status": "Termin offen",
+      "detail": "Den roten Schildern vom Parkplatz zum Büro am Hafen folgen. Für den vorbereiteten Termin um 10:00 Uhr anmelden. Etwa 30 Minuten für Ausrüstung und Einweisung vorsehen.",
+      "status": "Buchungsabschluss offen",
       "links": [
         {
           "label": "Treffpunkt und Anfahrt",
@@ -79,10 +79,10 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
       "time": "Etwa 10:30 bis 13:00 Uhr",
       "title": "Kajak & Lilo durch die Storms River Gorge",
       "detail": "Im Doppelkajak in die Schlucht paddeln und auf aufblasbaren Lilos weiter ins Tal gelangen. Bei stärkerem Seegang beginnt die Tour mit einem Waldspaziergang zur Hängebrücke. Der Anbieter entscheidet über Durchführung und Route.",
-      "status": "Noch zu buchen",
+      "status": "Vorbereitet, noch zu buchen",
       "links": [
         {
-          "label": "Zwei Plätze und Termin prüfen",
+          "label": "Buchung beim Anbieter abschließen",
           "url": "https://untouchedadventures.activitar.com/services/1189"
         },
         {
@@ -92,16 +92,29 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
       ]
     },
     {
-      "time": "13:00 bis 14:00 Uhr",
-      "title": "Umziehen und Mittagspause",
-      "detail": "Picknick oder Essen am Storms River Mouth mit Zeit zum Trocknen und Ausruhen. Eine Tischreservierung ist bisher nicht vorgesehen.",
-      "status": "Geplant",
-      "links": []
+      "time": "13:00 bis 14:15 Uhr",
+      "title": "Umziehen und Mittagessen bei Black Marlin",
+      "detail": "Nach der Tour trockene Kleidung anziehen. Ab etwa 13:15 Uhr im neuen Black Marlin Tsitsikamma Seafood & Grill am Storms River Mouth essen. Die Lage am Meer passt ohne zusätzliche Fahrt. Vorschlag: Tsitsikamma Crunch Salat für R155 und Tuna & Avocado für R189 oder Lachssalat für R195. Das sind R344 bis R350 für zwei Gerichte, Getränke kommen hinzu. Tisch und Öffnungszeit am 19. Dezember sind noch zu bestätigen.",
+      "status": "Empfehlung, Tisch offen",
+      "links": [
+        {
+          "label": "Restaurant, Kontakt und Bilder",
+          "url": "https://www.restaurants.co.za/black-marlin-tsitsikamma"
+        },
+        {
+          "label": "Speisekarte",
+          "url": "https://www.restaurants.co.za/images/menus/image_1796911404.pdf"
+        },
+        {
+          "label": "Lage am Storms River Mouth",
+          "url": "https://www.google.com/maps/search/?api=1&query=-34.022675%2C23.898478"
+        }
+      ]
     },
     {
-      "time": "14:00 bis 15:00 Uhr",
+      "time": "14:15 bis 15:15 Uhr",
       "title": "Hängebrücke und Küstenblicke",
-      "detail": "Den Brückenweg ergänzen, falls er noch nicht Teil der Tour war. Sonst die Zeit für die Küste nutzen. Zugänglichkeit und Wegefreigabe vor Ort beachten.",
+      "detail": "Den Brückenweg ergänzen, falls er noch nicht Teil der Tour war. Sonst die Zeit für die Küste nutzen. Bei einem längeren Mittagessen die Wanderung kürzen oder auslassen. Zugänglichkeit und Wegefreigabe vor Ort beachten.",
       "status": "Optional",
       "links": [
         {
@@ -111,7 +124,7 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
       ]
     },
     {
-      "time": "Etwa 15:00 Uhr",
+      "time": "Etwa 15:15 Uhr",
       "title": "Weiterfahrt nach Paradise Beach",
       "detail": "Zur N2 zurückfahren und weiter in Richtung Jeffreys Bay. Für die letzte Strecke zur Unterkunft deren genaue Anfahrtsbeschreibung verwenden.",
       "status": "Geplant",
@@ -123,26 +136,26 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
       ]
     },
     {
-      "time": "Etwa 16:15 bis 16:45 Uhr",
+      "time": "Etwa 16:30 bis 17:00 Uhr",
       "title": "In Paradise Beach ankommen",
-      "detail": "Ankommen, einchecken und den Nachmittag mit einem Strandspaziergang ausklingen lassen. Die genaue Hauszufahrt aus der privaten Buchungsbestätigung verwenden.",
+      "detail": "Ankommen, einchecken und den Nachmittag mit einem Strandspaziergang ausklingen lassen. Die genaue Hauszufahrt aus der Buchungsbestätigung der Unterkunft verwenden.",
       "status": "Geplant",
       "links": []
     }
   ],
   "bookings": [
     {
-      "title": "Kajak & Lilo für zwei Personen",
-      "status": "Noch zu buchen",
-      "detail": "Für den 19. Dezember einen Buchungstermin gegen 10:00 Uhr prüfen. Der Aktivitätsbeginn folgt ungefähr 30 Minuten später. Nach der Bestätigung die Tageszeiten an den verfügbaren Termin anpassen.",
+      "title": "Kajak & Lilo für zwei Erwachsene",
+      "status": "Vorbereitet, Abschluss offen",
+      "detail": "Am 11. Dezember auf Activitar ausgewählt: Samstag, 19. Dezember 2026, 10:00 Uhr, zwei Erwachsene, R1.990 insgesamt. Die Abschlussseite ist vorbereitet. Es gibt noch keine Buchungsbestätigung und keine garantierte Platzreservierung. Kontaktdaten, Zustimmung zu den Bedingungen und Bezahlung fehlen. Der Parkeintritt kommt hinzu. Laut Anbieter verfällt bei einer Stornierung innerhalb von 48 Stunden der gesamte Tourpreis.",
       "links": [
         {
-          "label": "Termin und zwei Plätze prüfen",
+          "label": "19. Dezember, 10:00 Uhr beim Anbieter auswählen",
           "url": "https://untouchedadventures.activitar.com/services/1189"
         },
         {
-          "label": "Tourinformationen",
-          "url": "https://www.untouchedadventures.com/adventure-activities/kayak-lilo-up-the-storms-river-gorge-in-tsitsikamma/"
+          "label": "Storno- und Buchungsbedingungen",
+          "url": "https://untouchedadventures.activitar.com/services/1189/terms_and_conditions"
         }
       ]
     },
@@ -154,6 +167,21 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
         {
           "label": "SANParks-Tarife prüfen",
           "url": "https://www.sanparks.org/parks/garden-route/rates-entry-fees"
+        }
+      ]
+    },
+    {
+      "title": "Mittagessen bei Black Marlin Tsitsikamma",
+      "status": "Noch zu bestätigen",
+      "detail": "Empfehlung für zwei Personen am 19. Dezember gegen 13:15 Uhr. Tisch mit Meerblick und Öffnungszeit telefonisch unter +27 42 281 1190 oder per E-Mail an tadmin@blackmarlin.co.za bestätigen lassen, sobald die Tour feststeht. Es wurde noch keine Anfrage oder Reservierung vorgenommen. Offizielle Neueröffnung am 11. Dezember 2026. Für den neuen Betrieb liegen noch keine belastbaren Langzeiterfahrungen vor.",
+      "links": [
+        {
+          "label": "Restaurant und Kontaktdaten",
+          "url": "https://www.restaurants.co.za/black-marlin-tsitsikamma"
+        },
+        {
+          "label": "Speisekarte und Preise",
+          "url": "https://www.restaurants.co.za/images/menus/image_1796911404.pdf"
         }
       ]
     }
@@ -175,7 +203,7 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
       "detail": "Tour und Parkeintritt"
     }
   ],
-  "costNote": "Geprüft am 11. Dezember 2026. Tourpreis laut Anbieter bis 31. Januar 2027, Parktarif vom 1. November 2026 bis 31. Oktober 2027. Essen, Fahrt, Maut und optionales Leihzubehör kommen hinzu.",
+  "costNote": "Tourpreis am 11. Dezember 2026 für zwei Erwachsene auf der Abschlussseite mit R1.990 angezeigt. Parktarif vom 1. November 2026 bis 31. Oktober 2027. Für zwei der vorgeschlagenen Salate zusätzlich R344 bis R350 laut veröffentlichter Speisekarte, Getränke extra. Fahrt, Maut und optionales Leihzubehör kommen hinzu.",
   "gallery": [
     {
       "src": "https://www.untouchedadventures.com/wp-content/uploads/2019/05/kayak-and-lilo-storms-river-gorge.jpg",
@@ -201,8 +229,10 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
   ],
   "notes": [
     "Tsitsikamma ist ein Tagesstopp auf der bereits im Reisekalender hinterlegten Strecke von Plettenberg Bay nach Paradise Beach.",
-    "Wenn kein passender Tourtermin frei ist, den Ablauf neu abstimmen. Der Zeitplan stellt keine bestätigte Buchung dar.",
-    "Bei Ausfall der Wassertour bleiben Hängebrücke und Küstenwege nach Freigabe vor Ort als Alternative. Danach könnt ihr früher nach Paradise Beach fahren."
+    "Die Buchung ist vorbereitet, aber noch nicht abgeschlossen. Wenn der ausgewählte Termin beim Abschluss nicht mehr frei ist, den Ablauf anpassen.",
+    "Bei Ausfall der Wassertour bleiben Hängebrücke und Küstenwege nach Freigabe vor Ort als Alternative. Danach könnt ihr früher nach Paradise Beach fahren.",
+    "Alternative fürs Mittagessen: Tsitrus Café im Storms River Village mit Garten und Holzofenpizza. Dafür zuerst die Hängebrücke besuchen und danach den Park verlassen. Für die zusätzliche Fahrt vom Mouth ins Village rund 20 bis 30 Minuten als Planungsreserve vorsehen. Kein anschließender Rückweg zur Hängebrücke nötig.",
+    "Black Marlin eröffnet offiziell am 11. Dezember 2026. Ältere Bewertungen und Kartenlinks zu Cattle Baron sind nicht automatisch auf den neuen Betrieb übertragbar. Der Kartenpunkt hier zeigt den geprüften Storms River Mouth."
   ],
   "sources": [
     {
@@ -220,6 +250,30 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
     {
       "label": "SANParks-Eintrittspreise",
       "url": "https://www.sanparks.org/parks/garden-route/rates-entry-fees"
+    },
+    {
+      "label": "Storno- und Buchungsbedingungen",
+      "url": "https://untouchedadventures.activitar.com/services/1189/terms_and_conditions"
+    },
+    {
+      "label": "Black Marlin: Neueröffnung am 11. Dezember",
+      "url": "https://www.restaurants.co.za/news/an-iconic-south-african-dining-experience-finds-a-new-home-in-tsitsikamma"
+    },
+    {
+      "label": "Black Marlin: Restaurant und Kontakt",
+      "url": "https://www.restaurants.co.za/black-marlin-tsitsikamma"
+    },
+    {
+      "label": "Black Marlin: veröffentlichte Speisekarte",
+      "url": "https://www.restaurants.co.za/images/menus/image_1796911404.pdf"
+    },
+    {
+      "label": "Alternative Tsitrus Café",
+      "url": "https://www.atthewoods.co.za/pages/tsitrus-cafe-restaurant-stormsriver/"
+    },
+    {
+      "label": "Tsitrus Café: Bewertungen",
+      "url": "https://www.tripadvisor.co.uk/Restaurant_Review-g1179426-d8657884-Reviews-Tsitrus_Cafe-Storms_River_Tsitsikamma_National_Park_Eastern_Cape.html"
     }
   ],
   "updated": "11. Dezember 2026",
@@ -227,3 +281,4 @@ window.GUIDE_DAY_PLANS['2026-12-19'] = {
     "paradise-beach/Unterwegs in die Storms River Gorge"
   ]
 };
+

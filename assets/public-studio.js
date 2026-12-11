@@ -179,14 +179,32 @@ function stayPhoto(stop) {
     <img class="stay-image" src="${esc(image)}" alt="${esc(imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
   </a>`;
 }
+function stayDetails(stop) {
+  const stay = stop.stay;
+  if (!stay.statusLabel) return '';
+  const dateLabel = value => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '';
+    return new Intl.DateTimeFormat('de-DE', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(value + 'T12:00:00Z'));
+  };
+  const status = ['confirmed', 'requested', 'planned'].includes(stay.status) ? stay.status : 'neutral';
+  const dates = stay.startDate && stay.endDate ? dateLabel(stay.startDate) + ' bis ' + dateLabel(stay.endDate) : '';
+  const times = [
+    stay.checkIn ? 'Check-in ab ' + stay.checkIn + ' Uhr' : 'Check-in noch abgleichen',
+    stay.checkOut ? 'Check-out bis ' + stay.checkOut + ' Uhr' : 'Check-out noch abgleichen'
+  ].join(' · ');
+  return `<div class="stay-details"><span class="pill ${status}">${esc(stay.statusLabel)}</span>
+    ${dates ? `<p class="stay-dates">${esc(dates)}</p>` : ''}<p>${esc(times)}</p>
+    ${stay.bookingInfo ? `<p>${esc(stay.bookingInfo)}</p>` : ''}
+    ${stay.statusAsOf ? `<p class="stay-evidence">Belegstand: ${esc(dateLabel(stay.statusAsOf))}</p>` : ''}</div>`;
+}
 function staySection(stop) {
-  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayPhoto(stop)}${stayLink(stop)}</section>`;
+  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayPhoto(stop)}${stayDetails(stop)}${stayLink(stop)}</section>`;
 }
 function accommodations() {
   return `<div class="wrap page stays-page">${heading('Von West nach Ost', 'Unterkünfte entlang der Route', 'Vom Studio am Tafelberg bis zur Lodge bei Addo.')}
     <ol class="stay-list grid">${stops.map(stop => `<li>${stayPhoto(stop)}<div class="stay-copy">
       <a class="stay-place" href="${stopLink(stop)}"><span class="map-index">${step(stop)}</span>${esc(stop.name)}</a>
-      <h2>${esc(stop.stay.name)}</h2>${stayLink(stop)}</div></li>`).join('')}</ol></div>`;
+      <h2>${esc(stop.stay.name)}</h2>${stayDetails(stop)}${stayLink(stop)}</div></li>`).join('')}</ol></div>`;
 }
 function itineraryList(linkTo) {
   return `<div class="map-list">${stops.map(stop => `<a href="${linkTo(stop)}"><span class="map-index">${step(stop)}</span><span><strong>${esc(stop.name)}</strong><small>${esc(stop.region)}</small></span>${icon('right')}</a>`).join('')}</div>`;
@@ -373,5 +391,6 @@ document.querySelector('.skip').addEventListener('click', event => { event.preve
 document.querySelector('#saved-icon').innerHTML = icon('bookmark');
 loadSelection();
 render();
+
 
 
