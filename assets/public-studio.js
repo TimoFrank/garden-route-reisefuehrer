@@ -33,6 +33,10 @@ function esc(value) {
 function photo(name) { return 'assets/photos/' + encodeURIComponent(name) + '.webp'; }
 function stopLink(stop) { return '#etappe/' + stop.id; }
 function planLink(stop) { return '#reiseplan/' + stop.id; }
+function sharedDayPlanLink(item) {
+  return item.planDate && window.TRIP_DAY_PLANS?.[item.planDate]
+    ? `<a class="link" href="#kalender/${esc(item.planDate)}">Tagesplan mit Zeiten und Route ${icon('arrow')}</a>` : '';
+}
 function step(stop) { return String(stops.indexOf(stop) + 1).padStart(2, '0'); }
 
 let saved = new Set();
@@ -102,7 +106,7 @@ function activityItem(item, showPlace = false) {
     </a>${bookmark(item.key, item.title)}</div>` : ''}<div class="activity-copy">${!item.image ? `<div class="activity-text-tools"><span class="mini">${esc(item.area || item.stop.name)}</span>${bookmark(item.key, item.title)}</div>` : showPlace ? `<a class="mini" href="${stopLink(item.stop)}">${esc(item.stop.name)}</a>` : ''}
     ${item.userIdea ? '<span class="idea-label">Reiseidee</span>' : ''}
     <h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p>${calendarPlan ? `<a class="calendar-source" href="#kalender/${esc(calendarPlan.date)}">Tagesplan mit Zeiten und Buchungsstatus</a>` : ''}
-    <div class="idea-links"><a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)} ${icon('external')}</a>${mapUrl ? `<a class="link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Karte für ${esc(item.title)}">Karte ${icon('pin')}</a>` : ''}${dayPlanLink}</div></div></article>`;
+    <div class="idea-links"><a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)} ${icon('external')}</a>${mapUrl ? `<a class="link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Karte für ${esc(item.title)}">Karte ${icon('pin')}</a>` : ''}${dayPlanLink}${sharedDayPlanLink(item)}</div></div></article>`;
 }
 function heading(kicker, title, description) {
   return `<div class="view-heading"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></div>`;
@@ -222,7 +226,7 @@ function detail(stop) {
     ${window.TripDayPlans?.teaser(stop) || ''}
     ${window.TripCalendar?.renderStageLinks(stop.id) || ''}
     <div class="columns"><section class="panel"><h2>Ausflüge in der Umgebung</h2>${ideas.map(item => activityItem(item)).join('')}</section>
-    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p><a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a>${staySection(stop)}</aside></div>
+    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p>${sharedDayPlanLink(stop)}<a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a>${staySection(stop)}</aside></div>
     ${localTips.length ? `<section class="stop-tips"><div class="section-head"><h2 class="subhead">Orte und Tipps zur Etappe</h2>
       <a class="link" href="#tipps/${esc(stop.id)}">Alle Tipps zur Etappe (${localTips.length}) ${icon('arrow')}</a></div>
       <div class="grid tip-grid">${localTips.slice(0, 3).map(tipCard).join('')}</div></section>` : ''}
@@ -236,7 +240,7 @@ function routePlan(stop) {
     <div class="plan-calendar-link"><a class="action" href="#kalender">Dezember im Kalender ansehen</a><p>Alle Etappen nach Datum und Platz für eure Ideen.</p></div>
     <div class="month-layout"><section class="panel"><h2>Etappe wählen</h2>${itineraryList(planLink)}</section><section class="panel day-panel" id="plan-stop">
     <img class="day-image" src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}"><div class="day-content"><div class="mini">Etappe ${step(stop)}</div>
-    <h2>${esc(stop.name)}</h2><p>${esc(stop.detail)}</p>${window.TripDayPlans?.teaser(stop) || ''}${window.TripCalendar?.renderStageLinks(stop.id) || ''}${ideas.slice(0, 1).map(item => activityItem(item)).join('')}<a class="link" href="${stopLink(stop)}">Alle Ideen für diese Etappe ${icon('arrow')}</a>
+    <h2>${esc(stop.name)}</h2><p>${esc(stop.detail)}</p>${window.TripDayPlans?.teaser(stop) || ''}${window.TripCalendar?.renderStageLinks(stop.id) || ''}${sharedDayPlanLink(stop)}${ideas.slice(0, 1).map(item => activityItem(item)).join('')}<a class="link" href="${stopLink(stop)}">Alle Ideen für diese Etappe ${icon('arrow')}</a>
     ${staySection(stop)}<div class="day-foot">${index ? `<a class="action secondary" href="${planLink(stops[index - 1])}">${icon('left')} Zurück</a>` : '<span></span>'}
     ${index + 1 < stops.length ? `<a class="action" href="${planLink(stops[index + 1])}">Nächste Etappe ${icon('right')}</a>` : '<a class="action" href="#karte">Zur Reisekarte</a>'}</div></div></section></div></div>`;
 }
@@ -247,11 +251,13 @@ function excursions() {
       <div class="grid activity-grid">${activityList.filter(item => item.stop === stop).map(item => activityItem(item)).join('')}</div></section>`).join('')}</div>`;
 }
 function mapView() {
+  const dayRoutes = Object.entries(window.TRIP_DAY_PLANS || {}).filter(([, plan]) => /^https:\/\/www\.google\.com\/maps\//.test(plan.route?.url || ''));
   const routeIdeas = [...activityList.filter(item => item.userIdea).map(item => ({name: item.title, area: item.area || item.stop.name, stop: item.stop.id, url: item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : item.url)})), ...tips.filter(item => item.userIdea).map(item => ({name: item.name, area: item.area, stop: item.stop, url: item.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery)}))];
   return `<div class="wrap page">${heading('Westkap und Ostkap', 'Die Reisekarte', 'Die Etappen folgen der Küste von Kapstadt bis in die Region um Addo.')}
     <div class="map-layout"><section class="panel map-panel"><a href="assets/route.svg" target="_blank" rel="noopener" aria-label="Routenkarte in voller Größe öffnen"><img class="map-image" src="assets/route.svg" alt="Karte mit acht Etappen zwischen Kapstadt und Addo"></a>
     <div class="page-actions"><a class="action secondary" href="assets/route.svg" target="_blank" rel="noopener">Karte vergrößern ${icon('external')}</a></div></section>
     <aside class="panel"><h2>Die Etappen</h2>${itineraryList(stopLink)}<a class="link map-calendar-link" href="#kalender">Etappen im Kalender</a></aside></div>
+    ${dayRoutes.length ? `<section class="route-ideas"><h2 class="subhead">Tagesrouten</h2><div class="grid tip-grid">${dayRoutes.map(([date, plan]) => `<article class="tip-card"><div class="mini">${esc(date.split('-').reverse().join('.'))}</div><h3>${esc(plan.title)}</h3><p class="tip-description">${esc(plan.route.note)}</p><div class="tip-links"><a class="link" href="${esc(plan.route.url)}" target="_blank" rel="noopener noreferrer">Fahrtroute in Google Maps ${icon('external')}</a><a class="link" href="#kalender/${esc(date)}">Zeiten und Tagesplan ${icon('arrow')}</a></div></article>`).join('')}</div></section>` : ''}
     ${routeIdeas.length ? `<section class="route-ideas"><h2 class="subhead">Eure Ideen auf der Route</h2><div class="grid tip-grid">${stops.map(stop => {
       const items = routeIdeas.filter(item => item.stop === stop.id);
       return items.length ? `<article class="tip-card"><h3><a href="${stopLink(stop)}">${esc(stop.name)}</a></h3><ul>${items.map(item => `<li><a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.name)} ${icon('pin')}</a><span>${esc(item.area)}</span></li>`).join('')}</ul></article>` : '';

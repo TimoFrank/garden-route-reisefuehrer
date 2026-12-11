@@ -26,6 +26,7 @@
     }[character]));
   }
   function iso(day) { return month + '-' + String(day).padStart(2, '0'); }
+  function tripPlan(day = selectedDay) { return window.TRIP_DAY_PLANS?.[iso(day)] || null; }
   function isDate(value) { return /^2026-12-(0[1-9]|[12][0-9]|3[01])$/.test(String(value)); }
   function dayNumber(value) {
     if (isDate(value)) return Number(String(value).slice(-2));
@@ -52,7 +53,13 @@
   function dayPlan(day) { return (window.GUIDE_DAY_PLANS || {})[iso(day)] || null; }
   function plannedKeys(day) {
     const selected = day == null ? publishedPlans() : [dayPlan(day)].filter(Boolean);
-    return new Set(selected.flatMap(plan => plan.ideaKeys || []));
+    const keys = new Set(selected.flatMap(plan => plan.ideaKeys || []));
+    for (const stop of window.GUIDE_STOPS || []) {
+      for (const activity of stop.activities || []) {
+        if (activity.planDate && window.TRIP_DAY_PLANS?.[activity.planDate] && (day == null || activity.planDate === iso(day))) keys.add(stop.id + '/' + activity.title);
+      }
+    }
+    return keys;
   }
   function personalItems(ideas, day) {
     const published = plannedKeys(day);
@@ -71,6 +78,7 @@
       area: item.area || item.location || stop.name,
       url: item.url,
       label: item.label || 'Zum Anbieter',
+      planDate: item.planDate || '',
       userIdea: item.userIdea === true
     })));
     const tips = (window.COLLECTION_TIPS || []).map(item => ({
@@ -134,15 +142,16 @@
       const stage = stageFor(day);
       const departure = departureFor(day);
       const published = dayPlan(day);
+      const trip = tripPlan(day);
       const sharedPlan = (window.GUIDE_STOPS || []).find(stop => stop.dayPlan?.date === iso(day))?.dayPlan;
-      const count = personalItems(ideas, day).length + (published?.timeline || []).length + (sharedPlan ? 1 : 0);
+      const count = personalItems(ideas, day).length + (published?.timeline || []).length + (trip?.schedule || []).length + (sharedPlan ? 1 : 0);
       const current = currentDate === iso(day);
       const selected = day === selectedDay;
-      const label = [formatDay(day, true), stage ? stageName(stage) : departure ? 'Abreise aus ' + stageName(departure) : 'Kein Etappenplan', published?.title || sharedPlan?.title || '', current ? 'Heute' : '', count ? count + ' Programmpunkte' : ''].filter(Boolean).join(', ');
+      const label = [formatDay(day, true), stage ? stageName(stage) : departure ? 'Abreise aus ' + stageName(departure) : 'Kein Etappenplan', published?.title || trip?.title || sharedPlan?.title || '', current ? 'Heute' : '', count ? count + ' Programmpunkte' : ''].filter(Boolean).join(', ');
       cells.push(`<a href="${dateLink(day)}" class="calendar-cell${stageStyle(stage || departure)}${selected ? ' calendar-selected' : ''}${current ? ' calendar-today' : ''}${!stage && !departure ? ' calendar-outside' : ''}" aria-label="${escape(label)}"${selected ? ' aria-current="date"' : ''}>
         <span class="calendar-cell-top"><span class="calendar-day-number">${day}</span>${current ? '<span class="calendar-today-label">Heute</span>' : ''}</span>
         ${stage ? `<span class="calendar-cell-stage"><span class="calendar-stage-full">${escape(stage.short)}</span><span class="calendar-stage-mobile">${escape(stage.mobile)}</span></span>` : departure ? '<span class="calendar-cell-stage calendar-departure"><span class="calendar-stage-full">Abreise</span><span class="calendar-stage-mobile">Ende</span></span>' : ''}
-        ${published ? `<span class="calendar-published-stop">${escape(published.shortTitle || 'Tagesplan')}</span>` : ''}
+        ${published || trip ? `<span class="calendar-published-stop">${escape(published?.shortTitle || 'Tagesplan')}</span>` : ''}
         ${count ? `<span class="calendar-entry-count">${count}<span class="calendar-count-label"> geplant</span></span>` : ''}
       </a>`);
     }
@@ -151,12 +160,14 @@
   }
   function scheduledItems(ideas) {
     const items = personalItems(ideas, selectedDay);
-    if (!items.length && dayPlan(selectedDay)) return '';
+    if (!items.length && (dayPlan(selectedDay) || tripPlan())) return '';
     if (!items.length) return '<div class="calendar-day-empty"><strong>Zeit für eure Ideen</strong><p>Für diesen Tag ist noch keine Aktivität eingeplant. Unten könnt ihr eure Wünsche einem Datum zuordnen.</p></div>';
     return `<ul class="calendar-scheduled-list">${items.map(item => `<li><div><span class="calendar-status">Selbst eingeplant</span><h3>${escape(item.name)}</h3><p>${escape(item.area || stageName(stages.find(stage => stage.id === item.stop)))}</p>${item.url ? `<a class="calendar-source" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.label)}</a>` : ''}</div><button type="button" class="calendar-remove" data-calendar-remove="${escape(item.key)}" aria-label="${escape(item.name)} aus dem ${escape(formatDay(selectedDay))} entfernen">Entfernen</button></li>`).join('')}</ul>`;
   }
   function dayPanel(ideas) {
     const published = dayPlan(selectedDay);
+    const trip = tripPlan();
+    const tripSummary = trip ? `<div class="calendar-day-summary"><span class="calendar-status">Tagesplan hinterlegt</span><h4>${escape(trip.title || 'Euer Tagesausflug')}</h4><p>${escape(trip.summary || 'Zeiten, Route, Bilder, Kosten und offene Reservierungen findet ihr unter dem Kalender.')}</p><button type="button" class="action secondary" data-calendar-show-plan>Zeiten und Route ansehen</button></div>` : '';
     const sharedPlan = window.TripDayPlans?.calendarNote(iso(selectedDay)) || '';
     const stage = stageFor(selectedDay);
     const departure = departureFor(selectedDay);
@@ -169,7 +180,7 @@
       <p class="calendar-eyebrow">Ausgewählter Reisetag</p><h2 id="calendar-day-heading" tabindex="-1">${escape(formatDay(selectedDay, true))}</h2>
       ${stage ? `<a class="calendar-place" href="#etappe/${escape(stage.id)}">${escape(name)}</a><p class="calendar-stay-period">Etappe vom ${stage.start}. bis ${stage.end}. Dezember</p>` : !departure ? '<p>Für diesen Tag ist noch keine Etappe hinterlegt.</p>' : ''}
       ${journey}${stage ? `<p class="calendar-overnight">Übernachtung in ${escape(name)}</p>` : ''}
-      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${sharedPlan}${published ? window.DayPlanView?.summary(published) || '' : ''}${published && personalItems(ideas, selectedDay).length ? '<h3 class="calendar-personal-heading">Eigene Ergänzungen</h3>' : ''}${!sharedPlan || personalItems(ideas, selectedDay).length ? scheduledItems(ideas) : ''}<p class="calendar-booking-note">Ein Planeintrag ist eine eigene Planung. Er bestätigt keine Buchung.</p></div></aside>`;
+      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${sharedPlan}${published ? window.DayPlanView?.summary(published) || '' : ''}${tripSummary}${(published || trip || sharedPlan) && personalItems(ideas, selectedDay).length ? '<h3 class="calendar-personal-heading">Eigene Ergänzungen</h3>' : ''}${!sharedPlan || personalItems(ideas, selectedDay).length ? scheduledItems(ideas) : ''}<p class="calendar-booking-note">Ein Planeintrag ist eine eigene Planung. Er bestätigt keine Buchung.</p></div></aside>`;
   }
   function dateOptions(item) {
     const stage = stages.find(entry => entry.id === item.stop);
@@ -205,12 +216,15 @@
     const jump = isDate(current) ? dayNumber(current) : 3;
     const total = Object.keys(plans).length;
     const published = dayPlan(selectedDay);
-    const detailedCount = new Set([...publishedPlans().map(plan => plan.date), ...(window.GUIDE_STOPS || []).filter(stop => stop.dayPlan).map(stop => stop.dayPlan.date)]).size;
+    const trip = tripPlan();
+    const itinerary = trip && window.TRIP_DAY_PLAN_UI ? `<section id="calendar-shared-plan" tabindex="-1" aria-label="Ausführlicher Tagesplan">${window.TRIP_DAY_PLAN_UI.render(iso(selectedDay))}</section>` : '';
+    const detailedCount = new Set([...publishedPlans().map(plan => plan.date), ...Object.keys(window.TRIP_DAY_PLANS || {}), ...(window.GUIDE_STOPS || []).filter(stop => stop.dayPlan).map(stop => stop.dayPlan.date)]).size;
     return `<div class="wrap page calendar-page" data-calendar-root><div class="view-heading calendar-heading"><div><div class="kicker">Kapstadt bis Addo</div><h1>Euer Reisekalender</h1><p>Die acht Etappen im Dezember. Wählt einen Tag und verteilt eure Ideen so, wie es für euch passt.</p></div><a class="action secondary" href="${dateLink(jump)}">${isDate(current) ? 'Zu heute' : 'Zum Reisestart'}</a></div>
       <div class="calendar-layout"><section class="calendar-board" aria-labelledby="calendar-month-heading"><div class="calendar-month-header"><h2 id="calendar-month-heading">Dezember 2026</h2><span class="calendar-plan-summary">${detailedCount ? detailedCount + (detailedCount === 1 ? ' Tagesplan' : ' Tagespläne') : '8 Etappen'}${total ? ' · ' + total + (total === 1 ? ' eigene Idee' : ' eigene Ideen') : ''}</span></div>
       ${calendarGrid()}<div class="calendar-legend">${stages.map(stage => `<a class="calendar-legend-item${stageStyle(stage)}" href="${dateLink(stage.start)}"><span class="calendar-legend-swatch" aria-hidden="true"></span><span>${escape(stage.short)}<small>${stage.start}. bis ${stage.end}.12.</small></span></a>`).join('')}</div>
       <p class="calendar-date-note">Die Etappendaten folgen eurem bisherigen Reiseplan. Das Enddatum ist jeweils der Abreisetag.</p></section>${dayPanel(ideas)}</div>
       ${published ? window.DayPlanView?.render(published) || '' : ''}
+      ${itinerary}
       <p class="calendar-save-note" role="status">${detailedCount ? 'Die ausführlichen Tagespläne sind auf allen Geräten verfügbar. ' : ''}${storageAvailable ? 'Eigene Ergänzungen bleiben in diesem Browser gespeichert.' : 'Eigene Ergänzungen gelten nur für diese Sitzung.'}</p>
       ${ideasSection(ideas)}
     </div>`;
@@ -224,6 +238,12 @@
   function handleClick(event) {
     const button = event.target.closest?.('button');
     if (!button) return false;
+    if (button.hasAttribute('data-calendar-show-plan')) {
+      const plan = document.getElementById('calendar-shared-plan');
+      plan?.focus({preventScroll: true});
+      plan?.scrollIntoView({block: 'start', behavior: 'smooth'});
+      return true;
+    }
     if (button.hasAttribute('data-calendar-all-ideas')) {
       scope = 'all';
       renderUpdated('calendar-idea-scope');

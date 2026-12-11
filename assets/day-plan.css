@@ -83,3 +83,74 @@
 @media(max-width:1000px){.day-plan-columns{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}.day-plan-section{padding:22px}.day-plan-timeline>li{grid-template-columns:78px minmax(0,1fr);gap:12px}.day-plan-route-list{grid-template-columns:repeat(2,minmax(0,1fr))}.day-plan-section-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:800px){.day-plan-columns{grid-template-columns:1fr}.day-plan-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.day-plan-timeline>li{grid-template-columns:112px minmax(0,1fr);gap:18px}.day-plan-route-list{grid-template-columns:repeat(3,minmax(0,1fr))}.day-plan-info-grid{gap:18px}.day-plan-hero img{height:290px}}
 @media(max-width:570px){.day-plan{margin-top:28px}.day-plan-heading{gap:13px;flex-direction:column;margin-bottom:16px}.day-plan-heading h2{font-size:35px;letter-spacing:-.6px}.day-plan-subtitle{font-size:16px}.day-plan-eyebrow{font-size:11px}.day-plan-notice{font-size:14px;padding:14px 15px}.day-plan-hero img{height:230px}.day-plan-section{padding:20px 17px}.day-plan-section h3,.day-plan-gallery-section>h3{font-size:27px}.day-plan-route-list{grid-template-columns:1fr;gap:11px;margin-top:16px}.day-plan-route-list li{padding:9px 13px}.day-plan-button{width:100%}.day-plan-section-heading{align-items:stretch}.day-plan-columns,.day-plan-info-grid{gap:18px;margin-top:18px}.day-plan-sidebar,.day-plan-info-grid{grid-template-columns:1fr}.day-plan-timeline>li{grid-template-columns:1fr;gap:7px;padding-bottom:23px}.day-plan-time{padding-left:19px}.day-plan-item-heading h4,.day-plan-booking-list h4{font-size:16px}.day-plan-timeline-content>p,.day-plan-booking-list p{font-size:14px}.day-plan-timeline-content{padding-left:17px}.day-plan-item-heading{gap:7px}.day-plan-link{font-size:14px}.day-plan-gallery{gap:16px}.day-plan-photo img{height:220px}.day-plan-info-grid{margin-top:18px}.day-plan-stage-link{padding:16px;gap:11px;flex-wrap:wrap}.day-plan-stage-date{flex-basis:100%;font-size:13px}.day-plan-stage-link strong{font-size:23px}.day-plan-stage-link>span:nth-child(2){flex-basis:calc(100% - 34px)}.day-plan-costs dl>div{gap:10px}.day-plan-costs dd{font-size:16px;max-width:12ch}}
+
+.trip-day-plan{--plan-ink:var(--ink,#203b36);--plan-text:var(--text,#344741);--plan-muted:var(--muted,#60706a);--plan-line:var(--line,#dfdfd5);--plan-paper:var(--paper,#f9f8f3);--plan-white:var(--white,#fffefa);--plan-sage:var(--sage,#e8ede3);margin:28px 0 0;padding:clamp(20px,3.5vw,44px);border:1px solid var(--plan-line);border-radius:14px;background:var(--plan-white);color:var(--plan-text);line-height:1.6;overflow-wrap:anywhere}
+.trip-day-plan *{box-sizing:border-box}
+.trip-day-plan h2,.trip-day-plan h3,.trip-day-plan h4{color:var(--plan-ink)}
+.trip-day-plan h2{font-size:clamp(31px,3.6vw,46px);line-height:1.13;letter-spacing:-1px;margin:11px 0}
+.trip-day-plan h3{font-size:clamp(25px,2.5vw,33px);line-height:1.2}
+.trip-day-plan h4{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-size:16px;line-height:1.4;font-weight:700;margin:0 0 5px}
+.trip-day-plan p{margin:0}
+.trip-day-plan a:focus-visible,.trip-day-plan summary:focus-visible,.trip-day-plan [tabindex]:focus-visible{outline:3px solid #d78043;outline-offset:4px}
+.trip-day-plan__header{max-width:850px}
+.trip-day-plan__meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;color:var(--plan-muted);font-size:12px;font-weight:600}
+.trip-day-plan__status{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;padding:4px 9px;border-radius:5px;background:#f8eddb;color:#785020;font-size:12px;font-weight:700;line-height:1.4}
+.trip-day-plan__status:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.trip-day-plan__lead{font-size:17px;max-width:73ch;color:var(--plan-text)}
+.trip-day-plan__checked{font-size:12px;color:var(--plan-muted);margin-top:11px!important}
+.trip-day-plan__departure{margin-top:20px!important;background:var(--plan-sage);padding:14px 17px;border-radius:8px}
+.trip-day-plan__notice{background:#fbf3e8;border:1px solid #ebdbc4;border-radius:9px;margin-top:20px;padding:13px 18px;color:#674c2a;font-size:14px}
+.trip-day-plan__notice ul{margin:0;padding-left:19px}
+.trip-day-plan__notice li+li{margin-top:5px}
+.trip-day-plan__photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.trip-day-plan__photos figure{margin:0;border:1px solid var(--plan-line);border-radius:10px;overflow:hidden;background:var(--plan-paper);min-width:0}
+.trip-day-plan__photos img{display:block;width:100%;aspect-ratio:1.72;object-fit:cover;background:var(--plan-sage)}
+.trip-day-plan__photos figcaption{display:flex;justify-content:space-between;gap:7px 14px;flex-wrap:wrap;padding:11px 14px;font-size:12px;line-height:1.45}
+.trip-day-plan__photos figcaption strong{font-weight:650}
+.trip-day-plan__photos figcaption span{color:var(--plan-muted)}
+.trip-day-plan__route{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 30px;padding:23px;background:var(--plan-sage);border-radius:10px;align-items:start;margin-top:22px}
+.trip-day-plan__route p:not(.trip-day-plan__eyebrow){font-size:14px;margin-top:8px;max-width:68ch}
+.trip-day-plan__eyebrow{color:var(--terra,#a94628);font-size:10px;font-weight:750;letter-spacing:1.7px;text-transform:uppercase;line-height:1.4;margin-bottom:6px!important}
+.trip-day-plan__button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 15px;border:1px solid var(--plan-ink);border-radius:7px;background:var(--plan-ink);color:var(--plan-white);font-size:13px;font-weight:650;line-height:1.4;text-align:center;text-decoration:none}
+.trip-day-plan__button:hover{background:#34574a;text-decoration:none}
+.trip-day-plan__button--light{background:transparent;color:var(--plan-ink)}
+.trip-day-plan__button--light:hover{background:var(--plan-sage)}
+.trip-day-plan__link{color:var(--plan-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.trip-day-plan__link:hover{color:var(--terra,#a94628)}
+.trip-day-plan__links{display:flex;flex-wrap:wrap;gap:8px 15px;list-style:none;padding:0;margin:12px 0 0;font-size:12px}
+.trip-day-plan__source-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.trip-day-plan__section{margin-top:30px}
+.trip-day-plan__section-heading{margin-bottom:16px}
+.trip-day-plan__timeline{padding:0;margin:0;list-style:none;border-top:1px solid var(--plan-line)}
+.trip-day-plan__timeline li{display:grid;grid-template-columns:145px minmax(0,1fr);gap:22px;padding:16px 0;border-bottom:1px solid var(--plan-line)}
+.trip-day-plan__time{font-size:13px;line-height:1.5;font-weight:700;font-variant-numeric:tabular-nums;color:var(--terra,#a94628);padding-top:1px}
+.trip-day-plan__timeline p{font-size:14px;color:var(--plan-muted);max-width:88ch}
+.trip-day-plan__timeline--compact{margin-top:14px}
+.trip-day-plan__timeline--compact li{padding:13px 0}
+.trip-day-plan__bookings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trip-day-plan__booking{display:flex;flex-direction:column;gap:10px;padding:19px;border:1px solid var(--plan-line);border-radius:10px;background:var(--plan-paper);min-width:0}
+.trip-day-plan__booking h4{margin:1px 0 0;font-size:18px}
+.trip-day-plan__booking p{font-size:14px}
+.trip-day-plan__booking-links{margin-top:auto;padding-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:11px 14px;font-size:13px}
+.trip-day-plan__muted{color:var(--plan-muted);font-size:13px!important}
+.trip-day-plan__more{display:grid;gap:10px;margin-top:28px}
+.trip-day-plan__details{border:1px solid var(--plan-line);border-radius:9px;background:var(--plan-white);overflow:hidden}
+.trip-day-plan__details summary{display:list-item;cursor:pointer;padding:15px 18px;color:var(--plan-ink);font-size:15px;font-weight:650;line-height:1.45}
+.trip-day-plan__details summary:hover{background:var(--plan-paper)}
+.trip-day-plan__details[open] summary{border-bottom:1px solid var(--plan-line);background:var(--plan-paper)}
+.trip-day-plan__details-body{padding:18px;font-size:14px}
+.trip-day-plan__details-body>p+p{margin-top:10px}
+.trip-day-plan__details-body>.trip-day-plan__link{display:inline-block;margin-top:12px}
+.trip-day-plan__table-wrap{overflow-x:auto;max-width:100%;margin:16px 0;border:1px solid var(--plan-line);border-radius:6px}
+.trip-day-plan table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;text-align:left}
+.trip-day-plan caption{text-align:left;font-weight:650;padding:11px 13px;background:var(--plan-sage);color:var(--plan-ink)}
+.trip-day-plan th,.trip-day-plan td{padding:10px 13px;border-bottom:1px solid var(--plan-line);vertical-align:top}
+.trip-day-plan thead th{font-size:11px;color:var(--plan-muted);font-weight:700;background:var(--plan-paper)}
+.trip-day-plan tbody th{font-weight:650;min-width:130px}
+.trip-day-plan tbody tr:last-child>*{border-bottom:0}
+.trip-day-plan__status-notes{display:grid;gap:20px}
+.trip-day-plan__status-notes .trip-day-plan__link{display:inline-block;margin-top:7px;font-size:12px}
+#calendar-shared-plan{scroll-margin-top:24px}
+#calendar-shared-plan:focus{outline:none}
+@media(max-width:700px){.trip-day-plan{padding:18px 15px;margin-top:20px;border-radius:11px}.trip-day-plan h2{font-size:31px;letter-spacing:-.6px}.trip-day-plan h3{font-size:25px}.trip-day-plan__lead{font-size:15px}.trip-day-plan__meta{gap:7px 11px;font-size:11px}.trip-day-plan__photos,.trip-day-plan__bookings,.trip-day-plan__route{grid-template-columns:1fr}.trip-day-plan__photos{gap:14px;margin:20px 0}.trip-day-plan__route{padding:17px;gap:15px}.trip-day-plan__route .trip-day-plan__button{width:100%}.trip-day-plan__timeline li{grid-template-columns:1fr;gap:4px;padding:15px 0}.trip-day-plan__time{font-size:12px}.trip-day-plan__timeline h4{font-size:15px}.trip-day-plan__timeline p{font-size:13px}.trip-day-plan__booking{padding:16px}.trip-day-plan__details summary{padding:14px;font-size:14px}.trip-day-plan__details-body{padding:14px}.trip-day-plan th,.trip-day-plan td{padding:9px 10px;min-width:92px}.trip-day-plan table{font-size:12px}.trip-day-plan__notice{padding:12px 14px;font-size:13px}.trip-day-plan__section{margin-top:25px}}
+@media(prefers-reduced-motion:reduce){.trip-day-plan *{scroll-behavior:auto}}

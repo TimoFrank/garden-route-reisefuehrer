@@ -310,15 +310,18 @@ window.GUIDE_STOPS = [
     region: 'Garden Route',
     photo: 'wilderness',
     alt: 'Wilderness zwischen Lagune und Indischem Ozean',
-    summary: 'Vom Touw River durch den Wald zum Wasserfall oder bei Ebbe zu den Felsbecken.',
-    detail: 'Der Touw River verbindet in Wilderness eine Paddelstrecke mit einem Waldweg. Östlich des Ortes beginnt bei Swartvlei der Strandweg zu Gericke’s Point. Für den Flussausflug zählt die verfügbare Zeit, für den Strandweg vor allem die Tide.',
+    summary: 'Am 16. Dezember morgens zum Wasserfall und gegen 14 Uhr zu den Gezeitenbecken am Gericke’s Point.',
+    detail: 'Der Tagesplan für den 16. Dezember verbindet Eden Adventures ab 08:00 Uhr mit Gericke’s Point bei Niedrigwasser gegen 14:10 Uhr und einem Abendessen bei The Girls on the Square um 18:30 Uhr. Zeiten, Google-Maps-Routen, Preise, Bilder und die Wanderalternative stehen im Kalender. Feiertagsöffnung, Kanustrecke und Reservierungen sind noch zu bestätigen.',
+    planDate: '2026-12-16',
     category: 'Natur',
     activities: [
       {
         title: 'Auf dem Touw River paddeln',
         image: 'https://eden.co.za/wp-content/uploads/2019/07/Canoe-River-600x377.jpg',
         imageAlt: 'Ein Kanu auf dem Touw River zwischen bewaldeten Ufern',
-        detail: 'Das erste Stück zum Wasserfall führt im Kanu flussaufwärts. Danach geht es zu Fuß durch den Wald weiter.',
+        detail: 'Für den 16. Dezember von 08:00 bis etwa 12:15 Uhr geplant. Ab Fairy Knowe Hotel paddeln und zum Wasserfall wandern. Das Doppelkanu kostet 650 Rand für fünf Stunden. Mit 270 Rand Parkgebühr je internationalem Erwachsenen sind es 1.190 Rand für zwei ohne passende Wild Card. Öffnung und vollständige Strecke vorher bestätigen lassen.',
+        planDate: '2026-12-16',
+        mapQuery: 'Eden Adventures Fairy Knowe Hotel Wilderness South Africa',
         url: 'https://eden.co.za/services/',
         label: 'Eden Adventures'
       },
@@ -326,7 +329,9 @@ window.GUIDE_STOPS = [
         title: 'Gericke’s Point bei Ebbe',
         image: 'https://www.visitknysna.co.za/wp-content/uploads/2022/11/Gerickes-Point-Tidal-Pools-Small-1024x684.jpg',
         imageAlt: 'Gezeitenbecken zwischen den Felsen vor der Brandung am Gericke’s Point',
-        detail: 'Vom Strand bei Swartvlei führt der Weg zu den Felsbecken. Hinweg und Rückweg lassen sich mit der örtlichen Gezeitentabelle planen.',
+        detail: 'Am 16. Dezember um 13:15 Uhr am Parkplatz Swartvlei Beach starten. Ungefähr vier Kilometer hin und zurück. Die Prognosen nennen Niedrigwasser um 14:08 Uhr am Point und 14:15 Uhr in Sedgefield. Rückweg etwa 14:30 Uhr beginnen. Bei starker Brandung oder überspültem Zugang auslassen.',
+        planDate: '2026-12-16',
+        mapQuery: 'Swartvlei Beach Parking Sedgefield South Africa',
         url: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/',
         label: 'Visit Knysna'
       },
