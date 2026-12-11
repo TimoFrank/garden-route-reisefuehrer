@@ -239,6 +239,41 @@
       "lat": -34.1813429,
       "lng": 22.150234,
       "source": "https://www.blueshedroasters.co.za/"
+    },
+    "white-shark-projects": {
+      "id": "white-shark-projects",
+      "label": "White Shark Projects: Basis in Kleinbaai",
+      "lat": -34.615621,
+      "lng": 19.35458,
+      "source": "https://www.whitesharkprojects.co.za/directions/"
+    },
+    "fatbike-roundhouse": {
+      "id": "fatbike-roundhouse",
+      "label": "Fatbike Tours: The Roundhouse in De Kelders",
+      "lat": -34.561976,
+      "lng": 19.357183,
+      "source": "https://fatbiketours.co.za/contact/"
+    },
+    "jordan-wine-estate": {
+      "id": "jordan-wine-estate",
+      "label": "Jordan Wine Estate",
+      "lat": -33.942956,
+      "lng": 18.744216,
+      "source": "https://www.jordanwines.com/contact/"
+    },
+    "schotia-reception": {
+      "id": "schotia-reception",
+      "label": "Schotia: Rezeption an der N10",
+      "lat": -33.578857,
+      "lng": 25.902779,
+      "source": "https://www.west2wildcoast.co.za/listing/schotia-game-reserve-tours/"
+    },
+    "knysna-orientation": {
+      "id": "knysna-orientation",
+      "label": "Knysna zur Orientierung, kein Treffpunkt",
+      "lat": -34.035,
+      "lng": 23.048,
+      "source": "https://sahistory.org.za/place/knysna-garden-route-western-province"
     }
   },
   "routes": {
@@ -801,6 +836,104 @@
       "description": "Möglicher Zwischenstopp auf der Fahrt von Swellendam nach Wilderness. Nach der Höhlenführung folgt Blue Shed Coffee in Mossel Bay. Die Führung um 11 Uhr ist ein Vorschlag und noch nicht gebucht.",
       "note": "Zutritt zu Pinnacle Point und zur Höhle nur mit bestätigter Führung. Der Anbieter muss Treffpunkt und Beginn bestätigen. Für den Höhlenbesuch, die Zufahrt im Estate und Pausen zusätzliche Zeit einplanen.",
       "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=-34.021111%2C20.441944&destination=-33.9932378%2C22.5786317&travelmode=driving&waypoints=-34.1954177%2C22.0937084%7C-34.205623%2C22.090255%7C-34.1813429%2C22.150234"
+    },
+    "ausflug-shark-cage-diving": {
+      "id": "ausflug-shark-cage-diving",
+      "title": "Anfahrt zu White Shark Projects in Kleinbaai",
+      "kind": "excursion",
+      "stopIds": [
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "white-shark-projects"
+      ],
+      "activityKey": "pearly-beach/Shark Cage Diving bei Gansbaai",
+      "date": "2026-12-13",
+      "description": "Option für den 13. Dezember. Die Tour ist noch nicht gebucht.",
+      "note": "Die Route zeigt die Anfahrt zur Basis an der 16 Geelbek Street in Kleinbaai. Treffpunkt und Uhrzeit mit dem Anbieter bestätigen. Die Bootsfahrt ist nicht als Straßenroute dargestellt."
+    },
+    "ausflug-fatbike": {
+      "id": "ausflug-fatbike",
+      "title": "Anfahrt zur Dünentour mit dem Fatbike",
+      "kind": "excursion",
+      "stopIds": [
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "fatbike-roundhouse"
+      ],
+      "activityKey": "pearly-beach/Mit dem Fatbike durch die Dünen",
+      "date": "2026-12-13",
+      "description": "Option für den 13. Dezember. Die Tour ist noch nicht gebucht.",
+      "note": "Anfahrt zum Treffpunkt The Roundhouse an der 61 Ingang Street in De Kelders. Die eigentliche Dünentour führt ein Guide. Die Karte enthält keinen GPS-Track der Fahrradtour."
+    },
+    "ausflug-girls": {
+      "id": "ausflug-girls",
+      "title": "The Girls on the Square",
+      "kind": "excursion",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "girls"
+      ],
+      "activityKey": "wilderness/The Girls on the Square",
+      "date": "2026-12-16",
+      "description": "Abendessen am 16. Dezember um 18:30 Uhr geplant. Tisch und Feiertagsöffnung sind noch zu bestätigen.",
+      "note": "Die Anfahrt beginnt im Zentrum von Wilderness. Von dort ist das Restaurant am Garden Square auch zu Fuß schnell erreichbar."
+    },
+    "ausflug-jordan": {
+      "id": "ausflug-jordan",
+      "title": "Optional über Jordan Wine Estate",
+      "kind": "excursion",
+      "stopIds": [
+        "simons-town",
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "simons-town",
+        "jordan-wine-estate",
+        "pearly-beach"
+      ],
+      "activityKey": "pearly-beach/Optional über Jordan Wine Estate",
+      "date": "2026-12-12",
+      "description": "Optionale Anfahrt von Simon’s Town über Jordan Wine Estate nach Pearly Beach am 12. Dezember.",
+      "note": "Zusätzlichen Aufenthalt am Weingut einplanen. Besuchsmöglichkeit und Reservierung direkt mit Jordan Wine Estate klären."
+    },
+    "ausflug-schotia": {
+      "id": "ausflug-schotia",
+      "title": "Schotia Tooth & Claw Safari",
+      "kind": "excursion",
+      "stopIds": [
+        "addo"
+      ],
+      "waypointIds": [
+        "addo-main",
+        "schotia-reception"
+      ],
+      "activityKey": "addo/Schotia Tooth & Claw Safari",
+      "date": "2026-12-22",
+      "description": "Geplante Anfahrt vom Addo Main Camp zur Schotia-Rezeption am 22. Dezember.",
+      "note": "Die Route zeigt die Anfahrt zur Rezeption an der N10. Besuchsdatum, Treffzeit und einen möglichen Transfer vorab mit dem Anbieter bestätigen."
+    },
+    "ausflug-concordia": {
+      "id": "ausflug-concordia",
+      "title": "Concordia: Anfahrt nach Knysna, Treffpunkt offen",
+      "kind": "excursion",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "knysna-orientation"
+      ],
+      "activityKey": "wilderness/Mit Gloria Rozani durch Concordia",
+      "date": "2026-12-17",
+      "description": "Orientierungsroute für einen möglichen Besuch mit Gloria Rozani am 17. Dezember.",
+      "note": "Die Route endet im Zentrum von Knysna und dient nur der Orientierung. Den genauen Treffpunkt vor der Fahrt mit Gloria Rozani vereinbaren. Der Pin ist kein Treffpunkt und die Linie zeigt nicht die Führung durch Concordia."
     }
   },
   "stageRouteIds": [

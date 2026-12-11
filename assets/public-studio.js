@@ -279,14 +279,15 @@ function mapView() {
   const routes = window.TRIP_ROUTES?.routes || {};
   const dayRoutes = Object.values(routes).filter(route => route.kind === 'day');
   const routeIdeas = [...activityList.filter(item => item.userIdea).map(item => ({name: item.title, area: item.area || item.stop.name, stop: item.stop.id, url: item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : item.url)})), ...tips.filter(item => item.userIdea).map(item => ({name: item.name, area: item.area, stop: item.stop, url: item.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery)}))];
-  return `<div class="wrap page">${heading('Westkap und Ostkap', 'Die Reisekarte', 'Alle Etappen als Straßenroute. Wählt eine Fahrt oder einen Ausflug, um die Strecke und ihre Zwischenstopps zu sehen.')}
-    ${window.TripRouteMaps?.render({routeIds: Object.keys(routes), overview: true, title: 'Von Kapstadt bis Addo', description: 'Die farbigen Linien zeigen eure Fahrten zwischen den acht Etappen. Über die Auswahl findet ihr auch alle Ausflugsrouten.'}) || '<p>Die Routenkarte konnte nicht geladen werden. Die Etappenseiten und Google-Maps-Links bleiben erreichbar.</p>'}
-    <section class="panel"><h2>Die Etappen</h2>${itineraryList(stopLink)}<a class="link map-calendar-link" href="#kalender">Etappen im Kalender</a></section>
+  return `<div class="wrap page map-page">${heading('Eure Reise', 'Die Reisekarte', 'Wählt eine Route. Öffnet die große Karte zum Verschieben oder startet Google Maps.')}
+    ${window.TripRouteMaps?.render({routeIds: Object.keys(routes), overview: true, title: 'Von Kapstadt bis Addo'}) || '<p>Die Routenkarte konnte nicht geladen werden. Die Etappenseiten und Google-Maps-Links bleiben erreichbar.</p>'}
+    <details class="map-directory"><summary>Etappen und Tagespläne ansehen</summary><div class="map-directory__body"><section><h2>Die Etappen</h2>${itineraryList(stopLink)}<a class="link map-calendar-link" href="#kalender">Etappen im Kalender</a></section>
     ${dayRoutes.length ? `<section class="route-ideas"><h2 class="subhead">Tagesrouten</h2><div class="grid tip-grid">${dayRoutes.map(route => `<article class="tip-card"><div class="mini">${esc((route.date || '').split('-').reverse().join('.'))}</div><h3>${esc(route.title)}</h3><p class="tip-description">${esc(route.description || route.note || '')}</p><div class="tip-links"><a class="link" href="#route/${esc(route.id)}">Route auf der Karte ${icon('route')}</a><a class="link" href="${esc(routePlanDestination(route))}">Zeiten und Tagesplan ${icon('arrow')}</a></div></article>`).join('')}</div></section>` : ''}
-    ${routeIdeas.length ? `<section class="route-ideas"><h2 class="subhead">Eure Ideen auf der Route</h2><div class="grid tip-grid">${stops.map(stop => {
+    </div></details>
+    ${routeIdeas.length ? `<details class="map-directory"><summary>Weitere Orte und Ideen</summary><div class="map-directory__body"><div class="grid tip-grid">${stops.map(stop => {
       const items = routeIdeas.filter(item => item.stop === stop.id);
       return items.length ? `<article class="tip-card"><h3><a href="${stopLink(stop)}">${esc(stop.name)}</a></h3><ul>${items.map(item => `<li><a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.name)} ${icon('pin')}</a><span>${esc(item.area)}</span></li>`).join('')}</ul></article>` : '';
-    }).join('')}</div></section>` : ''}</div>`;
+    }).join('')}</div></div></details>` : ''}</div>`;
 }
 function routeDetail(id) {
   const route = window.TRIP_ROUTES?.routes?.[id];
@@ -296,8 +297,8 @@ function routeDetail(id) {
   const backUrl = stop ? stopLink(stop) : '#karte';
   const backLabel = stop ? 'Zur Etappe ' + stop.name : 'Zur Reisekarte';
   const planUrl = routePlanDestination(route);
-  return `<div class="wrap page"><a class="back" href="${esc(backUrl)}">${icon('back')}${esc(backLabel)}</a>
-    ${heading('Unterwegs in Südafrika', esc(route.title), esc(route.description || 'Der Straßenverlauf mit allen Haltepunkten.'))}
+  return `<div class="wrap page route-detail-page"><a class="back" href="${esc(backUrl)}">${icon('back')}${esc(backLabel)}</a>
+    ${heading('Eure Fahrtroute', esc(route.title), 'Karte groß öffnen oder direkt die Navigation starten.')}
     ${window.TripRouteMaps?.render({routeIds: [id], title: 'Eure Fahrtroute'}) || ''}
     ${activity ? `<section class="panel"><h2>Zum Ausflug</h2><p>${esc(activity.detail)}</p><a class="link" href="${esc(activity.url)}" target="_blank" rel="noopener noreferrer">${esc(activity.label)} ${icon('external')}</a></section>` : ''}
     <div class="page-actions">${planUrl ? `<a class="action" href="${esc(planUrl)}">Zum Tagesplan ${icon('arrow')}</a>` : ''}<a class="action secondary" href="#karte">Alle Routen ansehen ${icon('map')}</a></div></div>`;
@@ -334,6 +335,14 @@ function render(moveFocus = false) {
     const current = link.hash === '#' + active;
     link.classList.toggle('active', current);
     if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  }
+  const activeNav = document.querySelector('.navigation a[aria-current="page"]');
+  if (activeNav) {
+    const navigation = activeNav.parentElement;
+    if (navigation.scrollWidth > navigation.clientWidth) {
+      const position = activeNav.getBoundingClientRect().left - navigation.getBoundingClientRect().left + navigation.scrollLeft;
+      navigation.scrollLeft = Math.max(0, position - (navigation.clientWidth - activeNav.offsetWidth) / 2);
+    }
   }
   if (route === 'reiseplan') {
     const current = main.querySelector('.map-list a[href="'+planLink(stop || stops[0])+'"]');

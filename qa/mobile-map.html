@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Mobile Kartenprüfung</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#e8ede3;color:#203b36;font:15px/1.5 system-ui,sans-serif}
+    header{padding:16px 24px;background:#fffefa;border-bottom:1px solid #c7cec2;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    h1{font-size:18px;margin:0 12px 0 0}
+    label{display:flex;gap:8px;align-items:center}
+    button,select{font:inherit;min-height:44px;border:1px solid #aebdad;background:#fffefa;border-radius:6px;padding:8px;color:#203b36}
+    main{display:flex;justify-content:center;padding:20px;overflow:auto}
+    iframe{display:block;flex:none;border:1px solid #aebdad;background:#fffefa;height:844px;width:390px;border-radius:10px}
+    output{font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mobile Kartenprüfung</h1>
+    <label>Breite<select id="width"><option>320</option><option>375</option><option selected>390</option><option>430</option></select></label>
+    <label>Ansicht<select id="view"><option value="karte">Reisekarte</option><option value="etappe/wilderness">Etappe Wilderness</option><option value="kalender/2026-12-16">Kalender Wilderness</option><option value="route/tag-de-hoop">De Hoop</option></select></label>
+    <button type="button" id="check">Breite prüfen</button>
+    <output id="result" aria-live="polite"></output>
+  </header>
+  <main><iframe id="preview" title="Reisestudio in schmaler Ansicht" src="../index.html#karte"></iframe></main>
+  <script>
+    const preview = document.getElementById('preview');
+    const result = document.getElementById('result');
+    function check() {
+      const page = preview.contentDocument.documentElement;
+      result.textContent = 'Ansicht ' + page.clientWidth + ' px · Inhalt ' + page.scrollWidth + ' px' + (page.scrollWidth > page.clientWidth ? ' · Überlauf' : ' · Passt');
+    }
+    document.getElementById('width').addEventListener('change', event => {
+      preview.style.width = event.target.value + 'px';
+      setTimeout(check, 150);
+    });
+    document.getElementById('view').addEventListener('change', event => {
+      preview.src = '../index.html#' + event.target.value;
+    });
+    document.getElementById('check').addEventListener('click', check);
+    preview.addEventListener('load', () => setTimeout(check, 150));
+  </script>
+</body>
+</html>

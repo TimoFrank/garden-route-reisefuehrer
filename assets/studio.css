@@ -296,4 +296,18 @@ img[data-place="addo"]{object-position:center 86%}
   .navigation{grid-row:2;grid-column:1/-1;display:flex;width:100%;min-width:0;gap:23px;margin:8px 0 0;overflow-x:auto;scrollbar-width:thin;justify-content:flex-start}
   .navigation a{flex:none;min-height:44px;font-size:14px;white-space:nowrap}
 }
-
+.map-directory{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:hidden}
+.map-directory>summary{padding:16px 19px;min-height:52px;font-size:15px;font-weight:650;color:var(--ink);cursor:pointer;line-height:1.5}
+.map-directory>summary:focus-visible{outline:3px solid #d78043;outline-offset:-3px}
+.map-directory[open]>summary{border-bottom:1px solid var(--line)}
+.map-directory__body{padding:20px;min-width:0}
+.map-directory__body h2{font-size:27px;margin-bottom:12px}
+.map-directory .route-ideas{margin-top:24px}
+.map-page>.view-heading{margin-bottom:18px}
+@media(max-width:750px){
+  .map-page,.route-detail-page{padding-top:20px}
+  .map-page>.view-heading h1,.route-detail-page>.view-heading h1{font-size:30px;line-height:1.16;letter-spacing:-.6px;overflow-wrap:anywhere}
+  .map-page>.view-heading p,.route-detail-page>.view-heading p{font-size:14px;line-height:1.5}
+  .map-page>.view-heading .kicker,.route-detail-page>.view-heading .kicker{display:none}
+  .map-directory__body{padding:16px}
+}
