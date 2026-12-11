@@ -87,6 +87,7 @@ window.GUIDE_STOPS = [
   },
   {
     id: 'pearly-beach',
+    dayPlanId: 'de-hoop-14-dezember',
     stay: {
       name: 'Strandbungalow in der ersten Reihe',
       url: 'https://www.airbnb.de/rooms/1739067350215890180',
@@ -167,15 +168,122 @@ window.GUIDE_STOPS = [
     region: 'Overberg',
     photo: 'swellendam',
     alt: 'Das Drostdy Museum in Swellendam',
-    summary: 'Swellendam am Fuß der Langeberge und ein Abstecher zu den Dünen von De Hoop.',
-    detail: 'Im Landesinneren liegt Swellendam vor den Langebergen. Wer zwischen Küste und Bergland unterwegs ist, kann bei Koppie Alleen in De Hoop anhalten. Dort liegen weiße Dünen und flache Gezeitenbecken nahe beieinander.',
+    summary: 'Am 14. Dezember über De Hoop nach Swellendam. Mit Tagesplan, Marine Walk und Google-Maps-Routen.',
+    detail: 'Am Montag, 14. Dezember, führt die Fahrt von Pearly Beach über Bredasdorp zu den Dünen und Gezeitenbecken von Koppie Alleen. Empfohlene Abfahrt ist um 07:00 Uhr, die Ankunft in Swellendam gegen 17:00 bis 17:30 Uhr. Der ausführliche Tagesplan enthält die Zufahrt, Tourkosten, eine selbstständige Alternative und den Mittagsstopp.',
+    dayPlan: {
+      id: 'de-hoop-14-dezember',
+      date: '2026-12-14',
+      title: 'Über De Hoop nach Swellendam',
+      intro: 'Von Pearly Beach zu den weißen Dünen und Gezeitenbecken von Koppie Alleen. Danach Mittagessen am Meer und Weiterfahrt nach Swellendam. Recherche vom 11. Dezember 2026. Alle Zeiten sind südafrikanische Ortszeit. Die Führung ist eine Empfehlung, ihre Verfügbarkeit ist noch nicht bestätigt.',
+      facts: [
+        {label: 'Abfahrt Pearly Beach', value: '07:00 Uhr'},
+        {label: 'Niedrigwasser', value: '12:13 Uhr'},
+        {label: 'Geplante Torausfahrt', value: '15:30 bis 15:45 Uhr'},
+        {label: 'Ankunft Swellendam', value: '17:00 bis 17:30 Uhr'}
+      ],
+      routes: [
+        {
+          label: 'Hinfahrt in Google Maps',
+          detail: 'Pearly Beach → Bredasdorp → De Hoop Haupttor → Opstal-Rezeption → Parkplatz Koppie Alleen. Etwa 3 bis 3¼ Stunden mit kurzen Stopps einplanen.',
+          url: 'https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries'
+        },
+        {
+          label: 'Weiterfahrt in Google Maps',
+          detail: 'Parkplatz Koppie Alleen → De Hoop Haupttor → Swellendam. Etwa 2 bis 2½ Stunden zuzüglich längerer Tierstopps einplanen. Fähren vermeiden ist voreingestellt.',
+          url: 'https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries'
+        }
+      ],
+      schedule: [
+        {time: '06:30', title: 'Frühstück und Abreise vorbereiten', detail: 'In Pearly Beach frühstücken, Gepäck einladen und auschecken.'},
+        {time: '07:00', title: 'Abfahrt in Pearly Beach', detail: 'Über Bredasdorp zur ausgeschilderten De Hoop Collection fahren. Für eine selbstständige Wanderung ist auch 07:30 Uhr sinnvoll.'},
+        {time: 'Etwa 08:15 bis 08:30', title: 'Kurzer Stopp in Bredasdorp', detail: 'Tanken, Toilette und Kaffee zum Mitnehmen. Ein längeres Frühstück unterwegs würde den Zeitpuffer verkleinern.'},
+        {time: '09:45 bis 10:15', title: 'Parktor und Opstal-Rezeption', detail: 'Eintritt bezahlen, aktuelle Tide und Tagesgastzeiten prüfen. Bei Teilnahme an der Führung Treffpunkt und Start bestätigen lassen.'},
+        {time: 'Bis 10:45', title: 'Am Parkplatz Koppie Alleen', detail: 'Ab Opstal sind es weitere 13 km beziehungsweise etwa 25 Minuten. Schuhe, Wasser und Sonnenschutz mitnehmen.'},
+        {time: 'Etwa 11:15 bis 13:15', title: 'Marine Walk oder eigene Küstentour', detail: 'Die Führung dauert rund zwei Stunden. Ihr rechnerischer Start ist eine Stunde vor Niedrigwasser um 12:13 Uhr. Ohne bestätigte Führung die Gezeitenbecken und den Strand selbst erkunden.'},
+        {time: '13:30 bis 14:20', title: 'Mittagessen im Bites Beach Café', detail: 'Direkt bei Koppie Alleen mit Meerblick. Regulär täglich geöffnet, die Küche schließt um 15:00 Uhr. Ein Tisch ist nicht reserviert.'},
+        {time: '14:20 bis 14:45', title: 'Dünenblick und Fotos', detail: 'Kurzer Abschluss an der Küste. Bei späterem Tourende oder längerer Mittagspause diesen Teil kürzen.'},
+        {time: '14:45', title: 'Von der Küste zurückfahren', detail: 'Langsam durch das Reservat fahren und einzelne Tierstopps einplanen.'},
+        {time: '15:30 bis 15:45', title: 'Ausfahrt am Haupttor', detail: 'Vorsichtshalber vor dem veröffentlichten Tagesgast-Check-out um 16:00 Uhr ausfahren. Weiter über die ausgeschilderte Verbindung Richtung Spitskop und N2.'},
+        {time: 'Etwa 17:00 bis 17:30', title: 'Ankunft in Swellendam', detail: 'Einchecken in der Wohnung Ten Damme und den Abend in Swellendam verbringen.'}
+      ],
+      options: [
+        {
+          title: 'Geführter Marine Walk',
+          text: 'Unsere Empfehlung für die Gezeitenbecken. Ein Guide erklärt die Meeresbewohner und hilft beim Entdecken. Dauer etwa zwei Stunden, rechnerisch ab 11:13 Uhr. Für den Plan auf 11:15 Uhr gerundet.',
+          cost: 'Tour etwa R360 bis R390 pro Erwachsenem plus R60 Eintritt. Mit R450 pro Person beziehungsweise R900 für zwei Erwachsene planen.',
+          availability: 'Freie Plätze, genauer Treffpunkt und endgültiger Preis für den 14. Dezember sind online nicht bestätigt. Der Anbieter bittet um Bestätigung der Tide am Vortag.'
+        },
+        {
+          title: 'Selbstständig zu Felsen und Dünen',
+          text: 'Ab dem Parkplatz über den Boardwalk ans Wasser. Links liegen Felsplatten und Gezeitenbecken, rechts Strand und Dünen. Von etwa 11:00 bis 13:00 Uhr mit selbst gewähltem Umkehrpunkt gehen. Es ist keine feste Rundtour.',
+          cost: 'R60 Eintritt pro Erwachsenem, zusammen R120 für zwei. Für den selbstständigen Beach Walk ist keine zusätzliche Aktivitätsgebühr ausgewiesen.',
+          availability: 'Ohne Guide möglich. Am Tor Zugang, Tide und Bedingungen prüfen. Beide Küstenrichtungen eignen sich laut CapeNature besonders bei Niedrigwasser.'
+        }
+      ],
+      sections: [
+        {
+          title: 'Zufahrt und Schotterstraßen',
+          paragraphs: [
+            'Ab Bredasdorp etwa 6 km auf der R319 Richtung Swellendam, dann rechts Richtung De Hoop, Malgas und Infanta. Nach ungefähr 33 km Schotter rechts beim Schild De Hoop Collection / Melkkamer. Weitere 7 km führen zum Haupttor und 8 km zur Opstal-Rezeption. Von dort sind es 13 km beziehungsweise 25 Minuten bis Koppie Alleen.',
+            'Für diesen Küstenbesuch die Collection-Zufahrt benutzen. Potberg liegt in einem anderen Bereich des Reservats. Auf der Weiterfahrt nach Swellendam der ausgeschilderten Verbindung über Spitskop zur N2 folgen. Die Maps-Links setzen das richtige Haupttor und den Küstenparkplatz als Ziele. Fähren vermeiden ist eine Routenpräferenz und keine Garantie für jede Neuberechnung.',
+            'Im Reservat sind fast alle Straßen unbefestigt. Die übliche Zufahrt wird auch mit normalen Pkw befahren. Der aktuelle Straßenzustand für Montag ist nicht bestätigt. Langsam über Wellblech und Schlaglöcher fahren und Navigationsvorschläge mit der offiziellen Wegbeschreibung abgleichen. Die Fahrzeiten im Plan sind großzügige Schätzungen.'
+          ]
+        },
+        {
+          title: 'Tide, Treffpunkt und Öffnungszeiten',
+          paragraphs: [
+            'Tidechecker prognostiziert für Montag, 14. Dezember, Niedrigwasser um 12:13 Uhr. Daraus ergibt sich ein möglicher Tourstart um 11:13 Uhr. Das ist keine bestätigte Abfahrtszeit. Wetter, Brandung und die vor Ort bestätigte Tide bestimmen den Ablauf.',
+            'Die allgemeine Tourseite nennt den meeting tree als Treffpunkt. Die offizielle Site Inspection Brochure nennt den Parkplatz Koppie Alleen. Deshalb vorab den genauen Treffpunkt klären und morgens Zeit für die Rezeption lassen.',
+            'Das De-Hoop-Collection-Tor ist montags von 07:00 bis 18:00 Uhr geöffnet. CapeNature nennt im weiterhin veröffentlichten Tagesgastblatt zusätzlich einen Check-out um 16:00 Uhr. Der Plan sieht deshalb eine Ausfahrt bis 15:45 Uhr vor.',
+            'Für die Führung spätestens am Sonntag, 13. Dezember, Startzeit, Treffpunkt, freie Plätze und Endpreis bei der Rezeption unter +27 28 542 1253 bestätigen lassen. Ohne bestätigte Plätze mit der selbstständigen Variante rechnen. Es ist nichts gebucht.'
+          ]
+        },
+        {
+          title: 'Mittagessen am Meer',
+          paragraphs: [
+            'Bites Beach Café liegt direkt bei Koppie Alleen mit Blick auf das Meer. Laut Betreiber täglich von 10:00 bis 16:00 Uhr geöffnet, Küchenschluss um 15:00 Uhr. Der geplante Stopp um 13:30 Uhr passt dazu. Eine konkrete Tischverfügbarkeit ist nicht bestätigt.',
+            'Die aktuell verlinkte Karte trägt den Stand November 2025. Beispiele sind geröstetes Gemüse mit Kichererbsen für R110, Garden Salad für R70 und Fish & Chips für R155. Für Essen und Getränk mit etwa R180 bis R250 pro Person planen. Die Preise können sich geändert haben.',
+            'Falls Bites voll ist, kommt das Fig Tree Restaurant in Opstal infrage. Es ist täglich von 08:00 bis 21:00 Uhr auch für Tagesgäste geöffnet. Dafür nach dem Walk etwa 25 Minuten zurückfahren und den zusätzlichen Dünenstopp kürzen.'
+          ]
+        },
+        {
+          title: 'Kosten für zwei Erwachsene',
+          paragraphs: [
+            'CapeNature nennt aktuell R60 Eintritt pro Erwachsenem. Das offiziell verlinkte Aktivitätenblatt 2025/26 nennt R360 für den Marine Walk. Ein Bericht vom 23. November 2026 nennt R390. Deshalb mit dem höheren Betrag planen und den endgültigen Preis bestätigen lassen.',
+            'Mit Führung, Eintritt und Mittagessen zusammen ungefähr R1.200 bis R1.400 für zwei Erwachsene einplanen. Ohne Führung ungefähr R480 bis R620. Benzin kommt jeweils hinzu.'
+          ]
+        },
+        {
+          title: 'Tierbeobachtung unterwegs',
+          paragraphs: [
+            'Bonteboks, Elandantilopen, Kap-Bergzebras und Strauße sind mögliche Beobachtungen während der Fahrt durch das Reservat. Am Vlei kommen Wasservögel hinzu. Langsame Fahrt und kurze Stopps lassen sich in den Zeitplan einbauen.',
+            'Wale sind am 14. Dezember ein möglicher Bonus. CapeNature nennt Juni bis November als reguläre Saison. Den Besuch deshalb für die Dünen, Gezeitenbecken und Landschaft planen. Eine Sichtung ist nicht garantiert.',
+            'Für eine zusätzliche Safari oder einen Abstecher zur Geierkolonie bei Potberg wäre der Transfer-Tag zu voll. An der Küste trittfeste Schuhe, Wasser und Sonnenschutz mitnehmen, Pflanzen und Meerestiere unberührt lassen und auf Brandung sowie den Rückweg achten.'
+          ]
+        }
+      ],
+      sources: [
+        {label: 'Gezeiten am 14. Dezember', url: 'https://tidechecker.com/south-africa/western-cape/de-hoop-nature-reserve/'},
+        {label: 'Marine Walk beim Anbieter', url: 'https://www.dehoopcollection.com/interpretive-marine-walk/'},
+        {label: 'Offizielle Aktivitätenliste und Broschüren', url: 'https://wetu.com/iBrochure/en/Information/19493/de_hoop_collection/Documentation'},
+        {label: 'CapeNature Tarifblatt 2026/27', url: 'https://www.capenature.co.za/uploads/files/De-Hoop-Tariff-Sheet.pdf'},
+        {label: 'CapeNature Tagesgastzeiten', url: 'https://www.capenature.co.za/uploads/files/Info-Sheet-Day-Visitors-De-Hoop-2025.pdf'},
+        {label: 'Offizielle Zufahrt mit Karte', url: 'https://www.dehoopcollection.com/wp-content/uploads/2025/07/De-Hoop-Directions-Map-2025.pdf'},
+        {label: 'Selbstständige Küstenwanderung', url: 'https://www.capenature.co.za/activities/day-hikes-de-hoop-nature-reserve'},
+        {label: 'Bites Beach Café und Öffnungszeiten', url: 'https://morukuru.com/accommodations/morukuru-beach-lodge/'},
+        {label: 'Bites Speisekarte, Stand November 2025', url: 'https://morukuru.com/wp-content/uploads/2025/11/Bites-Beach-Cafe-Menu-November-2025.pdf'},
+        {label: 'Bericht mit Tourpreis vom 23. November 2026', url: 'https://www.dailymaverick.co.za/article/2026-11-23-nekkid-women-find-connection-in-playing-underwater-nymphs/'},
+        {label: 'CapeNature Tierwelt und Walsaison', url: 'https://www.capenature.co.za/reserves/de-hoop-nature-reserve'},
+        {label: 'Reisebericht zur Anfahrt mit Pkw', url: 'https://www.ostrichtrails.com/africa/south-africa/de-hoop-nature-reserve/'}
+      ]
+    },
     category: 'Stadt',
     activities: [
       {
         title: 'Zu den Dünen von Koppie Alleen',
         image: 'assets/photos/de-hoop.webp',
         imageAlt: 'Küstendünen bei Koppie Alleen im De Hoop Nature Reserve',
-        detail: 'An diesem Küstenabschnitt des De Hoop Nature Reserve reichen die Dünen bis ans Meer. Für den Abstecher und die anschließende Fahrt nach Swellendam lohnt sich ein eigener Zeitpuffer.',
+        detail: 'Am 14. Dezember auf der Fahrt von Pearly Beach nach Swellendam einplanen. Abfahrt um 07:00 Uhr, Küstenankunft bis 10:45 Uhr. Niedrigwasser um 12:13 Uhr. Über den Boardwalk zu den Gezeitenbecken und Dünen, danach Mittagessen im Bites Beach Café. Der verlinkte Tagesplan enthält alle Zeiten und Routen.',
         url: 'https://www.dehoopcollection.com/location/',
         label: 'De Hoop Collection'
       },
@@ -183,7 +291,7 @@ window.GUIDE_STOPS = [
         title: 'Mit einem Guide an die Felsküste',
         image: 'https://www.dehoopcollection.com/wp-content/uploads/MarineWalk-2.jpg',
         imageAlt: 'Eine geführte Gruppe am Strand vor der freiliegenden Felsküste von De Hoop',
-        detail: 'Bei Niedrigwasser führt der Marine Walk zu den Gezeitenbecken. Zur Startzeit gibt der Anbieter Auskunft, da sie sich nach der Tide richtet.',
+        detail: 'Für den 14. Dezember rechnerisch etwa 11:15 bis 13:15 Uhr. Die Führung beginnt laut Anbieter eine Stunde vor Niedrigwasser. Mit R390 pro Erwachsenem plus R60 Eintritt planen. Freie Plätze, Treffpunkt und Preis am Vortag bestätigen lassen. Ohne Zusage ist die selbstständige Küstenwanderung die Alternative.',
         url: 'https://www.dehoopcollection.com/interpretive-marine-walk/',
         label: 'De Hoop Collection'
       }

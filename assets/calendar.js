@@ -120,13 +120,14 @@
       const stage = stageFor(day);
       const departure = departureFor(day);
       const count = Object.values(plans).filter(date => date === iso(day)).length;
+      const sharedPlan = (window.GUIDE_STOPS || []).find(stop => stop.dayPlan?.date === iso(day))?.dayPlan;
       const current = currentDate === iso(day);
       const selected = day === selectedDay;
-      const label = [formatDay(day, true), stage ? stageName(stage) : departure ? 'Abreise aus ' + stageName(departure) : 'Kein Etappenplan', current ? 'Heute' : '', count ? count + ' eigene Planeinträge' : ''].filter(Boolean).join(', ');
+      const label = [formatDay(day, true), stage ? stageName(stage) : departure ? 'Abreise aus ' + stageName(departure) : 'Kein Etappenplan', current ? 'Heute' : '', sharedPlan ? sharedPlan.title : '', count ? count + ' eigene Planeinträge' : ''].filter(Boolean).join(', ');
       cells.push(`<a href="${dateLink(day)}" class="calendar-cell${stageStyle(stage || departure)}${selected ? ' calendar-selected' : ''}${current ? ' calendar-today' : ''}${!stage && !departure ? ' calendar-outside' : ''}" aria-label="${escape(label)}"${selected ? ' aria-current="date"' : ''}>
         <span class="calendar-cell-top"><span class="calendar-day-number">${day}</span>${current ? '<span class="calendar-today-label">Heute</span>' : ''}</span>
         ${stage ? `<span class="calendar-cell-stage"><span class="calendar-stage-full">${escape(stage.short)}</span><span class="calendar-stage-mobile">${escape(stage.mobile)}</span></span>` : departure ? '<span class="calendar-cell-stage calendar-departure"><span class="calendar-stage-full">Abreise</span><span class="calendar-stage-mobile">Ende</span></span>' : ''}
-        ${count ? `<span class="calendar-entry-count">${count}<span class="calendar-count-label"> geplant</span></span>` : ''}
+        ${count || sharedPlan ? `<span class="calendar-entry-count">${count || 1}<span class="calendar-count-label">${count ? ' geplant' : ' Tagesplan'}</span></span>` : ''}
       </a>`);
     }
     cells.push('<span class="calendar-empty" aria-hidden="true"></span>'.repeat(3));
@@ -141,6 +142,7 @@
     const stage = stageFor(selectedDay);
     const departure = departureFor(selectedDay);
     const name = stageName(stage);
+    const sharedPlan = window.TripDayPlans?.calendarNote(iso(selectedDay)) || '';
     let journey = '';
     if (departure && stage) journey = `<p class="calendar-transfer">Fahrt von <strong>${escape(stageName(departure))}</strong> nach <strong>${escape(name)}</strong></p>`;
     else if (stage && selectedDay === stage.start) journey = `<p class="calendar-transfer">Anreise in ${escape(name)}</p>`;
@@ -149,7 +151,7 @@
       <p class="calendar-eyebrow">Ausgewählter Reisetag</p><h2 id="calendar-day-heading" tabindex="-1">${escape(formatDay(selectedDay, true))}</h2>
       ${stage ? `<a class="calendar-place" href="#etappe/${escape(stage.id)}">${escape(name)}</a><p class="calendar-stay-period">Etappe vom ${stage.start}. bis ${stage.end}. Dezember</p>` : !departure ? '<p>Für diesen Tag ist noch keine Etappe hinterlegt.</p>' : ''}
       ${journey}${stage ? `<p class="calendar-overnight">Übernachtung in ${escape(name)}</p>` : ''}
-      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${scheduledItems(ideas)}<p class="calendar-booking-note">Ein Planeintrag ist eine eigene Planung. Er bestätigt keine Buchung.</p></div></aside>`;
+      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${sharedPlan}${!sharedPlan || ideas.some(item => plans[item.key] === iso(selectedDay)) ? scheduledItems(ideas) : ''}<p class="calendar-booking-note">Ein Planeintrag ist eine eigene Planung. Er bestätigt keine Buchung.</p></div></aside>`;
   }
   function dateOptions(item) {
     const stage = stages.find(entry => entry.id === item.stop);
