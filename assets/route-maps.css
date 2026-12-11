@@ -5,8 +5,8 @@
 .route-map__heading p{font-size:14px;line-height:1.5;color:var(--muted,#60706a);margin:8px 0 0;max-width:75ch}
 .route-map__controls{padding:0 22px}
 .route-map__controls:empty{display:none}
-.route-map__kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#edf0e7;border:1px solid #d9dfd1;border-radius:9px;margin-bottom:14px}
-.route-map__kinds button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:8px 5px;border:0;border-radius:6px;background:transparent;color:var(--ink,#203b36);font:650 16px/1.2 var(--sans,sans-serif);cursor:pointer}
+.route-map__kinds{display:flex;flex-wrap:wrap;gap:5px;padding:4px;background:#edf0e7;border:1px solid #d9dfd1;border-radius:9px;margin-bottom:14px}
+.route-map__kinds button{display:flex;align-items:center;justify-content:center;flex:1 1 auto;white-space:nowrap;min-width:0;min-height:44px;padding:8px 5px;border:0;border-radius:6px;background:transparent;color:var(--ink,#203b36);font:650 16px/1.2 var(--sans,sans-serif);cursor:pointer}
 .route-map__kinds button[aria-pressed="true"]{background:var(--ink,#203b36);color:#fffefa;box-shadow:0 1px 3px #203b3624}
 .route-map__kinds button:hover:not([aria-pressed="true"]){background:#e0e6d9}
 .route-map__choose{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 14px;margin-bottom:14px}
