@@ -128,7 +128,7 @@ function filterCatalog() {
   if (!root) return;
   catalogQuery = main.querySelector('#catalog-search').value;
   const query = searchable(catalogQuery.trim());
-  const entries = catalogEntries.filter(entry => entry.category === root.dataset.category && (!root.dataset.stop || entry.stopId === root.dataset.stop) && searchable([entry.name, entry.area, entry.text].join(' ')).includes(query));
+  const entries = catalogEntries.filter(entry => entry.category === root.dataset.category && (!root.dataset.stop || entry.stopId === root.dataset.stop) && searchable([entry.name, entry.area, entry.text, entry.item.label, entry.item.url, entry.item.mapQuery, entry.item.sourceLabel].join(' ')).includes(query));
   main.querySelector('#catalog-count').textContent = entries.length === 1 ? '1 Eintrag' : entries.length + ' Einträge';
   main.querySelector('#catalog-results').innerHTML = entries.length ? entries.map(catalogCard).join('') : '<div class="panel empty"><h2>Keine passenden Einträge</h2><p>Versuche einen anderen Ort, Suchbegriff oder eine andere Kategorie.</p><button class="action secondary" data-clear-catalog>Suche zurücksetzen</button></div>';
 }

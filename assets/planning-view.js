@@ -173,10 +173,13 @@
       ? window.TripRouteMaps.render({routeIds: [preferred.id], title: archived ? 'Route der früheren Planung' : 'Route für diesen Tag', plainDetails: true}) : '';
     let body = map || '<h2>Route</h2><div class="planning-empty"><p>Für diesen Tag ist keine interaktive Route hinterlegt.</p>' + link('Zur Reisekarte', '#karte', 'planning-button planning-button--quiet') + '</div>';
     if (routes.length > 1) body += infoSection('Weitere Routen an diesem Tag', links(routes.slice(1).map(route => ({label: route.title, url: '#route/' + encodeURIComponent(route.id)}))));
-    const references = routeReferences(plan);
+    const visibleUrls = new Set(map ? [preferred.googleUrl, ...items(preferred.navigationLinks).map(item => item.url)].filter(Boolean) : []);
+    const references = routeReferences(plan).filter(item => !visibleUrls.has(item.url));
     if (!map && preferred?.googleUrl) references.unshift({label: 'Route in Google Maps', url: preferred.googleUrl});
     if (!map && preferred?.navigationLinks) references.push(...preferred.navigationLinks);
-    body += infoSection('Anfahrt und Teilstrecken', paragraph(plan.route?.description || plan.route?.note) + links(references));
+    const routeText = plan.route?.description || plan.route?.note;
+    const repeatedText = map && [preferred.description, preferred.note].includes(routeText);
+    body += infoSection('Anfahrt und Teilstrecken', paragraph(repeatedText ? '' : routeText) + links(references));
     return body;
   }
   function bookingCard(booking, index) {

@@ -25,7 +25,7 @@
     <button type="button" id="check">Breite prüfen</button>
     <output id="result" aria-live="polite"></output>
   </header>
-  <main><iframe id="preview" title="Reisestudio in schmaler Ansicht" src="../?v=clear20261211a#reiseplan"></iframe></main>
+  <main><iframe id="preview" title="Reisestudio in schmaler Ansicht" src="../?v=clear20261211b#reiseplan"></iframe></main>
   <script>
     const preview = document.getElementById('preview');
     const result = document.getElementById('result');
@@ -38,7 +38,7 @@
       setTimeout(check, 150);
     });
     document.getElementById('view').addEventListener('change', event => {
-      preview.src = '../?v=clear20261211a#' + event.target.value;
+      preview.src = '../?v=clear20261211b#' + event.target.value;
     });
     document.getElementById('check').addEventListener('click', check);
     preview.addEventListener('load', () => setTimeout(check, 150));

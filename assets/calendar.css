@@ -70,3 +70,6 @@ a.calendar-outside{border-color:var(--line)}
 .calendar-archive-note{margin-top:18px;padding:12px 15px;border:1px solid var(--line);border-radius:8px;background:#f3f1e9;color:var(--muted);font-size:13px}
 .calendar-archive-note p{margin:0}
 .calendar-archive-note a{display:flex;align-items:center;min-height:44px;color:var(--terra);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+
+.calendar-past-days{margin-top:32px}
+.calendar-past-days>h2{font-size:25px;margin:0 0 14px}

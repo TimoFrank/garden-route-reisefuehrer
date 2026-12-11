@@ -192,7 +192,12 @@
   function renderAgenda() {
     readPlans();
     const current = today();
-    return `<div class="wrap page calendar-page" data-calendar-root data-calendar-view="list">${heading('list')}<ol class="calendar-agenda">${days().map(day => `<li><a class="calendar-agenda-card${day.date === current ? ' calendar-agenda-today' : ''}" href="${dateLink(day.date)}"${day.date === current ? ' aria-current="date"' : ''}><time class="calendar-agenda-date" datetime="${escape(day.date)}"><span>${escape(weekday(day.date))}</span><strong>${Number(day.date.slice(-2))}</strong><span>Dez</span></time><div class="calendar-agenda-copy"><p class="calendar-agenda-place">${escape(day.stopName || 'Reisetag')}${day.date === current ? '<span>Heute</span>' : ''}</p><h2>${escape(day.title || day.stopName || 'Freier Reisetag')}</h2>${day.summary ? `<p class="calendar-agenda-summary">${escape(brief(day.summary))}</p>` : ''}</div><span class="calendar-agenda-arrow" aria-hidden="true">›</span></a></li>`).join('')}</ol></div>`;
+    const allDays = days();
+    const inTrip = current >= iso(3) && current <= iso(26);
+    const upcoming = inTrip ? allDays.filter(day => day.date >= current) : allDays;
+    const past = inTrip ? allDays.filter(day => day.date < current) : [];
+    const cards = entries => entries.map(day => `<li><a class="calendar-agenda-card${day.date === current ? ' calendar-agenda-today' : ''}" href="${dateLink(day.date)}"${day.date === current ? ' aria-current="date"' : ''}><time class="calendar-agenda-date" datetime="${escape(day.date)}"><span>${escape(weekday(day.date))}</span><strong>${Number(day.date.slice(-2))}</strong><span>Dez</span></time><div class="calendar-agenda-copy"><p class="calendar-agenda-place">${escape(day.stopName || 'Reisetag')}${day.date === current ? '<span>Heute</span>' : ''}</p><h2>${escape(day.title || day.stopName || 'Freier Reisetag')}</h2>${day.summary ? `<p class="calendar-agenda-summary">${escape(brief(day.summary))}</p>` : ''}</div><span class="calendar-agenda-arrow" aria-hidden="true">›</span></a></li>`).join('');
+    return `<div class="wrap page calendar-page" data-calendar-root data-calendar-view="list">${heading('list')}<ol class="calendar-agenda"${inTrip ? ' aria-label="Aktuelle und kommende Tage"' : ''}>${cards(upcoming)}</ol>${past.length ? `<section class="calendar-past-days" aria-labelledby="calendar-past-heading"><h2 id="calendar-past-heading">Vergangene Tage</h2><ol class="calendar-agenda">${cards(past)}</ol></section>` : ''}</div>`;
   }
   function renderStageLinks(stopId) {
     const stage = stages.find(item => item.id === stopId);
