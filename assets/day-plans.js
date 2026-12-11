@@ -80,7 +80,9 @@ window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
     ],
     photos: [
       {src: 'https://eden.co.za/wp-content/uploads/2019/07/Canoe-River-600x377.jpg', alt: 'Ein Kanu auf dem Touw River zwischen bewaldeten Ufern', caption: 'Mit dem Kanu durch den Wald', credit: 'Eden Adventures', creditUrl: 'https://eden.co.za/services/'},
-      {src: 'https://www.visitknysna.co.za/wp-content/uploads/2022/11/Gerickes-Point-Tidal-Pools-Small-1024x684.jpg', alt: 'Gezeitenbecken zwischen den Felsen am Gericke’s Point', caption: 'Gericke’s Point bei Niedrigwasser', credit: 'Visit Knysna', creditUrl: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/'}
+      {src: 'https://www.visitknysna.co.za/wp-content/uploads/2022/11/Gerickes-Point-Tidal-Pools-Small-1024x684.jpg', alt: 'Gezeitenbecken zwischen den Felsen am Gericke’s Point', caption: 'Gericke’s Point bei Niedrigwasser', credit: 'Visit Knysna', creditUrl: 'https://www.visitknysna.co.za/explore/for-the-family/explore-the-magnificent-rock-pools-at-gerickes-point/'},
+      {src: 'https://static.wixstatic.com/media/2c8932_7605c5e43a2441babd21d80b5f85df89~mv2.jpg', alt: 'Gartenrestaurant The Girls on the Square am Abend mit Lichterketten und Palmen', caption: 'Abendessen im Garten bei The Girls', credit: 'The Girls on the Square', creditUrl: 'https://www.thegirls.co.za/about'},
+      {src: 'https://static.wixstatic.com/media/2c8932_9d119c5874d4465d9664d3ddf025c4b3~mv2.jpg', alt: 'Garnelen mit Blattsalat und Gurke aus der Fotogalerie von The Girls on the Square', caption: 'Ein Gericht aus der Restaurantgalerie', credit: 'The Girls on the Square', creditUrl: 'https://www.thegirls.co.za/'}
     ],
     route: {
       label: 'Fahrtroute in Google Maps öffnen',
@@ -128,7 +130,7 @@ window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
       ]
     },
     bookings: [
-      {title: 'Eden Adventures', status: 'Noch anzufragen', detail: 'Doppelkanu für den 16. Dezember ab 08:00 Uhr. Feiertagsöffnung, verfügbare Boote, flussaufwärtige Strecke bis zum Anlegeplatz und Wasserfallweg bestätigen lassen.', url: 'https://eden.co.za/make-a-reservation/', label: 'Kanu anfragen', phone: '+27 44 877 0179', hours: 'Regulär laut Unternehmensprofil täglich 08:00 bis 17:00 Uhr. Feiertag nicht gesondert bestätigt.'},
+      {title: 'Eden Adventures', status: 'Noch anzufragen', detail: 'Doppelkanu für den 16. Dezember ab 08:00 Uhr. Feiertagsöffnung, Verfügbarkeit, Gesamtpreis und komplette flussaufwärtige Wasserfallroute bestätigen lassen. Kontakt per E-Mail an info@eden.co.za oder telefonisch. Auf der offiziellen Website wurde kein Online-Checkout gefunden.', url: 'mailto:info@eden.co.za?subject=Canoe%20enquiry%20for%2016%20December%202026', label: 'Anfrage per E-Mail', phone: '+27 44 877 0179', hours: 'Regulär laut Unternehmensprofil täglich 08:00 bis 17:00 Uhr. Feiertag nicht gesondert bestätigt.'},
       {title: 'The Girls on the Square', status: 'Noch zu reservieren', detail: 'Tisch für zwei um 18:30 Uhr anfragen. Gartenrestaurant im Ortszentrum. Der Tisch ist bislang nicht gebucht.', url: 'https://wa.link/gtvzsc', label: 'Tisch per WhatsApp anfragen', phone: '+27 44 877 0445', hours: 'Regulär täglich 09:00 bis 22:30 Uhr. Feiertagsöffnung bestätigen lassen.'},
       {title: 'SANParks Ebb-and-Flow', status: 'Alternative', detail: 'Aktuelle Kanumiete, Ausgabezeit und Streckenfreigaben bei der Rezeption erfragen. Ein Preisvorteil gegenüber Eden ist nicht belegt.', url: 'https://www.sanparks.org/parks/garden-route/contact', label: 'SANParks kontaktieren', phone: '+27 44 877 1197', hours: 'Büro regulär 07:00 bis 17:30 Uhr. Die 24-Stunden-Rezeption bestätigt keine durchgehende Kanuausgabe.'},
       {title: 'Salinas Beach Restaurant', status: 'Spontane Restaurantalternative', detail: 'Meerblick, Fisch, Sushi und Salate. Nach Gericke’s Point gegen 15:45 oder 16:00 Uhr möglich. Normale Tische werden ohne Reservierung nach Ankunft vergeben. Wartezeit einplanen.', url: 'https://www.salinas.co.za/visit-us/', label: 'Salinas: Besuchsinformationen', phone: '+27 44 877 0001', hours: 'Regulär täglich 11:00 bis 21:30 Uhr. Keine ausdrückliche Feiertagsbestätigung gefunden.'}
@@ -151,6 +153,7 @@ window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
     ],
     sources: [
       {label: 'Eden: Route und Preise', url: 'https://eden.co.za/services/'},
+      {label: 'Eden: E-Mail, Telefon und Anfahrt', url: 'https://eden.co.za/make-a-reservation/'},
       {label: 'SANParks: Parkgebühren', url: 'https://www.sanparks.org/parks/garden-route/rates-entry-fees'},
       {label: 'SANParks: Wassersport', url: 'https://www.sanparks.org/parks/garden-route/what-to-do/activities/water-sports'},
       {label: 'SANParks: Wanderwege', url: 'https://www.sanparks.org/parks/garden-route/what-to-do/activities/hikes-walks-trails'},
@@ -487,4 +490,3 @@ window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
     ]
   }
 });
-

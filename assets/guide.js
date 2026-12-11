@@ -454,6 +454,17 @@ window.GUIDE_STOPS = [
         "label": "Visit Knysna"
       },
       {
+        "id": "the-girls-on-the-square",
+        "title": "The Girls on the Square",
+        "image": "https://static.wixstatic.com/media/2c8932_7605c5e43a2441babd21d80b5f85df89~mv2.jpg",
+        "imageAlt": "Gartenrestaurant The Girls on the Square am Abend mit Lichterketten und Palmen",
+        "detail": "Für den 16. Dezember um 18:30 Uhr für zwei Personen geplant. Abendessen im Gartenrestaurant am Garden Square in Wilderness. Tisch und Feiertagsöffnung sind noch zu bestätigen.",
+        "planDate": "2026-12-16",
+        "mapQuery": "The Girls on the Square Garden Square Wilderness South Africa",
+        "url": "https://www.thegirls.co.za/",
+        "label": "The Girls on the Square"
+      },
+      {
         "id": "point-of-human-origins",
         "title": "Point of Human Origins",
         "date": "",
