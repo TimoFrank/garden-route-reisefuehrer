@@ -33,10 +33,10 @@
     const entry = resolve(stop);
     if (!entry) return '';
     const {plan} = entry;
-    return `<section class="dayplan-teaser" aria-label="${escape(plan.title)}"><div class="dayplan-teaser-heading"><div><p class="mini">${escape(dateLabel(plan.date))}</p><h2>${escape(plan.title)}</h2></div><a class="action" href="${link(plan)}">Tagesplan ansehen <span aria-hidden="true">→</span></a></div>${facts(plan)}${routeLinks(plan, true)}</section>`;
+    return `<section class="dayplan-teaser" aria-label="${escape(plan.title)}"><div class="dayplan-teaser-heading"><div><p class="mini">${escape(plan.archived ? "Zurückgestellt, ohne neuen Termin" : dateLabel(plan.date))}</p><h2>${escape(plan.title)}</h2></div><a class="action" href="${link(plan)}">Tagesplan ansehen <span aria-hidden="true">→</span></a></div>${facts(plan)}${routeLinks(plan, true)}</section>`;
   }
   function calendarNote(date) {
-    const entry = plans().find(item => item.plan.date === date);
+    const entry = plans().find(item => !item.plan.archived && item.plan.date === date);
     if (!entry) return '';
     const {plan} = entry;
     const timings = (plan.facts || []).filter(fact => /abfahrt|ankunft/i.test(fact.label));
@@ -47,10 +47,10 @@
     if (!entry) return '<div class="wrap page"><section class="panel empty"><h1>Tagesplan nicht gefunden</h1><p>Wähle eine Etappe im Reiseplan.</p><a class="action" href="#reiseplan">Zum Reiseplan</a></section></div>';
     const {stop, plan} = entry;
     return `<div class="wrap page dayplan-page"><a class="back" href="#etappe/${escape(stop.id)}"><span aria-hidden="true">←</span> Zur Etappe ${escape(stop.name)}</a>
-      <header class="dayplan-heading"><div class="kicker">${escape(dateLabel(plan.date))}</div><h1>${escape(plan.title)}</h1><p>${escape(plan.intro)}</p>${facts(plan)}</header>
-      ${window.TripRouteMaps?.forDay(plan.date) || ''}
+      <header class="dayplan-heading"><div class="kicker">${escape(plan.archived ? "Frühere Planung, derzeit zurückgestellt" : dateLabel(plan.date))}</div><h1>${escape(plan.title)}</h1><p>${escape(plan.intro)}</p>${facts(plan)}</header>
+      ${plan.archived ? (window.TripRouteMaps?.render({routeIds: Object.values(window.TRIP_ROUTES?.routes || {}).filter(route => route.planId === plan.id).map(route => route.id), title: 'De Hoop als offene Alternative'}) || '') : (window.TripRouteMaps?.forDay(plan.date) || '')}
       <section class="dayplan-section" aria-labelledby="dayplan-routes-title"><h2 id="dayplan-routes-title">Eure Fahrtrouten</h2>${routeLinks(plan)}</section>
-      <section class="dayplan-section dayplan-schedule-section" aria-labelledby="dayplan-schedule-title"><div class="dayplan-section-heading"><h2 id="dayplan-schedule-title">So läuft der Tag</h2><span class="dayplan-timezone">Alle Zeiten sind Ortszeit</span></div><ol class="dayplan-schedule">${(plan.schedule || []).map(item =>
+      <section class="dayplan-section dayplan-schedule-section" aria-labelledby="dayplan-schedule-title"><div class="dayplan-section-heading"><h2 id="dayplan-schedule-title">${plan.archived ? "Ursprünglicher Ablauf, derzeit nicht eingeplant" : "So läuft der Tag"}</h2><span class="dayplan-timezone">Alle Zeiten sind Ortszeit</span></div><ol class="dayplan-schedule">${(plan.schedule || []).map(item =>
         `<li><span class="dayplan-time">${escape(item.time)}</span><div><h3>${escape(item.title)}</h3>${item.detail ? `<p>${escape(item.detail)}</p>` : ''}</div></li>`
       ).join('')}</ol></section>
       ${(plan.options || []).length ? `<section class="dayplan-section" aria-labelledby="dayplan-options-title"><h2 id="dayplan-options-title">Geführt oder auf eigene Faust?</h2><div class="dayplan-options">${plan.options.map(option =>
@@ -58,7 +58,7 @@
       ).join('')}</div></section>` : ''}
       <div class="dayplan-details">${(plan.sections || []).map(section => `<section class="dayplan-section"><h2>${escape(section.title)}</h2>${(section.paragraphs || []).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</section>`).join('')}</div>
       ${(plan.sources || []).length ? `<section class="dayplan-section dayplan-sources" aria-labelledby="dayplan-sources-title"><h2 id="dayplan-sources-title">Quellen und weitere Informationen</h2><ul>${plan.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul></section>` : ''}
-      <div class="dayplan-footer-actions"><a class="action secondary" href="#kalender/${escape(plan.date)}">Im Reisekalender ansehen</a><a class="link" href="#etappe/${escape(stop.id)}">Zur Etappe ${escape(stop.name)} <span aria-hidden="true">→</span></a></div>
+      <div class="dayplan-footer-actions"><a class="action secondary" href="#kalender/${escape(plan.date)}">${plan.archived ? "Zum aktuellen Tagesplan" : "Im Reisekalender ansehen"}</a><a class="link" href="#etappe/${escape(stop.id)}">Zur Etappe ${escape(stop.name)} <span aria-hidden="true">→</span></a></div>
     </div>`;
   }
   window.TripDayPlans = {render, teaser, calendarNote};
@@ -164,3 +164,327 @@ window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
     ]
   }
 });
+
+
+window.TRIP_DAY_PLANS = Object.assign(window.TRIP_DAY_PLANS || {}, {
+  "2026-12-13": {
+    "id": "pearly-options-2026-12-13",
+    "date": "2026-12-13",
+    "title": "Pearly Beach: ein freier Tag für eure Auswahl",
+    "summary": "Shark Cage Diving mit Afrikanos oder ein Landtag mit Klipgat und Dünen. Die Entscheidung ist offen.",
+    "status": "Optionen, noch nicht gebucht",
+    "checkedAt": "2026-12-11",
+    "notes": [
+      "Der Horse Trail ist auf Montag, 14. Dezember, um 11:00 Uhr verschoben.",
+      "Ein Haupterlebnis wählen. Die Shark-Cage-Treffzeit steht erst nach Anbieterbestätigung fest. Einen zweiten festen Tourtermin deshalb nicht eng anschließen."
+    ],
+    "route": {
+      "label": "Mögliche Sonntagsrunde in Google Maps",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly+Beach%2C+South+Africa&destination=Pearly+Beach%2C+South+Africa&waypoints=Kleinbaai%2C+South+Africa%7CAfrikanos+Restaurant%2C+Gansbaai%2C+South+Africa%7CDe+Kelders%2C+South+Africa&travelmode=driving",
+      "note": "Optionale Runde über Kleinbaai, Afrikanos und De Kelders. Nach der Entscheidung die nicht benötigten Stopps in Maps entfernen. Grob 30 bis 45 Minuten je Anfahrt aus Pearly Beach vorsehen."
+    },
+    "schedule": [
+      {
+        "time": "Vormittag offen",
+        "title": "Option A: Shark Cage Diving",
+        "detail": "Bei White Shark Projects oder Marine Dynamics einen frühen Termin anfragen. Vor Ort drei bis vier Stunden plus Anfahrt freihalten. Die tatsächliche Uhrzeit und Verfügbarkeit sind noch offen."
+      },
+      {
+        "time": "Nach der Tour",
+        "title": "Afrikanos",
+        "detail": "Spätes Mittagessen und optional eine etwa 45-minütige Pond Tour. Tischzeit erst nach bestätigter Rückkehr planen."
+      },
+      {
+        "time": "Nachmittag frei",
+        "title": "Küstenblick oder Strandpause",
+        "detail": "Kurzer oberer Küstenweg bei De Kelders oder zurück nach Pearly Beach. Keine feste spätnachmittägliche Höhlenrunde vorsehen."
+      }
+    ],
+    "bookings": [
+      {
+        "title": "White Shark Projects",
+        "status": "Entscheidung offen",
+        "detail": "R2.900 pro internationalem Erwachsenen. Tourzeiten erst am Vortag bestätigt. Es gibt keine Garantie für eine bestimmte Haiart.",
+        "url": "https://www.whitesharkprojects.co.za/shark-cage-dive-bookings/",
+        "label": "Preise und Buchung prüfen"
+      },
+      {
+        "title": "Marine Dynamics",
+        "status": "Alternativer Hai-Anbieter",
+        "detail": "R3.655 plus R150 Conservation Fee pro internationalem Erwachsenen. Kostenloser Besuch im Penguin & Seabird Sanctuary enthalten.",
+        "url": "https://sharkwatchsa.com/rates-and-info/",
+        "label": "Anbieter und Preise"
+      },
+      {
+        "title": "Afrikanos",
+        "status": "Noch nicht reserviert",
+        "detail": "Restaurant sonntags ab 11:00 Uhr. Pond Tour R60 pro Erwachsenem, etwa 45 Minuten. Den Crocodile Dive für R550 würde ich als zusätzliche Aktivität niedriger priorisieren.",
+        "url": "https://afrikanos.co.za/services/",
+        "label": "Restaurant und Erlebnisse",
+        "phone": "+27 82 220 3344"
+      },
+      {
+        "title": "Fatbike durch die Dünen",
+        "status": "Alternative zum Shark Cage Dive",
+        "detail": "R1.400 pro Erwachsenen. Sommertermine regulär 09:00 bis 11:30 oder 16:00 bis 18:30 Uhr. Freie Plätze für Sonntag sind nicht bestätigt.",
+        "url": "https://fatbiketours.co.za/the-dunes-tour/",
+        "label": "Tour und Termine prüfen"
+      }
+    ],
+    "alternative": {
+      "title": "Option B: Klipgat, Afrikanos und optional Fatbike",
+      "detail": "Für einen Tag an Land die Höhle am Vormittag prüfen, danach essen gehen. Der Nachmittag bleibt flexibel.",
+      "schedule": [
+        {
+          "time": "Gegen 10:30",
+          "title": "Klipgat Cave",
+          "detail": "Etwa 60 bis 90 Minuten für Höhle und Aussicht vorsehen. Aktuelle Tide und Brandung vor Ort prüfen, Zugang über das De Kelders Gate."
+        },
+        {
+          "time": "Gegen 13:00",
+          "title": "Afrikanos",
+          "detail": "Mittagessen und optional eine Pond Tour."
+        },
+        {
+          "time": "16:00 bis 18:30",
+          "title": "Fatbike oder Strandpause",
+          "detail": "Die Dünenrunde nur nach bestätigter Buchung einplanen. Alternativ ohne weitere Reservierung den Strand genießen."
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Aktivitätenseite eurer Gastgeberin",
+        "url": "https://www.saltedfynbosstaying.com/activities"
+      },
+      {
+        "label": "White Shark Projects",
+        "url": "https://www.whitesharkprojects.co.za/shark-cage-dive-bookings/"
+      },
+      {
+        "label": "Marine Dynamics",
+        "url": "https://sharkwatchsa.com/rates-and-info/"
+      },
+      {
+        "label": "Afrikanos",
+        "url": "https://afrikanos.co.za/services/"
+      },
+      {
+        "label": "Walker Bay und Klipgat",
+        "url": "https://www.capenature.co.za/reserves/walker-bay-nature-reserve"
+      },
+      {
+        "label": "Fatbike Tours",
+        "url": "https://fatbiketours.co.za/the-dunes-tour/"
+      }
+    ]
+  },
+  "2026-12-14": {
+    "id": "horse-trail-swellendam-2026-12-14",
+    "date": "2026-12-14",
+    "title": "11:00 Uhr Horse Trail, danach Swellendam",
+    "summary": "Montagvormittag reiten, anschließend Mittagspause und direkte Weiterfahrt. De Hoop ist zurückgestellt.",
+    "status": "Horse Trail fest vereinbart",
+    "checkedAt": "2026-12-11",
+    "notes": [
+      "Start um 11:00 Uhr laut eurer Terminbestätigung vom 11. Dezember. Die genaue Trailvariante und Endzeit sind noch zu prüfen.",
+      "Der frühere Marine Walk um etwa 11:15 Uhr passt nicht mehr. Für De Hoop ist kein neuer Termin festgelegt."
+    ],
+    "route": {
+      "label": "Nach dem Horse Trail nach Swellendam",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly+Beach+Horse+Trails%2C+South+Africa&destination=Swellendam%2C+South+Africa&travelmode=driving",
+      "note": "Direkte Weiterfahrt ohne De-Hoop-Abstecher. Für Fahrt und kurze Stopps vorläufig zweieinhalb Stunden einplanen. Die genaue Ankunft hängt vom Rittende ab.",
+      "links": [
+        {
+          "label": "Anfahrt zum Horse Trail",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly+Beach%2C+South+Africa&destination=Pearly+Beach+Horse+Trails%2C+South+Africa&travelmode=driving"
+        },
+        {
+          "label": "Frühere De-Hoop-Recherche",
+          "url": "https://timofrank.github.io/garden-route-reisefuehrer/#tagesplan/de-hoop-14-dezember"
+        }
+      ]
+    },
+    "schedule": [
+      {
+        "time": "Bis 10:00",
+        "title": "Check-out und Gepäck",
+        "detail": "Auschecken und das Gepäck vor dem Ritt organisieren."
+      },
+      {
+        "time": "Gegen 10:30",
+        "title": "Am vereinbarten Treffpunkt sein",
+        "detail": "30 Minuten als Planungspuffer für Ankunft und Vorbereitung. Die verbindliche Treffzeit des Anbieters hat Vorrang."
+      },
+      {
+        "time": "11:00",
+        "title": "Pearly Beach Horse Trail",
+        "detail": "Fest vereinbarter Start. Vorläufig bis etwa 14:00 Uhr Zeit für den Ritt freihalten. Das ist keine bestätigte Endzeit."
+      },
+      {
+        "time": "Nach dem Ritt",
+        "title": "Umziehen und Mittagspause",
+        "detail": "Kurze flexible Pause einplanen. Bei späterem Tourende verschiebt sich die Abfahrt."
+      },
+      {
+        "time": "Gegen 14:30",
+        "title": "Direkt nach Swellendam fahren",
+        "detail": "Den De-Hoop-Abstecher auslassen. Fahrzeit mit Pause als Schätzung etwa zweieinhalb Stunden."
+      },
+      {
+        "time": "Gegen 17:00",
+        "title": "Ankunft in Swellendam",
+        "detail": "Einchecken und einen ruhigen Abend lassen. Die Ankunft ist eine Planungszeit."
+      }
+    ],
+    "bookings": [
+      {
+        "title": "Pearly Beach Horse Trails",
+        "status": "14. Dezember, 11:00 Uhr bestätigt",
+        "detail": "Genauen Treffpunkt, Ankunftszeit und Dauer aus der Anbieterbestätigung beachten.",
+        "url": "https://pbhorsetrails.co.za/trails/#premium-beach-trail",
+        "label": "Pearly Beach Horse Trails"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Pearly Beach Horse Trails",
+        "url": "https://pbhorsetrails.co.za/trails/#premium-beach-trail"
+      }
+    ]
+  },
+  "2026-12-15": {
+    "id": "human-origins-2026-12-15",
+    "date": "2026-12-15",
+    "title": "Vorschlag: Point of Human Origins auf dem Weg nach Wilderness",
+    "summary": "Höhlenführung in Mossel Bay, danach Blue Shed Coffee. Der Tourtermin ist noch offen.",
+    "status": "Vorschlag, noch nicht gebucht",
+    "checkedAt": "2026-12-11",
+    "notes": [
+      "11:00 Uhr ist die empfohlene Anfragezeit. Alternativ passt 13:00 Uhr. Beide Uhrzeiten sind reguläre Slots, keine bestätigten freien Plätze.",
+      "Für den Einlass ins Pinnacle Point Estate vorab buchen. Etwa 200 Stufen je Richtung führen zur Höhle."
+    ],
+    "route": {
+      "label": "Route über Pinnacle Point und Blue Shed",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Swellendam%2C+South+Africa&destination=Wilderness%2C+South+Africa&waypoints=Point+of+Human+Origins+Pinnacle+Point+Estate%2C+Mossel+Bay%2C+South+Africa%7CThe+Blue+Shed+Coffee+Roastery%2C+Mossel+Bay%2C+South+Africa&travelmode=driving",
+      "note": "Vorschlag entlang der ohnehin geplanten Etappe. Die Fahrzeiten enthalten Puffer und sind keine Live-Verkehrsprognose."
+    },
+    "schedule": [
+      {
+        "time": "08:15, Vorschlag",
+        "title": "Abfahrt Swellendam",
+        "detail": "Frühstück und Check-out vorher einplanen."
+      },
+      {
+        "time": "Gegen 10:30",
+        "title": "Pinnacle Point Estate",
+        "detail": "Zeit für Einlass und den bestätigten Treffpunkt vorsehen."
+      },
+      {
+        "time": "11:00 bis etwa 12:30",
+        "title": "Point of Human Origins",
+        "detail": "Gewünschter Termin für die 60- bis 90-minütige Höhlenführung. Noch anzufragen."
+      },
+      {
+        "time": "Gegen 13:00",
+        "title": "Blue Shed Coffee",
+        "detail": "Optionaler Kaffee- oder Lunchstopp in Mossel Bay."
+      },
+      {
+        "time": "Gegen 14:15",
+        "title": "Weiterfahrt nach Wilderness",
+        "detail": "Etwa eine Stunde mit Puffer bis Wilderness vorsehen. Die genaue Unterkunftsanfahrt zusätzlich prüfen."
+      }
+    ],
+    "bookings": [
+      {
+        "title": "Point of Human Origins",
+        "status": "Hohe Priorität, Termin anfragen",
+        "detail": "R350 pro Erwachsenen. Regulär werktags 09:00, 11:00, 13:00 und 15:00 Uhr. Für den 15. Dezember 11:00 Uhr anfragen. Keine Plätze bestätigt.",
+        "url": "https://www.humanorigin.co.za/contact/contact/",
+        "label": "Tour anfragen",
+        "phone": "+27 79 640 0004"
+      },
+      {
+        "title": "Tour mit Dr. Peter Nilssen",
+        "status": "Optionales Upgrade",
+        "detail": "Die persönliche Höhlenführung dauert etwa zwei Stunden. Die ausführliche Tour mit Vortrag drei bis vier Stunden. Preis und Verfügbarkeit auf Anfrage. Nur als Hauptprogramm des Tages wählen.",
+        "url": "https://www.humanorigin.co.za/activities/tours-with-dr-peter-nilssen/",
+        "label": "Tourvarianten ansehen"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Dauer, Zeiten und Preise",
+        "url": "https://www.humanorigin.co.za/activities/cave-visits/"
+      },
+      {
+        "label": "Treffpunkt und Zufahrt",
+        "url": "https://www.humanorigin.co.za/maps/find-us/"
+      },
+      {
+        "label": "Blue Shed Coffee",
+        "url": "https://www.blueshedroasters.co.za/"
+      }
+    ]
+  },
+  "2026-12-18": {
+    "id": "prodive-2026-12-18",
+    "date": "2026-12-18",
+    "title": "Gebucht: 2 Tank Dive mit Riff und Robben",
+    "summary": "07:00 Uhr Check-in bei Pro Dive, 08:00 Uhr Start der Reef & Seal Combo. Den Nachmittag locker lassen.",
+    "status": "Gebucht",
+    "checkedAt": "2026-12-11",
+    "notes": [
+      "Die Activitar-Bestätigung vom 10. Dezember wurde geprüft. 08:00 Uhr ist die Startzeit. Spätestens eine Stunde vorher am Tauchzentrum sein.",
+      "Eine feste Rückkehrzeit steht nicht in der Bestätigung. Die Website nennt drei bis vier Stunden für das Erlebnis. Robberg deshalb als Option am 17. Dezember prüfen."
+    ],
+    "route": {
+      "label": "Zum Treffpunkt bei Pro Dive",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Plettenberg+Bay%2C+South+Africa&destination=Beacon+Island+Hotel%2C+Plettenberg+Bay%2C+South+Africa&travelmode=driving",
+      "note": "Am Haupteingang außerhalb parken. Links vom Schlagbaum den Schildern folgen. Pro Dive liegt im Hotelkomplex neben den Volleyballplätzen."
+    },
+    "schedule": [
+      {
+        "time": "Spätestens 07:00",
+        "title": "Check-in bei Pro Dive",
+        "detail": "Anmelden, Ausrüstung anpassen und Einweisung erhalten. Brevet oder Logbuch mitbringen."
+      },
+      {
+        "time": "08:00",
+        "title": "Reef & Seal Combo",
+        "detail": "Gebuchter Start für die zwei Tauchgänge. Reihenfolge und Plätze bestimmt die Basis nach den Bedingungen."
+      },
+      {
+        "time": "Nach der Rückkehr",
+        "title": "Duschen, essen und Pause",
+        "detail": "Keine weitere feste Tour direkt anschließend planen. Die Endzeit ist nicht bestätigt."
+      },
+      {
+        "time": "Nachmittag optional",
+        "title": "Mungo Mill oder Strand",
+        "detail": "Ein kurzer Besuch im Old Nick Village bleibt eine Option, wenn Zeit und Energie passen."
+      }
+    ],
+    "bookings": [
+      {
+        "title": "Pro Dive Plettenberg Bay",
+        "status": "Gebucht und bestätigt",
+        "detail": "Freitag, 18. Dezember. Check-in 07:00 Uhr, Start 08:00 Uhr. Das Tauchzentrum bestätigt am Morgen die Durchführung nach Wetter und Seegang.",
+        "url": "https://prodiveplettenbergbay.activitar.com/services/6311",
+        "label": "Ablauf und Treffpunkt"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Pro Dive: Reef & Seal Combo",
+        "url": "https://prodiveplettenbergbay.activitar.com/services/6311"
+      },
+      {
+        "label": "Mungo Mill",
+        "url": "https://mungo.co.za/about-us/our-mill/"
+      }
+    ]
+  }
+});
+

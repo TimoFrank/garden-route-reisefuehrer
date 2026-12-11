@@ -81,7 +81,7 @@
     return `<details class="trip-day-plan__details"><summary>${escape(alternative.title || 'Alternative ohne Kanu')}</summary><div class="trip-day-plan__details-body">
       ${alternative.detail ? `<p>${escape(alternative.detail)}</p>` : ''}${alternative.cost ? `<p><strong>${escape(alternative.cost)}</strong></p>` : ''}
       ${timeline(alternative.schedule, true)}${alternative.note ? `<p class="trip-day-plan__muted">${escape(alternative.note)}</p>` : ''}
-      ${alternative.url ? link('Wanderweg bei SANParks', alternative.url) : ''}
+      ${alternative.url ? link(alternative.label || 'Mehr zur Alternative', alternative.url) : ''}
     </div></details>`;
   }
   function statusPanel(values) {
@@ -110,3 +110,4 @@
   }
   window.TRIP_DAY_PLAN_UI = {render};
 }());
+

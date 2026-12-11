@@ -225,6 +225,20 @@
       "lat": -33.502697,
       "lng": 25.740234,
       "source": "https://www.openstreetmap.org/relation/18509854"
+    },
+    "prodive-beacon-island": {
+      "id": "prodive-beacon-island",
+      "label": "ProDive am Beacon Island Hotel",
+      "lat": -34.0605333,
+      "lng": 23.3790639,
+      "source": "https://prodiveplettenbergbay.activitar.com/directions"
+    },
+    "blue-shed": {
+      "id": "blue-shed",
+      "label": "The Blue Shed Coffee Roastery",
+      "lat": -34.1813429,
+      "lng": 22.150234,
+      "source": "https://www.blueshedroasters.co.za/"
     }
   },
   "routes": {
@@ -258,7 +272,7 @@
     },
     "etappe-pearly-beach-swellendam": {
       "id": "etappe-pearly-beach-swellendam",
-      "title": "Pearly Beach → Swellendam",
+      "title": "Pearly Beach → Horse Trail → Swellendam",
       "kind": "stage",
       "stopIds": [
         "pearly-beach",
@@ -266,27 +280,24 @@
       ],
       "waypointIds": [
         "pearly-beach",
-        "bredasdorp",
-        "de-hoop-gate",
-        "de-hoop-opstal",
-        "koppie-alleen",
-        "de-hoop-gate",
+        "horse-trails",
         "swellendam"
       ],
       "date": "2026-12-14",
-      "description": "Über Bredasdorp und das Collection-Haupttor zu Opstal und Koppie Alleen. Danach zurück über das Haupttor und die N2 nach Swellendam.",
-      "note": "Die Zufahrt führt über das Collection-Haupttor. Für die Schotterstrecken und Tierstopps mehr Zeit als die reine Fahrzeit einplanen.",
+      "description": "Um 11 Uhr zu Pearly Beach Horse Trails. Nach dem Strandritt direkt weiter nach Swellendam.",
+      "note": "Für den Ritt, das Umziehen, eine Pause und mögliche langsamere Straßenabschnitte zusätzlich Zeit einplanen. Die letzten Hofmeter am Horse Trail sind in der Straßenkarte nicht vollständig erfasst.",
       "navigationLinks": [
         {
-          "label": "Hinfahrt in Google Maps",
-          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+          "label": "Zum Horse Trail in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.667345%2C19.503841&destination=-34.659567%2C19.536941&travelmode=driving"
         },
         {
-          "label": "Weiterfahrt in Google Maps",
-          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
+          "label": "Nach Swellendam in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.659567%2C19.536941&destination=-34.021111%2C20.441944&travelmode=driving"
         }
       ],
-      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=-34.667345%2C19.503841&destination=-34.021111%2C20.441944&travelmode=driving&waypoints=-34.659567%2C19.536941",
+      "planId": "horse-trail-swellendam-2026-12-14"
     },
     "etappe-swellendam-wilderness": {
       "id": "etappe-swellendam-wilderness",
@@ -350,8 +361,8 @@
     },
     "tag-de-hoop": {
       "id": "tag-de-hoop",
-      "title": "De Hoop: Küste und Weiterfahrt nach Swellendam",
-      "kind": "day",
+      "title": "De Hoop als alternative Ausflugsroute",
+      "kind": "excursion",
       "stopIds": [
         "pearly-beach",
         "swellendam"
@@ -365,10 +376,9 @@
         "de-hoop-gate",
         "swellendam"
       ],
-      "date": "2026-12-14",
       "planId": "de-hoop-14-dezember",
-      "description": "Über Bredasdorp und das Collection-Haupttor zu Opstal und Koppie Alleen. Danach zurück über das Haupttor und die N2 nach Swellendam.",
-      "note": "Die Zufahrt führt über das Collection-Haupttor. Für die Schotterstrecken und Tierstopps mehr Zeit als die reine Fahrzeit einplanen.",
+      "description": "Alternative über Bredasdorp und das Collection-Haupttor nach Opstal und Koppie Alleen, danach weiter nach Swellendam. Ein neuer Termin ist offen.",
+      "note": "Am 14. Dezember ersetzt der Horse Trail mit direkter Weiterfahrt nach Swellendam diesen früheren Plan. Für einen anderen Tag müssen Gezeiten, Führung, Torzeiten und Fahrzeiten neu abgestimmt werden.",
       "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries",
       "navigationLinks": [
         {
@@ -512,7 +522,10 @@
         "horse-trails"
       ],
       "activityKey": "pearly-beach/Durch die Dünen zum Strand reiten",
-      "note": "Fahrt zur Zufahrt von Pearly Beach Horse Trails. An der Pearly-Beach-Abzweigung auf die gegenüberliegende Schotterstraße abbiegen, nach etwa 200 Metern rechts zum ausgeschilderten Hof. Die letzten Hofmeter sind in der Straßenkarte nicht vollständig erfasst. Die Reitstrecke bestimmt der Guide."
+      "note": "Fahrt zur Zufahrt von Pearly Beach Horse Trails. An der Pearly-Beach-Abzweigung auf die gegenüberliegende Schotterstraße abbiegen, nach etwa 200 Metern rechts zum ausgeschilderten Hof. Die letzten Hofmeter sind in der Straßenkarte nicht vollständig erfasst. Die Reitstrecke bestimmt der Guide.",
+      "date": "2026-12-14",
+      "planId": "horse-trail-swellendam-2026-12-14",
+      "description": "Horse Trail am Montag, 14. Dezember, um 11 Uhr. Anschließend Weiterfahrt nach Swellendam."
     },
     "ausflug-klipgat": {
       "id": "ausflug-klipgat",
@@ -559,8 +572,7 @@
         "swellendam"
       ],
       "activityKey": "swellendam/Zu den Dünen von Koppie Alleen",
-      "note": "Am 14. Dezember als Zwischenstopp von Pearly Beach nach Swellendam. Ab Koppie Alleen zu Fuß an die Küste.",
-      "date": "2026-12-14",
+      "note": "Am 14. Dezember ersetzt der Horse Trail mit direkter Weiterfahrt nach Swellendam diesen früheren Plan. Für einen anderen Tag müssen Gezeiten, Führung, Torzeiten und Fahrzeiten neu abgestimmt werden.",
       "planId": "de-hoop-14-dezember",
       "navigationLinks": [
         {
@@ -572,7 +584,8 @@
           "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
         }
       ],
-      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries",
+      "description": "Alternative über Bredasdorp und das Collection-Haupttor nach Opstal und Koppie Alleen, danach weiter nach Swellendam. Ein neuer Termin ist offen."
     },
     "ausflug-de-hoop-marine": {
       "id": "ausflug-de-hoop-marine",
@@ -591,8 +604,7 @@
         "swellendam"
       ],
       "activityKey": "swellendam/Mit einem Guide an die Felsküste",
-      "note": "Am 14. Dezember als Zwischenstopp von Pearly Beach nach Swellendam. Den Treffpunkt der Führung vorab bestätigen.",
-      "date": "2026-12-14",
+      "note": "Am 14. Dezember ersetzt der Horse Trail mit direkter Weiterfahrt nach Swellendam diesen früheren Plan. Für einen anderen Tag müssen Gezeiten, Führung, Torzeiten und Fahrzeiten neu abgestimmt werden.",
       "planId": "de-hoop-14-dezember",
       "navigationLinks": [
         {
@@ -604,7 +616,8 @@
           "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
         }
       ],
-      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries",
+      "description": "Alternative über Bredasdorp und das Collection-Haupttor nach Opstal und Koppie Alleen, danach weiter nach Swellendam. Ein neuer Termin ist offen."
     },
     "ausflug-eden": {
       "id": "ausflug-eden",
@@ -751,6 +764,43 @@
       ],
       "activityKey": "addo/Mit einem Guide in der Abenddämmerung",
       "note": "Anfahrt zum Main Camp für den geführten Sunset Drive. Treffpunkt, Check-in und Ausfahrt nach der Tour vorab klären."
+    },
+    "ausflug-prodive": {
+      "id": "ausflug-prodive",
+      "title": "2 Tank Dive: Reef & Seal Combo",
+      "kind": "excursion",
+      "stopIds": [
+        "plettenberg"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "prodive-beacon-island"
+      ],
+      "activityKey": "plettenberg/2 Tank Dive: Reef & Seal Combo",
+      "date": "2026-12-18",
+      "description": "Gebuchter Tauchgang am Freitag, 18. Dezember. Check-in um 07:00 Uhr, Beginn um 08:00 Uhr.",
+      "note": "Zum Haupteingang des Beacon Island Hotels fahren und außerhalb parken. Anschließend etwa fünf Minuten den ProDive-Schildern zur Basis neben den Volleyballplätzen folgen. Die Karte zeigt die Anfahrt. Die Tauchplätze bestimmt der Anbieter.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=-34.052778%2C23.369444&destination=-34.0605333%2C23.3790639&travelmode=driving"
+    },
+    "tag-human-origins": {
+      "id": "tag-human-origins",
+      "title": "Vorschlag: über Point of Human Origins und Blue Shed nach Wilderness",
+      "kind": "day",
+      "stopIds": [
+        "swellendam",
+        "wilderness"
+      ],
+      "waypointIds": [
+        "swellendam",
+        "pinnacle-gate",
+        "human-origins",
+        "blue-shed",
+        "wilderness"
+      ],
+      "date": "2026-12-15",
+      "description": "Möglicher Zwischenstopp auf der Fahrt von Swellendam nach Wilderness. Nach der Höhlenführung folgt Blue Shed Coffee in Mossel Bay. Die Führung um 11 Uhr ist ein Vorschlag und noch nicht gebucht.",
+      "note": "Zutritt zu Pinnacle Point und zur Höhle nur mit bestätigter Führung. Der Anbieter muss Treffpunkt und Beginn bestätigen. Für den Höhlenbesuch, die Zufahrt im Estate und Pausen zusätzliche Zeit einplanen.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=-34.021111%2C20.441944&destination=-33.9932378%2C22.5786317&travelmode=driving&waypoints=-34.1954177%2C22.0937084%7C-34.205623%2C22.090255%7C-34.1813429%2C22.150234"
     }
   },
   "stageRouteIds": [

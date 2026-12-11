@@ -1,5 +1,20 @@
 window.COLLECTION_TIPS = [
   {
+    "id": "salted-fynbos-activities",
+    "name": "Aktivitätenseite von Salted Fynbos",
+    "category": "Ausflüge & Natur",
+    "area": "Pearly Beach und Gansbaai",
+    "stop": "pearly-beach",
+    "date": "",
+    "status": "idea",
+    "userIdea": false,
+    "text": "Die Aktivitätenseite eurer Gastgeberin Sanmarie. Enthält unter anderem Shark Cage Diving, Afrikanos, Klipgat Cave, Dünen-Fatbike, Salted Charters und Weingüter. Einige Preise auf der Seite stammen aus 2025. Für Buchungen gelten die aktuellen Anbieterangaben.",
+    "mapQuery": "Pearly Beach South Africa",
+    "source": "https://www.saltedfynbosstaying.com/activities",
+    "sourceLabel": "Tipps der Gastgeberin",
+    "instagram": ""
+  },
+  {
     "id": "afrikanos-gansbaai",
     "name": "Afrikanos",
     "category": "Märkte & Genuss",
@@ -8,7 +23,7 @@ window.COLLECTION_TIPS = [
     "date": "",
     "status": "idea",
     "userIdea": true,
-    "text": "Restaurant und Krokodilerlebnis in Danger Point bei Gansbaai. Neben Essen und Cocktails gibt es Führungen am Krokodilteich und eine Aktivität im Wasser, bei der ein Edelstahlnetz Menschen und Tiere trennt. Welche Variante euch interessiert, bleibt offen.",
+    "text": "Offene Option am Sonntag, 13. Dezember: Mittagessen und kurze Crocodile Pond Tour bei Danger Point. Restaurant sonntags ab 11:00 Uhr. Pond Tour etwa 45 Minuten für R60 pro Erwachsenen, regulär stündlich von 11:00 bis 16:00 Uhr. Einen festen Tisch erst passend zur Rückkehr vom möglichen Shark Cage Dive planen.",
     "mapQuery": "Afrikanos, 48 Van Blommenstein Street, Danger Point, Gansbaai, South Africa",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=-34.6168144,19.3309558",
     "instagram": "",

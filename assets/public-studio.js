@@ -104,7 +104,7 @@ function activityItem(item, showPlace = false) {
   const mapUrl = item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : '');
   const routeId = window.TripRouteMaps?.routeIdForActivity(item.key);
   const routeLink = routeId ? `<a class="link" href="#route/${esc(routeId)}" aria-label="Fahrtroute für ${esc(item.title)} ansehen">Route ansehen ${icon('route')}</a>` : '';
-  const dayPlanLink = item.stop.dayPlan ? `<a class="link" href="#tagesplan/${encodeURIComponent(item.stop.dayPlan.id)}">Tagesplan und Fahrtrouten ${icon('route')}</a>` : '';
+  const dayPlanLink = item.stop.dayPlan ? `<a class="link" href="#tagesplan/${encodeURIComponent(item.stop.dayPlan.id)}">${item.stop.dayPlan.archived ? "Frühere De-Hoop-Planung" : "Tagesplan und Fahrtrouten"} ${icon('route')}</a>` : '';
   const calendarPlan = Object.values(window.GUIDE_DAY_PLANS || {}).find(plan => (plan.ideaKeys || []).includes(item.key));
   return `<article class="activity${item.image ? '' : ' activity-text'}">${item.image ? `<div class="activity-media"><a class="activity-photo" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)} bei ${esc(item.label)} ansehen">
     <span class="photo-fallback" aria-hidden="true">Zum Ausflug ${icon('external')}</span>
@@ -373,4 +373,5 @@ document.querySelector('.skip').addEventListener('click', event => { event.preve
 document.querySelector('#saved-icon').innerHTML = icon('bookmark');
 loadSelection();
 render();
+
 

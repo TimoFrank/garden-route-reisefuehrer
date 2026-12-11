@@ -143,7 +143,7 @@
       const departure = departureFor(day);
       const published = dayPlan(day);
       const trip = tripPlan(day);
-      const sharedPlan = (window.GUIDE_STOPS || []).find(stop => stop.dayPlan?.date === iso(day))?.dayPlan;
+      const sharedPlan = (window.GUIDE_STOPS || []).find(stop => !stop.dayPlan?.archived && stop.dayPlan?.date === iso(day))?.dayPlan;
       const count = personalItems(ideas, day).length + (published?.timeline || []).length + (trip?.schedule || []).length + (sharedPlan ? 1 : 0);
       const current = currentDate === iso(day);
       const selected = day === selectedDay;
@@ -180,7 +180,7 @@
       <p class="calendar-eyebrow">Ausgewählter Reisetag</p><h2 id="calendar-day-heading" tabindex="-1">${escape(formatDay(selectedDay, true))}</h2>
       ${stage ? `<a class="calendar-place" href="#etappe/${escape(stage.id)}">${escape(name)}</a><p class="calendar-stay-period">Etappe vom ${stage.start}. bis ${stage.end}. Dezember</p>` : !departure ? '<p>Für diesen Tag ist noch keine Etappe hinterlegt.</p>' : ''}
       ${journey}${stage ? `<p class="calendar-overnight">Übernachtung in ${escape(name)}</p>` : ''}
-      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${sharedPlan}${published ? window.DayPlanView?.summary(published) || '' : ''}${tripSummary}${(published || trip || sharedPlan) && personalItems(ideas, selectedDay).length ? '<h3 class="calendar-personal-heading">Eigene Ergänzungen</h3>' : ''}${!sharedPlan || personalItems(ideas, selectedDay).length ? scheduledItems(ideas) : ''}<p class="calendar-booking-note">Ein Planeintrag ist eine eigene Planung. Er bestätigt keine Buchung.</p></div></aside>`;
+      </div><div class="calendar-day-content"><h3>Euer Tagesplan</h3>${sharedPlan}${published ? window.DayPlanView?.summary(published) || '' : ''}${tripSummary}${(published || trip || sharedPlan) && personalItems(ideas, selectedDay).length ? '<h3 class="calendar-personal-heading">Eigene Ergänzungen</h3>' : ''}${!sharedPlan || personalItems(ideas, selectedDay).length ? scheduledItems(ideas) : ''}<p class="calendar-booking-note">Der Buchungsstand steht beim jeweiligen Programmpunkt. Eigene Kalendereinträge bestätigen keine Buchung.</p></div></aside>`;
   }
   function dateOptions(item) {
     const stage = stages.find(entry => entry.id === item.stop);
@@ -218,7 +218,7 @@
     const published = dayPlan(selectedDay);
     const trip = tripPlan();
     const itinerary = trip && window.TRIP_DAY_PLAN_UI ? `<section id="calendar-shared-plan" tabindex="-1" aria-label="Ausführlicher Tagesplan">${window.TRIP_DAY_PLAN_UI.render(iso(selectedDay))}</section>` : '';
-    const detailedCount = new Set([...publishedPlans().map(plan => plan.date), ...Object.keys(window.TRIP_DAY_PLANS || {}), ...(window.GUIDE_STOPS || []).filter(stop => stop.dayPlan).map(stop => stop.dayPlan.date)]).size;
+    const detailedCount = new Set([...publishedPlans().map(plan => plan.date), ...Object.keys(window.TRIP_DAY_PLANS || {}), ...(window.GUIDE_STOPS || []).filter(stop => stop.dayPlan && !stop.dayPlan.archived).map(stop => stop.dayPlan.date)]).size;
     return `<div class="wrap page calendar-page" data-calendar-root><div class="view-heading calendar-heading"><div><div class="kicker">Kapstadt bis Addo</div><h1>Euer Reisekalender</h1><p>Die acht Etappen im Dezember. Wählt einen Tag und verteilt eure Ideen so, wie es für euch passt.</p></div><a class="action secondary" href="${dateLink(jump)}">${isDate(current) ? 'Zu heute' : 'Zum Reisestart'}</a></div>
       <div class="calendar-layout"><section class="calendar-board" aria-labelledby="calendar-month-heading"><div class="calendar-month-header"><h2 id="calendar-month-heading">Dezember 2026</h2><span class="calendar-plan-summary">${detailedCount ? detailedCount + (detailedCount === 1 ? ' Tagesplan' : ' Tagespläne') : '8 Etappen'}${total ? ' · ' + total + (total === 1 ? ' eigene Idee' : ' eigene Ideen') : ''}</span></div>
       ${calendarGrid()}<div class="calendar-legend">${stages.map(stage => `<a class="calendar-legend-item${stageStyle(stage)}" href="${dateLink(stage.start)}"><span class="calendar-legend-swatch" aria-hidden="true"></span><span>${escape(stage.short)}<small>${stage.start}. bis ${stage.end}.12.</small></span></a>`).join('')}</div>
@@ -291,4 +291,5 @@
   });
   window.TripCalendar = {render, handleClick, handleChange, renderUpdated, renderStageLinks, stages};
 }());
+
 
