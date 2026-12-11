@@ -48,6 +48,7 @@
     const {stop, plan} = entry;
     return `<div class="wrap page dayplan-page"><a class="back" href="#etappe/${escape(stop.id)}"><span aria-hidden="true">←</span> Zur Etappe ${escape(stop.name)}</a>
       <header class="dayplan-heading"><div class="kicker">${escape(dateLabel(plan.date))}</div><h1>${escape(plan.title)}</h1><p>${escape(plan.intro)}</p>${facts(plan)}</header>
+      ${window.TripRouteMaps?.forDay(plan.date) || ''}
       <section class="dayplan-section" aria-labelledby="dayplan-routes-title"><h2 id="dayplan-routes-title">Eure Fahrtrouten</h2>${routeLinks(plan)}</section>
       <section class="dayplan-section dayplan-schedule-section" aria-labelledby="dayplan-schedule-title"><div class="dayplan-section-heading"><h2 id="dayplan-schedule-title">So läuft der Tag</h2><span class="dayplan-timezone">Alle Zeiten sind Ortszeit</span></div><ol class="dayplan-schedule">${(plan.schedule || []).map(item =>
         `<li><span class="dayplan-time">${escape(item.time)}</span><div><h3>${escape(item.title)}</h3>${item.detail ? `<p>${escape(item.detail)}</p>` : ''}</div></li>`

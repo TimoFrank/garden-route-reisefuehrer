@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11",
+  "places": {
+    "kapstadt": {
+      "id": "kapstadt",
+      "label": "Kapstadt Zentrum",
+      "lat": -33.9288301,
+      "lng": 18.4172197,
+      "source": "https://www.openstreetmap.org/node/32675806"
+    },
+    "simons-town": {
+      "id": "simons-town",
+      "label": "Simon’s Town Zentrum",
+      "lat": -34.193181,
+      "lng": 18.433266,
+      "source": "https://www.openstreetmap.org/node/254352976"
+    },
+    "pearly-beach": {
+      "id": "pearly-beach",
+      "label": "Pearly Beach Zentrum",
+      "lat": -34.667345,
+      "lng": 19.503841,
+      "source": "https://www.openstreetmap.org/relation/2611532"
+    },
+    "swellendam": {
+      "id": "swellendam",
+      "label": "Swellendam Zentrum",
+      "lat": -34.021111,
+      "lng": 20.441944,
+      "source": "https://www.openstreetmap.org/node/50485644"
+    },
+    "wilderness": {
+      "id": "wilderness",
+      "label": "Wilderness Zentrum",
+      "lat": -33.9932378,
+      "lng": 22.5786317,
+      "source": "https://www.openstreetmap.org/node/26308367"
+    },
+    "plettenberg": {
+      "id": "plettenberg",
+      "label": "Plettenberg Bay Zentrum",
+      "lat": -34.052778,
+      "lng": 23.369444,
+      "source": "https://www.openstreetmap.org/node/25928781"
+    },
+    "paradise-beach": {
+      "id": "paradise-beach",
+      "label": "Paradise Beach",
+      "lat": -34.1000811,
+      "lng": 24.8915901,
+      "source": "https://www.openstreetmap.org/node/262721881"
+    },
+    "addo": {
+      "id": "addo",
+      "label": "Addo Ortszentrum",
+      "lat": -33.5548139,
+      "lng": 25.6940626,
+      "source": "https://www.openstreetmap.org/node/262694502"
+    },
+    "bredasdorp": {
+      "id": "bredasdorp",
+      "label": "Bredasdorp",
+      "lat": -34.533055,
+      "lng": 20.042778,
+      "source": "https://www.openstreetmap.org/way/27212368"
+    },
+    "table-mountain": {
+      "id": "table-mountain",
+      "label": "Tafelberg: Parkplatz an der Talstation",
+      "lat": -33.947702,
+      "lng": 18.402181,
+      "source": "https://www.openstreetmap.org/way/349638356"
+    },
+    "kirstenbosch": {
+      "id": "kirstenbosch",
+      "label": "Kirstenbosch: Parkplatz Gate 1",
+      "lat": -33.988725,
+      "lng": 18.434625,
+      "source": "https://www.openstreetmap.org/way/25932988"
+    },
+    "signal-hill": {
+      "id": "signal-hill",
+      "label": "Signal Hill: Parkplatz",
+      "lat": -33.91781,
+      "lng": 18.402816,
+      "source": "https://www.openstreetmap.org/way/913564931"
+    },
+    "boulders": {
+      "id": "boulders",
+      "label": "Boulders: Parkplatz Seaforth",
+      "lat": -34.19499,
+      "lng": 18.446642,
+      "source": "https://www.openstreetmap.org/way/150137750"
+    },
+    "pisces": {
+      "id": "pisces",
+      "label": "Pisces Divers",
+      "lat": -34.185573,
+      "lng": 18.42507,
+      "source": "https://piscesdivers.co.za/contact/"
+    },
+    "cape-point": {
+      "id": "cape-point",
+      "label": "Cape Point: Besucherparkplatz",
+      "lat": -34.350587,
+      "lng": 18.483848,
+      "source": "https://www.openstreetmap.org/way/866850938"
+    },
+    "horse-trails": {
+      "id": "horse-trails",
+      "label": "Pearly Beach Horse Trails",
+      "lat": -34.659567,
+      "lng": 19.536941,
+      "source": "https://pbhorsetrails.co.za/contact/"
+    },
+    "klipgat": {
+      "id": "klipgat",
+      "label": "Klipgat Cave: Parkplatz",
+      "lat": -34.546431,
+      "lng": 19.378725,
+      "source": "https://www.openstreetmap.org/way/316401467"
+    },
+    "salted-charters": {
+      "id": "salted-charters",
+      "label": "Salted Charters: Anbieterpin",
+      "lat": -34.662424,
+      "lng": 19.477408,
+      "source": "https://maps.app.goo.gl/Qsv1j3nLRyJkUWqx6"
+    },
+    "de-hoop-gate": {
+      "id": "de-hoop-gate",
+      "label": "De Hoop Collection: Haupttor",
+      "lat": -34.4215361,
+      "lng": 20.4086778,
+      "source": "https://www.dehoopcollection.com/wp-content/uploads/2025/07/De-Hoop-Directions-Map-2025.pdf"
+    },
+    "de-hoop-opstal": {
+      "id": "de-hoop-opstal",
+      "label": "De Hoop: Opstal-Rezeption",
+      "lat": -34.4541889,
+      "lng": 20.3996194,
+      "source": "https://www.dehoopcollection.com/location/"
+    },
+    "koppie-alleen": {
+      "id": "koppie-alleen",
+      "label": "Koppie Alleen: Küstenparkplatz",
+      "lat": -34.4755861,
+      "lng": 20.5059528,
+      "source": "https://www.google.com/maps/search/?api=1&query=-34.4755861%2C20.5059528&query_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M"
+    },
+    "eden": {
+      "id": "eden",
+      "label": "Eden Adventures am Fairy Knowe Hotel",
+      "lat": -33.994773,
+      "lng": 22.6014634,
+      "source": "https://www.openstreetmap.org/node/730079479"
+    },
+    "swartvlei": {
+      "id": "swartvlei",
+      "label": "Swartvlei Beach: Parkplatz",
+      "lat": -34.026469,
+      "lng": 22.774485,
+      "source": "https://www.openstreetmap.org/way/194282352"
+    },
+    "girls": {
+      "id": "girls",
+      "label": "The Girls on the Square",
+      "lat": -33.9936516,
+      "lng": 22.5779501,
+      "source": "https://www.thegirls.co.za/contact"
+    },
+    "pinnacle-gate": {
+      "id": "pinnacle-gate",
+      "label": "Pinnacle Point Estate: Haupteingang",
+      "lat": -34.1954177,
+      "lng": 22.0937084,
+      "source": "https://www.openstreetmap.org/node/3861335268"
+    },
+    "human-origins": {
+      "id": "human-origins",
+      "label": "Point of Human Origins: Clubhaus",
+      "lat": -34.205623,
+      "lng": 22.090255,
+      "source": "https://www.humanorigin.co.za/maps/find-us/"
+    },
+    "robberg": {
+      "id": "robberg",
+      "label": "Robberg: Besucherparkplatz",
+      "lat": -34.100768,
+      "lng": 23.377231,
+      "source": "https://www.openstreetmap.org/way/653779519"
+    },
+    "old-nick": {
+      "id": "old-nick",
+      "label": "Mungo Mill in Old Nick Village",
+      "lat": -34.034945,
+      "lng": 23.37301,
+      "source": "https://oldnickvillage.co.za/contact/"
+    },
+    "seekoei": {
+      "id": "seekoei",
+      "label": "Seekoei: Eingang an der Swan Drive",
+      "lat": -34.0818906,
+      "lng": 24.9029079,
+      "source": "https://gobirding.birdlife.org.za/jeffreys-bay-and-st-francis-seekoei-river-nature-reserve/"
+    },
+    "storms-mouth": {
+      "id": "storms-mouth",
+      "label": "Storms River Mouth: Untouched Adventures",
+      "lat": -34.022675,
+      "lng": 23.898478,
+      "source": "https://untouchedadventures.activitar.com/directions"
+    },
+    "addo-main": {
+      "id": "addo-main",
+      "label": "Addo Main Camp: Rezeption",
+      "lat": -33.444167,
+      "lng": 25.745833,
+      "source": "https://www.sanparks.org/parks/addo-elephant/travel/gps-waypoints"
+    },
+    "hapoor": {
+      "id": "hapoor",
+      "label": "Hapoor-Wasserloch",
+      "lat": -33.502697,
+      "lng": 25.740234,
+      "source": "https://www.openstreetmap.org/relation/18509854"
+    }
+  },
+  "routes": {
+    "etappe-kapstadt-simons-town": {
+      "id": "etappe-kapstadt-simons-town",
+      "title": "Kapstadt → Simon’s Town",
+      "kind": "stage",
+      "stopIds": [
+        "kapstadt",
+        "simons-town"
+      ],
+      "waypointIds": [
+        "kapstadt",
+        "simons-town"
+      ],
+      "date": "2026-12-07"
+    },
+    "etappe-simons-town-pearly-beach": {
+      "id": "etappe-simons-town-pearly-beach",
+      "title": "Simon’s Town → Pearly Beach",
+      "kind": "stage",
+      "stopIds": [
+        "simons-town",
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "simons-town",
+        "pearly-beach"
+      ],
+      "date": "2026-12-12"
+    },
+    "etappe-pearly-beach-swellendam": {
+      "id": "etappe-pearly-beach-swellendam",
+      "title": "Pearly Beach → Swellendam",
+      "kind": "stage",
+      "stopIds": [
+        "pearly-beach",
+        "swellendam"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "bredasdorp",
+        "de-hoop-gate",
+        "de-hoop-opstal",
+        "koppie-alleen",
+        "de-hoop-gate",
+        "swellendam"
+      ],
+      "date": "2026-12-14",
+      "description": "Über Bredasdorp und das Collection-Haupttor zu Opstal und Koppie Alleen. Danach zurück über das Haupttor und die N2 nach Swellendam.",
+      "note": "Die Zufahrt führt über das Collection-Haupttor. Für die Schotterstrecken und Tierstopps mehr Zeit als die reine Fahrzeit einplanen.",
+      "navigationLinks": [
+        {
+          "label": "Hinfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+        },
+        {
+          "label": "Weiterfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
+        }
+      ],
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+    },
+    "etappe-swellendam-wilderness": {
+      "id": "etappe-swellendam-wilderness",
+      "title": "Swellendam → Wilderness",
+      "kind": "stage",
+      "stopIds": [
+        "swellendam",
+        "wilderness"
+      ],
+      "waypointIds": [
+        "swellendam",
+        "wilderness"
+      ],
+      "date": "2026-12-15"
+    },
+    "etappe-wilderness-plettenberg": {
+      "id": "etappe-wilderness-plettenberg",
+      "title": "Wilderness → Plettenberg Bay",
+      "kind": "stage",
+      "stopIds": [
+        "wilderness",
+        "plettenberg"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "plettenberg"
+      ],
+      "date": "2026-12-17"
+    },
+    "etappe-plettenberg-paradise-beach": {
+      "id": "etappe-plettenberg-paradise-beach",
+      "title": "Plettenberg Bay → Paradise Beach",
+      "kind": "stage",
+      "stopIds": [
+        "plettenberg",
+        "paradise-beach"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "storms-mouth",
+        "paradise-beach"
+      ],
+      "date": "2026-12-19",
+      "description": "Über die N2 zum Storms River Mouth, anschließend weiter nach Paradise Beach.",
+      "note": "Parkeinlass, Kajaktour, Spaziergänge und Pausen kommen zur Fahrzeit hinzu.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Plettenberg%20Bay%2C%20South%20Africa&destination=Paradise%20Beach%2C%20Jeffreys%20Bay%2C%20South%20Africa&waypoints=-34.022675%2C23.898478&travelmode=driving"
+    },
+    "etappe-paradise-beach-addo": {
+      "id": "etappe-paradise-beach-addo",
+      "title": "Paradise Beach → Addo",
+      "kind": "stage",
+      "stopIds": [
+        "paradise-beach",
+        "addo"
+      ],
+      "waypointIds": [
+        "paradise-beach",
+        "addo"
+      ],
+      "date": "2026-12-21"
+    },
+    "tag-de-hoop": {
+      "id": "tag-de-hoop",
+      "title": "De Hoop: Küste und Weiterfahrt nach Swellendam",
+      "kind": "day",
+      "stopIds": [
+        "pearly-beach",
+        "swellendam"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "bredasdorp",
+        "de-hoop-gate",
+        "de-hoop-opstal",
+        "koppie-alleen",
+        "de-hoop-gate",
+        "swellendam"
+      ],
+      "date": "2026-12-14",
+      "planId": "de-hoop-14-dezember",
+      "description": "Über Bredasdorp und das Collection-Haupttor zu Opstal und Koppie Alleen. Danach zurück über das Haupttor und die N2 nach Swellendam.",
+      "note": "Die Zufahrt führt über das Collection-Haupttor. Für die Schotterstrecken und Tierstopps mehr Zeit als die reine Fahrzeit einplanen.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries",
+      "navigationLinks": [
+        {
+          "label": "Hinfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+        },
+        {
+          "label": "Weiterfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
+        }
+      ]
+    },
+    "tag-wilderness": {
+      "id": "tag-wilderness",
+      "title": "Wilderness: Eden, Gericke’s Point und Abendessen",
+      "kind": "day",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "eden",
+        "swartvlei",
+        "girls"
+      ],
+      "date": "2026-12-16",
+      "description": "Eden Adventures → Parkplatz Swartvlei Beach → The Girls on the Square. Gericke’s Point ist ab dem Strandparkplatz nur zu Fuß erreichbar. Die Pause in Wilderness vor dem Abendessen ist frei planbar.",
+      "note": "Die Linie zeigt die Autofahrten. Ab Swartvlei Beach geht es zu Fuß weiter. Kanu- und Wanderstrecken sind nicht als Autofahrt dargestellt.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Eden%20Adventures%2C%20Fairy%20Knowe%20Hotel%2C%20Wilderness%2C%20South%20Africa&destination=The%20Girls%20on%20the%20Square%2C%20Wilderness%2C%20South%20Africa&waypoints=Swartvlei%20Beach%2C%20Sedgefield%2C%20South%20Africa&travelmode=driving"
+    },
+    "tag-tsitsikamma": {
+      "id": "tag-tsitsikamma",
+      "title": "Tsitsikamma auf dem Weg nach Paradise Beach",
+      "kind": "day",
+      "stopIds": [
+        "plettenberg",
+        "paradise-beach"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "storms-mouth",
+        "paradise-beach"
+      ],
+      "date": "2026-12-19",
+      "description": "Plettenberg Bay → Storms River Mouth → Paradise Beach.",
+      "note": "Die Route führt über den Treffpunkt an der Küste nach Paradise Beach. Hängebrückenweg und Kajaktour beginnen am Storms River Mouth.",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Plettenberg%20Bay%2C%20South%20Africa&destination=Paradise%20Beach%2C%20Jeffreys%20Bay%2C%20South%20Africa&waypoints=-34.022675%2C23.898478&travelmode=driving"
+    },
+    "ausflug-tafelberg": {
+      "id": "ausflug-tafelberg",
+      "title": "Mit der Seilbahn auf den Tafelberg",
+      "kind": "excursion",
+      "stopIds": [
+        "kapstadt"
+      ],
+      "waypointIds": [
+        "kapstadt",
+        "table-mountain"
+      ],
+      "activityKey": "kapstadt/Mit der Seilbahn auf den Tafelberg",
+      "note": "Fahrt zur Talstation. Zum Gipfel geht es mit der Seilbahn."
+    },
+    "ausflug-kirstenbosch": {
+      "id": "ausflug-kirstenbosch",
+      "title": "Zwischen den Baumkronen von Kirstenbosch",
+      "kind": "excursion",
+      "stopIds": [
+        "kapstadt"
+      ],
+      "waypointIds": [
+        "kapstadt",
+        "kirstenbosch"
+      ],
+      "activityKey": "kapstadt/Zwischen den Baumkronen von Kirstenbosch",
+      "note": "Fahrt zum Besucherparkplatz an Gate 1. Der Boomslang liegt im Garten und wird zu Fuß erreicht."
+    },
+    "ausflug-gleitschirm": {
+      "id": "ausflug-gleitschirm",
+      "title": "Kapstadt aus der Luft sehen",
+      "kind": "excursion",
+      "stopIds": [
+        "kapstadt"
+      ],
+      "waypointIds": [
+        "kapstadt",
+        "signal-hill"
+      ],
+      "activityKey": "kapstadt/Kapstadt aus der Luft sehen",
+      "note": "Mögliche Anfahrt zum Signal Hill. Der Anbieter bestätigt den wetterabhängigen Treffpunkt. Lion’s Head ist eine andere mögliche Startstelle."
+    },
+    "ausflug-boulders": {
+      "id": "ausflug-boulders",
+      "title": "Die Pinguine von Boulders",
+      "kind": "excursion",
+      "stopIds": [
+        "simons-town"
+      ],
+      "waypointIds": [
+        "simons-town",
+        "boulders"
+      ],
+      "activityKey": "simons-town/Die Pinguine von Boulders",
+      "note": "Fahrt zum öffentlichen Seaforth-Parkplatz. Zum Besucherzentrum und zur Pinguinkolonie geht es zu Fuß weiter."
+    },
+    "ausflug-pisces": {
+      "id": "ausflug-pisces",
+      "title": "Vom Ufer in die False Bay tauchen",
+      "kind": "excursion",
+      "stopIds": [
+        "simons-town"
+      ],
+      "waypointIds": [
+        "simons-town",
+        "pisces"
+      ],
+      "activityKey": "simons-town/Vom Ufer in die False Bay tauchen",
+      "note": "Anfahrt zur Tauchbasis. Den tatsächlichen Tauchplatz wählt der Anbieter nach den Bedingungen."
+    },
+    "ausflug-cape-point": {
+      "id": "ausflug-cape-point",
+      "title": "Zum alten Leuchtturm am Cape Point",
+      "kind": "excursion",
+      "stopIds": [
+        "simons-town"
+      ],
+      "waypointIds": [
+        "simons-town",
+        "cape-point"
+      ],
+      "activityKey": "simons-town/Zum alten Leuchtturm am Cape Point",
+      "note": "Fahrt durch den Nationalpark bis zum Besucherparkplatz. Zum Leuchtturm geht es zu Fuß oder mit der Standseilbahn."
+    },
+    "ausflug-reiten": {
+      "id": "ausflug-reiten",
+      "title": "Durch die Dünen zum Strand reiten",
+      "kind": "excursion",
+      "stopIds": [
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "horse-trails"
+      ],
+      "activityKey": "pearly-beach/Durch die Dünen zum Strand reiten",
+      "note": "Fahrt zur Zufahrt von Pearly Beach Horse Trails. An der Pearly-Beach-Abzweigung auf die gegenüberliegende Schotterstraße abbiegen, nach etwa 200 Metern rechts zum ausgeschilderten Hof. Die letzten Hofmeter sind in der Straßenkarte nicht vollständig erfasst. Die Reitstrecke bestimmt der Guide."
+    },
+    "ausflug-klipgat": {
+      "id": "ausflug-klipgat",
+      "title": "Die Klipgat Cave erkunden",
+      "kind": "excursion",
+      "stopIds": [
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "klipgat"
+      ],
+      "activityKey": "pearly-beach/Die Klipgat Cave erkunden",
+      "note": "Fahrt über das De Kelders Gate zum Parkplatz. Höhle und Felsen werden zu Fuß erreicht."
+    },
+    "ausflug-salted": {
+      "id": "ausflug-salted",
+      "title": "Salted Charters",
+      "kind": "excursion",
+      "stopIds": [
+        "pearly-beach"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "salted-charters"
+      ],
+      "activityKey": "pearly-beach/Salted Charters",
+      "note": "Anfahrt zur nächsten befahrbaren Straße am öffentlich verlinkten Anbieterpin. Den genauen Treffpunkt und Strandstart vorab mit Salted Charters bestätigen."
+    },
+    "ausflug-de-hoop-duenen": {
+      "id": "ausflug-de-hoop-duenen",
+      "title": "Zu den Dünen von Koppie Alleen",
+      "kind": "excursion",
+      "stopIds": [
+        "swellendam"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "bredasdorp",
+        "de-hoop-gate",
+        "de-hoop-opstal",
+        "koppie-alleen",
+        "de-hoop-gate",
+        "swellendam"
+      ],
+      "activityKey": "swellendam/Zu den Dünen von Koppie Alleen",
+      "note": "Am 14. Dezember als Zwischenstopp von Pearly Beach nach Swellendam. Ab Koppie Alleen zu Fuß an die Küste.",
+      "date": "2026-12-14",
+      "planId": "de-hoop-14-dezember",
+      "navigationLinks": [
+        {
+          "label": "Hinfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+        },
+        {
+          "label": "Weiterfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
+        }
+      ],
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+    },
+    "ausflug-de-hoop-marine": {
+      "id": "ausflug-de-hoop-marine",
+      "title": "Mit einem Guide an die Felsküste",
+      "kind": "excursion",
+      "stopIds": [
+        "swellendam"
+      ],
+      "waypointIds": [
+        "pearly-beach",
+        "bredasdorp",
+        "de-hoop-gate",
+        "de-hoop-opstal",
+        "koppie-alleen",
+        "de-hoop-gate",
+        "swellendam"
+      ],
+      "activityKey": "swellendam/Mit einem Guide an die Felsküste",
+      "note": "Am 14. Dezember als Zwischenstopp von Pearly Beach nach Swellendam. Den Treffpunkt der Führung vorab bestätigen.",
+      "date": "2026-12-14",
+      "planId": "de-hoop-14-dezember",
+      "navigationLinks": [
+        {
+          "label": "Hinfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+        },
+        {
+          "label": "Weiterfahrt in Google Maps",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=-34.4755861%2C20.5059528&origin_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&destination=Swellendam%2C%20South%20Africa&waypoints=-34.4215361%2C20.4086778&travelmode=driving&avoid=ferries"
+        }
+      ],
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Pearly%20Beach%2C%20South%20Africa&destination=-34.4755861%2C20.5059528&destination_place_id=ChIJwXhtvr9y0R0RV7vTQhJoH2M&waypoints=Bredasdorp%2C%20South%20Africa%7C-34.4215361%2C20.4086778%7C-34.4541889%2C20.3996194&travelmode=driving&avoid=ferries"
+    },
+    "ausflug-eden": {
+      "id": "ausflug-eden",
+      "title": "Auf dem Touw River paddeln",
+      "kind": "excursion",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "eden"
+      ],
+      "activityKey": "wilderness/Auf dem Touw River paddeln",
+      "note": "Anfahrt zur Kanuausgabe. Kanu- und Wasserfallstrecke hängen von Freigabe und Bedingungen ab."
+    },
+    "ausflug-gerickes": {
+      "id": "ausflug-gerickes",
+      "title": "Gericke’s Point bei Ebbe",
+      "kind": "excursion",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "swartvlei"
+      ],
+      "activityKey": "wilderness/Gericke’s Point bei Ebbe",
+      "note": "Fahrt bis zum Parkplatz Swartvlei Beach. Gericke’s Point ist nur zu Fuß erreichbar."
+    },
+    "ausflug-human-origins": {
+      "id": "ausflug-human-origins",
+      "title": "Point of Human Origins",
+      "kind": "excursion",
+      "stopIds": [
+        "wilderness"
+      ],
+      "waypointIds": [
+        "wilderness",
+        "pinnacle-gate",
+        "human-origins"
+      ],
+      "activityKey": "wilderness/Point of Human Origins",
+      "note": "Anfahrt zum Clubhaus von Pinnacle Point Estate. Zutritt nur mit bestätigter Führung. Der Höhlenbesuch lässt sich auch als Zwischenstopp auf der Anreise nach Wilderness einplanen."
+    },
+    "ausflug-robberg": {
+      "id": "ausflug-robberg",
+      "title": "Über die Halbinsel Robberg wandern",
+      "kind": "excursion",
+      "stopIds": [
+        "plettenberg"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "robberg"
+      ],
+      "activityKey": "plettenberg/Über die Halbinsel Robberg wandern",
+      "note": "Fahrt über das Haupttor bis zum Besucherparkplatz. Die Wanderung beginnt dort."
+    },
+    "ausflug-mungo": {
+      "id": "ausflug-mungo",
+      "title": "Webstühle in der Mungo Mill",
+      "kind": "excursion",
+      "stopIds": [
+        "plettenberg"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "old-nick"
+      ],
+      "activityKey": "plettenberg/Webstühle in der Mungo Mill",
+      "note": "Anfahrt zu Old Nick Village an der N2. Die Mungo Mill liegt auf dem Gelände."
+    },
+    "ausflug-seekoei": {
+      "id": "ausflug-seekoei",
+      "title": "Vögel an der Seekoei-Lagune beobachten",
+      "kind": "excursion",
+      "stopIds": [
+        "paradise-beach"
+      ],
+      "waypointIds": [
+        "paradise-beach",
+        "seekoei"
+      ],
+      "activityKey": "paradise-beach/Vögel an der Seekoei-Lagune beobachten",
+      "note": "Anfahrt zum ausgeschilderten Eingang an der Swan Drive in Aston Bay. Wanderung und Vogelbeobachtung erfolgen zu Fuß."
+    },
+    "ausflug-tsitsikamma": {
+      "id": "ausflug-tsitsikamma",
+      "title": "Unterwegs in die Storms River Gorge",
+      "kind": "excursion",
+      "stopIds": [
+        "paradise-beach"
+      ],
+      "waypointIds": [
+        "plettenberg",
+        "storms-mouth",
+        "paradise-beach"
+      ],
+      "activityKey": "paradise-beach/Unterwegs in die Storms River Gorge",
+      "note": "Als Zwischenstopp am 19. Dezember auf der Fahrt von Plettenberg Bay nach Paradise Beach. Kajak und Küstenwege beginnen am Storms River Mouth.",
+      "date": "2026-12-19",
+      "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=Plettenberg%20Bay%2C%20South%20Africa&destination=Paradise%20Beach%2C%20Jeffreys%20Bay%2C%20South%20Africa&waypoints=-34.022675%2C23.898478&travelmode=driving"
+    },
+    "ausflug-main-camp": {
+      "id": "ausflug-main-camp",
+      "title": "Am Wasserloch im Main Camp",
+      "kind": "excursion",
+      "stopIds": [
+        "addo"
+      ],
+      "waypointIds": [
+        "addo",
+        "addo-main"
+      ],
+      "activityKey": "addo/Am Wasserloch im Main Camp",
+      "note": "Anfahrt zur Rezeption im Main Camp. Zum Beobachtungsplatz am Wasserloch geht es im Camp zu Fuß weiter."
+    },
+    "ausflug-hapoor": {
+      "id": "ausflug-hapoor",
+      "title": "Im Park selbst fahren",
+      "kind": "excursion",
+      "stopIds": [
+        "addo"
+      ],
+      "waypointIds": [
+        "addo",
+        "addo-main",
+        "hapoor",
+        "addo-main"
+      ],
+      "activityKey": "addo/Im Park selbst fahren",
+      "note": "Anfahrt über Main Camp und beispielhafte Fahrt zum Hapoor-Wasserloch mit Rückkehr ins Main Camp. Im Park gelten ausgeschilderte Wege und Geschwindigkeiten. Tierstopps sind nicht in der Fahrzeit enthalten."
+    },
+    "ausflug-sunset-drive": {
+      "id": "ausflug-sunset-drive",
+      "title": "Mit einem Guide in der Abenddämmerung",
+      "kind": "excursion",
+      "stopIds": [
+        "addo"
+      ],
+      "waypointIds": [
+        "addo",
+        "addo-main"
+      ],
+      "activityKey": "addo/Mit einem Guide in der Abenddämmerung",
+      "note": "Anfahrt zum Main Camp für den geführten Sunset Drive. Treffpunkt, Check-in und Ausfahrt nach der Tour vorab klären."
+    }
+  },
+  "stageRouteIds": [
+    "etappe-kapstadt-simons-town",
+    "etappe-simons-town-pearly-beach",
+    "etappe-pearly-beach-swellendam",
+    "etappe-swellendam-wilderness",
+    "etappe-wilderness-plettenberg",
+    "etappe-plettenberg-paradise-beach",
+    "etappe-paradise-beach-addo"
+  ]
+}

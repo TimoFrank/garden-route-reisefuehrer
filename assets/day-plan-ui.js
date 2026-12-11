@@ -101,7 +101,7 @@
       <p class="trip-day-plan__checked">${escape(plan.timezone || 'Alle Zeiten in Südafrika (SAST, UTC+2)')}${plan.checkedAt ? ' · Geprüft am ' + escape(formatDate(plan.checkedAt)) : ''}</p></header>
       ${options.privateDeparture ? `<p class="trip-day-plan__departure"><strong>Eure Anfahrt:</strong> ${escape(options.privateDeparture)}</p>` : ''}
       ${items(plan.notes).length ? `<aside class="trip-day-plan__notice" aria-label="Hinweise zum Tagesplan"><ul>${plan.notes.map(note => `<li>${escape(note)}</li>`).join('')}</ul></aside>` : ''}
-      ${photographs(plan.photos)}${routePanel(plan.route)}
+      ${photographs(plan.photos)}${window.TripRouteMaps?.forDay(plan.date || date) || ''}${routePanel(plan.route)}
       <section class="trip-day-plan__section"><div class="trip-day-plan__section-heading"><p class="trip-day-plan__eyebrow">Von morgens bis abends</p><h3>Euer Tagesablauf</h3></div>${timeline(plan.schedule)}</section>
       ${bookingsPanel(plan.bookings)}
       <div class="trip-day-plan__more">${costsPanel(plan.costs)}${tidesPanel(plan.tides)}${alternativePanel(plan.alternative)}${statusPanel(plan.statusNotes)}

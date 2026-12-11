@@ -225,6 +225,7 @@
       <p class="calendar-date-note">Die Etappendaten folgen eurem bisherigen Reiseplan. Das Enddatum ist jeweils der Abreisetag.</p></section>${dayPanel(ideas)}</div>
       ${published ? window.DayPlanView?.render(published) || '' : ''}
       ${itinerary}
+      ${!published && !trip ? window.TripRouteMaps?.forDay(iso(selectedDay)) || '' : ''}
       <p class="calendar-save-note" role="status">${detailedCount ? 'Die ausführlichen Tagespläne sind auf allen Geräten verfügbar. ' : ''}${storageAvailable ? 'Eigene Ergänzungen bleiben in diesem Browser gespeichert.' : 'Eigene Ergänzungen gelten nur für diese Sitzung.'}</p>
       ${ideasSection(ideas)}
     </div>`;
@@ -232,7 +233,9 @@
   function renderUpdated(focusId) {
     const element = document.querySelector('[data-calendar-root]');
     if (!element) return;
+    window.TripRouteMaps?.dispose(element);
     element.outerHTML = render(selectedDay);
+    window.TripRouteMaps?.mount(document.querySelector('[data-calendar-root]'));
     if (focusId) document.getElementById(focusId)?.focus({preventScroll: true});
   }
   function handleClick(event) {
