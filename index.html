@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f9f8f3">
   <meta name="description" content="Acht Etappen von Kapstadt bis Addo mit Küstenwanderungen, Ausflugsideen und einer Reisekarte.">
   <meta name="referrer" content="no-referrer">
@@ -22,42 +22,43 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/studio.css?v=mobile20261211b">
-  <link rel="stylesheet" href="assets/calendar.css?v=tsitsikamma2">
+  <link rel="stylesheet" href="assets/calendar.css?v=clear20261211a">
   <link rel="stylesheet" href="assets/day-plans.css?v=dehoop20261211">
   <link rel="stylesheet" href="assets/day-plan.css?v=plans20261211">
-  <link rel="stylesheet" href="assets/route-maps.css?v=mobile20261211b">
+  <link rel="stylesheet" href="assets/route-maps.css?v=clear20261211a">
+  <link rel="stylesheet" href="assets/planning-view.css?v=clear20261211a">
+  <link rel="stylesheet" href="assets/clear-layout.css?v=clear20261211a">
   <script defer src="assets/guide.js?v=wilderness-photos20261211"></script>
   <script defer src="assets/collection.js?v=bookings20261211"></script>
   <script defer src="assets/vendor/leaflet/leaflet.js"></script>
   <script defer src="assets/routes-data.js?v=mobile20261211b"></script>
-  <script defer src="assets/route-maps.js?v=mobile20261211b"></script>
+  <script defer src="assets/route-maps.js?v=clear20261211a"></script>
   <script defer src="assets/day-plans.js?v=wilderness-photos20261211"></script>
   <script defer src="assets/public-trip-details.js?v=public-trip20261211"></script>
   <script defer src="assets/tsitsikamma-day.js?v=tsitsikamma-booking20261211"></script>
   <script defer src="assets/day-plan-view.js?v=routes20261211"></script>
   <script defer src="assets/day-plan-ui.js?v=bookings20261211"></script>
-  <script defer src="assets/calendar.js?v=bookings20261211"></script>
-  <script defer src="assets/public-studio.js?v=mobile20261211b"></script>
+  <script defer src="assets/planning-view.js?v=clear20261211a"></script>
+  <script defer src="assets/calendar.js?v=clear20261211a"></script>
+  <script defer src="assets/public-studio.js?v=clear20261211a"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="masthead">
     <div class="wrap topbar">
-      <a class="brand" href="#uebersicht" aria-label="Reisestudio, zur Übersicht"><img src="assets/kompass.svg" width="34" height="34" alt=""><span>Reisestudio</span></a>
+      <a class="brand" href="#reiseplan" aria-label="Reisestudio, zum Reiseplan"><img src="assets/kompass.svg" width="34" height="34" alt=""><span>Reisestudio</span></a>
       <nav class="navigation" aria-label="Hauptnavigation">
-        <a href="#uebersicht">Übersicht</a>
-        <a href="#reiseplan">Reiseplan</a>
-        <a href="#kalender">Kalender</a>
-        <a href="#tipps">Orte &amp; Tipps</a>
-        <a href="#ausfluege">Ausflüge</a>
-        <a href="#unterkuenfte">Unterkünfte</a>
-        <a href="#karte">Karte</a>
+        <a href="#reiseplan"><span data-nav-icon="calendar"></span><span>Reiseplan</span></a>
+        <a href="#ausfluege"><span data-nav-icon="compass"></span><span>Ausflüge</span></a>
+        <a href="#unterkuenfte"><span data-nav-icon="bed"></span><span>Unterkünfte</span></a>
+        <a href="#karte"><span data-nav-icon="map"></span><span>Karte</span></a>
+        <a href="#buchungen" aria-label="Offene Punkte"><span data-nav-icon="check"></span><span class="nav-label-long">Offene Punkte</span><span class="nav-label-short" aria-hidden="true">Offen</span></a>
       </nav>
       <a class="saved-nav" href="#merkliste"><span id="saved-icon"></span> Merkliste <b id="saved-count">0</b></a>
     </div>
   </header>
   <main id="inhalt" tabindex="-1"></main>
-  <footer class="footer"><div class="wrap"><a class="brand small" href="#uebersicht"><img src="assets/kompass.svg" width="25" height="25" alt=""> Reisestudio</a>
+  <footer class="footer"><div class="wrap"><a class="brand small" href="#reiseplan"><img src="assets/kompass.svg" width="25" height="25" alt=""> Reisestudio</a>
     <a href="bildnachweise.html">Bildnachweise und Lizenzen <span aria-hidden="true">↗</span></a></div></footer>
   <div id="toast" role="status" aria-live="polite"></div>
   <noscript>Bitte aktiviere JavaScript, um die Etappen zu erkunden. Die <a href="assets/route.svg">Reisekarte</a> kannst du direkt öffnen.</noscript>

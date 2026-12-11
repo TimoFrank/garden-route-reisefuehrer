@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Mobile Kartenprüfung</title>
+  <title>Mobile Seitenprüfung</title>
   <style>
     *{box-sizing:border-box}
     body{margin:0;background:#e8ede3;color:#203b36;font:15px/1.5 system-ui,sans-serif}
@@ -19,13 +19,13 @@
 </head>
 <body>
   <header>
-    <h1>Mobile Kartenprüfung</h1>
+    <h1>Mobile Seitenprüfung</h1>
     <label>Breite<select id="width"><option>320</option><option>375</option><option selected>390</option><option>430</option></select></label>
-    <label>Ansicht<select id="view"><option value="karte">Reisekarte</option><option value="etappe/wilderness">Etappe Wilderness</option><option value="kalender/2026-12-16">Kalender Wilderness</option><option value="route/tag-de-hoop">De Hoop</option></select></label>
+    <label>Ansicht<select id="view"><option value="reiseplan">Reiseplan</option><option value="kalender">Monatskalender</option><option value="tag/2026-12-16">Tag Wilderness</option><option value="ausfluege">Ausflüge</option><option value="unterkuenfte">Unterkünfte</option><option value="karte">Reisekarte</option><option value="buchungen">Offene Punkte</option><option value="route/tag-de-hoop">De Hoop</option></select></label>
     <button type="button" id="check">Breite prüfen</button>
     <output id="result" aria-live="polite"></output>
   </header>
-  <main><iframe id="preview" title="Reisestudio in schmaler Ansicht" src="../?v=mobile20261211b#karte"></iframe></main>
+  <main><iframe id="preview" title="Reisestudio in schmaler Ansicht" src="../?v=clear20261211a#reiseplan"></iframe></main>
   <script>
     const preview = document.getElementById('preview');
     const result = document.getElementById('result');
@@ -38,7 +38,7 @@
       setTimeout(check, 150);
     });
     document.getElementById('view').addEventListener('change', event => {
-      preview.src = '../?v=mobile20261211b#' + event.target.value;
+      preview.src = '../?v=clear20261211a#' + event.target.value;
     });
     document.getElementById('check').addEventListener('click', check);
     preview.addEventListener('load', () => setTimeout(check, 150));

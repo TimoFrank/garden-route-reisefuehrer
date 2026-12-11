@@ -3,58 +3,68 @@
 const stops = window.GUIDE_STOPS;
 const main = document.querySelector('main');
 const storageKey = 'reisestudio.guide.garden-route.merkliste.v1';
-const activityList = stops.flatMap(stop => stop.activities.map(activity => ({
-  ...activity, stop, key: stop.id + '/' + activity.title
-})));
+const activityList = stops.flatMap(stop => stop.activities.map(activity => ({...activity, stop, key: stop.id + '/' + activity.title})));
 const tips = (window.COLLECTION_TIPS || []).map(tip => ({...tip, key: 'tipp/' + tip.id}));
-const tipCategories = [...new Set(tips.map(tip => tip.category))];
 const knownKeys = new Set([...stops.map(stop => stop.id), ...activityList.map(item => item.key), ...tips.map(tip => tip.key)]);
-const themes = [...new Set(stops.map(stop => stop.category))];
-const slides = [
-  {photo: 'kapstadt', label: 'Camps Bay, Kapstadt', alt: 'Camps Bay und die Zwölf Apostel vom Lion’s Head aus', position: 'center 72%'},
-  {photo: 'tsitsikamma', label: 'Storms River Mouth, Tsitsikamma', alt: 'Hängebrücke an der Mündung des Storms River', position: 'center 54%'},
-  {photo: 'addo', label: 'Addo Elephant National Park', alt: 'Elefanten am Wasserloch im Addo Elephant National Park', position: 'center 85%'}
-];
 const icons = {
   route: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',
   map: '<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/>',
   bookmark: '<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/>',
   pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/>',
+  bed: '<path d="M3 7v14m18-7v7M3 17h18M3 10h6v7m0-6h9a3 3 0 0 1 3 3v3"/>',
+  check: '<path d="m3 6 2 2 4-4m3 3h9M3 13l2 2 4-4m3 3h9M3 20l2 2 4-4m3 3h9"/>',
   right: '<path d="m9 5 7 7-7 7"/>', left: '<path d="m15 5-7 7 7 7"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>', back: '<path d="M20 12H5m6-6-6 6 6 6"/>',
   external: '<path d="M6 18 18 6M8 6h10v10"/>'
 };
-function icon(name) {
-  return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">' + icons[name] + '</svg>';
-}
-function esc(value) {
-  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-}
+function icon(name) { return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">' + (icons[name] || icons.arrow) + '</svg>'; }
+function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c])); }
+function decode(value) { try { return decodeURIComponent(value || ''); } catch { return ''; } }
 function photo(name) { return 'assets/photos/' + encodeURIComponent(name) + '.webp'; }
 function stopLink(stop) { return '#etappe/' + stop.id; }
-function planLink(stop) { return '#reiseplan/' + stop.id; }
+function activityLink(item) { return '#ausflug/' + encodeURIComponent(item.key); }
+function tipLink(item) { return '#tipp/' + encodeURIComponent(item.id); }
+function step(stop) { return String(stops.indexOf(stop) + 1).padStart(2, '0'); }
+function dateLabel(date, options = {day:'numeric', month:'long'}) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? new Intl.DateTimeFormat('de-DE', {...options, timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z')) : '';
+}
+function dateRange(stop) {
+  const stage = window.TripCalendar?.stages.find(item => item.id === stop.id || item.stopId === stop.id);
+  const stageDate = value => Number.isInteger(value) ? '2026-12-' + String(value).padStart(2, '0') : value;
+  const start = stop.stay.startDate || stageDate(stage?.start);
+  const end = stop.stay.endDate || stageDate(stage?.end);
+  return start && end ? dateLabel(start, {day:'numeric',month:'numeric'}) + ' bis ' + dateLabel(end, {day:'numeric',month:'numeric'}) : '';
+}
+function heading(kicker, title, description = '') {
+  return `<div class="view-heading"><div class="kicker">${esc(kicker)}</div><h1>${esc(title)}</h1>${description ? `<p>${esc(description)}</p>` : ''}</div>`;
+}
+function externalLink(url, label) {
+  return url ? `<a class="action secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('external')}</a>` : '';
+}
+function compactLink(href, title, detail = '', symbol = 'arrow') {
+  return `<a class="compact-link" href="${esc(href)}"><span>${icon(symbol)}</span><span><strong>${esc(title)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</span>${icon('right')}</a>`;
+}
+function dayFor(item) {
+  if (item.planDate && (window.TRIP_DAY_PLANS?.[item.planDate] || window.GUIDE_DAY_PLANS?.[item.planDate])) return item.planDate;
+  const plan = Object.values(window.GUIDE_DAY_PLANS || {}).find(plan => (plan.ideaKeys || []).includes(item.key));
+  return plan?.date || (window.TripCalendar?.isArchivedAssignment?.(item.key) ? '' : window.TripCalendar?.assignedDate(item.key)) || '';
+}
 function routePlanDestination(route) {
   if (route.planId && stops.some(stop => stop.dayPlan?.id === route.planId)) return '#tagesplan/' + route.planId;
-  return route.date ? '#kalender/' + route.date : '';
+  return route.date ? '#tag/' + route.date : '';
 }
-function sharedDayPlanLink(item) {
-  return item.planDate && window.TRIP_DAY_PLANS?.[item.planDate]
-    ? `<a class="link" href="#kalender/${esc(item.planDate)}">Tagesplan mit Zeiten und Route ${icon('arrow')}</a>` : '';
-}
-function step(stop) { return String(stops.indexOf(stop) + 1).padStart(2, '0'); }
 
 let saved = new Set();
 let localStorageAvailable = true;
-let filter = '';
-let slideIndex = 0;
 let messageTimer;
+let catalogQuery = '';
 function loadSelection() {
   try {
     const keys = JSON.parse(localStorage.getItem(storageKey) || '[]');
     saved = new Set(Array.isArray(keys) ? keys.filter(key => knownKeys.has(key)) : []);
-  } catch {
-    localStorageAvailable = false;
-  }
+  } catch { localStorageAvailable = false; }
 }
 function message(text) {
   clearTimeout(messageTimer);
@@ -86,307 +96,183 @@ function toggleSave(key) {
     try { localStorage.setItem(storageKey, JSON.stringify([...saved])); }
     catch { localStorageAvailable = false; }
   }
-  message(localStorageAvailable
-    ? (add ? 'In der Merkliste gespeichert.' : 'Aus der Merkliste entfernt.')
-    : 'Deine Auswahl gilt für diese Sitzung.');
-  if (location.hash === '#merkliste') render();
-  else refreshSaved();
+  message(localStorageAvailable ? (add ? 'In der Merkliste gespeichert.' : 'Aus der Merkliste entfernt.') : 'Deine Auswahl gilt für diese Sitzung.');
+  if (location.hash === '#merkliste') render(); else refreshSaved();
 }
-function card(stop) {
-  return `<article class="stop-card"><div class="card-photo">
-    <img src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}" loading="lazy">
-    <span class="stage-tag">Etappe ${step(stop)}</span>${bookmark(stop.id, stop.name)}</div>
-    <div class="card-content"><div class="mini">${esc(stop.region)}</div>
-    <h3><a href="${stopLink(stop)}">${esc(stop.name)}</a></h3><p>${esc(stop.summary)}</p>
-    <div class="card-bottom"><span class="pill neutral">${esc(stop.category)}</span>${icon('arrow')}</div></div></article>`;
+
+const catalogCategories = [
+  {id:'erlebnisse', label:'Erlebnisse'},
+  {id:'essen', label:'Essen & Cafés'},
+  {id:'tipps', label:'Weitere Tipps'}
+];
+function categoryForActivity(item) {
+  return /Girls on the Square|Jordan|Restaurant|Café|Coffee|Roastery|Bakery|île de païn|ile de pain|Afrikanos/i.test(item.title) ? 'essen' : 'erlebnisse';
 }
-function activityItem(item, showPlace = false) {
-  const mapUrl = item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : '');
+function categoryForTip(item) {
+  if (/Natur|Ausflüge/.test(item.category)) return 'erlebnisse';
+  return /Genuss|Cafés|Frühstück/.test(item.category) ? 'essen' : 'tipps';
+}
+const catalogEntries = [
+  ...activityList.map(item => ({item, type:'activity', key:item.key, name:item.title, area:item.area || item.stop.name, stopId:item.stop.id, category:categoryForActivity(item), text:item.detail, image:item.image, imageAlt:item.imageAlt, href:activityLink(item)})),
+  ...tips.filter(tip => !tip.id || !activityList.some(item => item.id === tip.id)).map(item => ({item, type:'tip', key:item.key, name:item.name, area:item.area || stops.find(stop => stop.id === item.stop)?.name || 'Südafrika', stopId:item.stop, category:categoryForTip(item), text:item.text, image:item.image, imageAlt:item.imageAlt, href:tipLink(item)}))
+];
+function catalogCard(entry) {
+  const date = dayFor(entry.item);
+  return `<article class="catalog-card${entry.image ? '' : ' catalog-card--text'}"><a class="catalog-card__main" href="${esc(entry.href)}">
+    ${entry.image ? `<span class="catalog-card__photo"><span aria-hidden="true">${icon('compass')}</span><img class="activity-image" src="${esc(entry.image)}" alt="${esc(entry.imageAlt || entry.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : ''}
+    <span class="catalog-card__copy"><span class="mini">${esc(entry.area)}</span><h2>${esc(entry.name)}</h2><span class="catalog-card__excerpt">${esc(entry.text)}</span><span class="catalog-card__foot">${date ? 'Im Plan am ' + esc(dateLabel(date)) : entry.type === 'tip' ? 'Tipp ansehen' : 'Ausflug ansehen'} ${icon('arrow')}</span></span></a>${bookmark(entry.key, entry.name)}</article>`;
+}
+function searchable(text) { return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLocaleLowerCase('de'); }
+function filterCatalog() {
+  const root = main.querySelector('[data-catalog]');
+  if (!root) return;
+  catalogQuery = main.querySelector('#catalog-search').value;
+  const query = searchable(catalogQuery.trim());
+  const entries = catalogEntries.filter(entry => entry.category === root.dataset.category && (!root.dataset.stop || entry.stopId === root.dataset.stop) && searchable([entry.name, entry.area, entry.text].join(' ')).includes(query));
+  main.querySelector('#catalog-count').textContent = entries.length === 1 ? '1 Eintrag' : entries.length + ' Einträge';
+  main.querySelector('#catalog-results').innerHTML = entries.length ? entries.map(catalogCard).join('') : '<div class="panel empty"><h2>Keine passenden Einträge</h2><p>Versuche einen anderen Ort, Suchbegriff oder eine andere Kategorie.</p><button class="action secondary" data-clear-catalog>Suche zurücksetzen</button></div>';
+}
+function excursions(category = 'erlebnisse', scope = '') {
+  const selected = catalogCategories.some(item => item.id === category) ? category : 'erlebnisse';
+  const stop = stops.find(item => item.id === scope);
+  return `<div class="wrap page catalog-page" data-catalog data-category="${selected}" data-stop="${esc(stop?.id || '')}">
+    ${stop ? `<a class="back" href="${stopLink(stop)}">${icon('back')}${esc(stop.name)}</a>` : ''}
+    ${heading('Entdecken', stop ? 'Ausflüge bei ' + stop.name : 'Ausflüge & Lieblingsorte', 'Wähle einen Eintrag für Details, Route und Planung.')}
+    <nav class="view-tabs catalog-tabs" aria-label="Ausflugskategorien">${catalogCategories.map(item => `<a href="#ausfluege/${item.id}${stop ? '/' + stop.id : ''}"${selected === item.id ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`).join('')}</nav>
+    <label class="catalog-search" for="catalog-search">Ort oder Name<input id="catalog-search" type="search" placeholder="Zum Beispiel Wilderness oder Eden" value="${esc(catalogQuery)}" autocomplete="off"></label>
+    <div class="catalog-meta"><p id="catalog-count" role="status" aria-live="polite"></p>${stop ? '<a class="link" href="#ausfluege/' + selected + '">Alle Orte anzeigen</a>' : ''}</div><div class="catalog-grid" id="catalog-results"></div></div>`;
+}
+function excursionDetail(item) {
+  if (!item) return notFound('Ausflug nicht gefunden', '#ausfluege', 'Zu den Ausflügen');
+  const date = dayFor(item);
   const routeId = window.TripRouteMaps?.routeIdForActivity(item.key);
-  const routeLink = routeId ? `<a class="link" href="#route/${esc(routeId)}" aria-label="Fahrtroute für ${esc(item.title)} ansehen">Route ansehen ${icon('route')}</a>` : '';
-  const dayPlanLink = item.stop.dayPlan ? `<a class="link" href="#tagesplan/${encodeURIComponent(item.stop.dayPlan.id)}">${item.stop.dayPlan.archived ? "Frühere De-Hoop-Planung" : "Tagesplan und Fahrtrouten"} ${icon('route')}</a>` : '';
-  const calendarPlan = Object.values(window.GUIDE_DAY_PLANS || {}).find(plan => (plan.ideaKeys || []).includes(item.key));
-  return `<article class="activity${item.image ? '' : ' activity-text'}">${item.image ? `<div class="activity-media"><a class="activity-photo" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)} bei ${esc(item.label)} ansehen">
-    <span class="photo-fallback" aria-hidden="true">Zum Ausflug ${icon('external')}</span>
-    <img class="activity-image" src="${esc(item.image)}" alt="${esc(item.imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-    </a>${bookmark(item.key, item.title)}</div>` : ''}<div class="activity-copy">${!item.image ? `<div class="activity-text-tools"><span class="mini">${esc(item.area || item.stop.name)}</span>${bookmark(item.key, item.title)}</div>` : showPlace ? `<a class="mini" href="${stopLink(item.stop)}">${esc(item.stop.name)}</a>` : ''}
-    ${item.userIdea ? '<span class="idea-label">Reiseidee</span>' : ''}
-    <h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p>${calendarPlan ? `<a class="calendar-source" href="#kalender/${esc(calendarPlan.date)}">Tagesplan mit Zeiten und Buchungsstatus</a>` : ''}
-    <div class="idea-links">${routeLink}<a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)} ${icon('external')}</a>${mapUrl ? `<a class="link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Ziel für ${esc(item.title)} in Google Maps">Ziel in Google Maps ${icon('pin')}</a>` : ''}${dayPlanLink}${sharedDayPlanLink(item)}</div></div></article>`;
+  const earlierAssignment = window.TripCalendar?.isArchivedAssignment?.(item.key);
+  const mapUrl = item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : '');
+  const archive = item.stop.dayPlan?.archived && window.TRIP_ROUTES?.routes?.[routeId]?.planId === item.stop.dayPlan.id ? item.stop.dayPlan : null;
+  return `<div class="wrap page focused-page"><a class="back" href="#ausfluege/${categoryForActivity(item)}">${icon('back')}Alle Ausflüge</a>
+    <div class="detail-title">${heading(item.area || item.stop.name, item.title)}${bookmark(item.key, item.title)}</div>
+    ${item.image ? `<div class="detail-photo"><img class="activity-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" referrerpolicy="no-referrer"></div>` : ''}
+    <p class="detail-description">${esc(item.detail)}</p>
+    <div class="compact-links">${routeId ? compactLink('#route/' + routeId, 'Route ansehen', 'Fahrt auf der Karte und Google Maps', 'route') : mapUrl ? compactLink(mapUrl, 'Ort in Google Maps', '', 'pin') : ''}
+    ${date ? compactLink('#tag/' + date, 'Tagesplan am ' + dateLabel(date), 'Ablauf und Buchungsstatus', 'calendar') : compactLink('#einplanen/' + encodeURIComponent(item.key), earlierAssignment ? 'Frühere Einplanung prüfen' : 'In den Reiseplan aufnehmen', 'Tag auswählen', 'calendar')}
+    ${archive ? compactLink('#tagesplan/' + archive.id, 'Frühere De-Hoop-Planung', 'Archiviert. Ein neuer Termin ist offen.', 'calendar') : ''}</div>
+    <div class="page-actions detail-actions">${externalLink(item.url, item.label || 'Beim Anbieter ansehen')}${date && window.TripCalendar?.assignedDate(item.key) ? `<a class="action secondary" href="#einplanen/${encodeURIComponent(item.key)}">Einplanung ändern</a>` : ''}</div></div>`;
 }
-function heading(kicker, title, description) {
-  return `<div class="view-heading"><div class="kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></div>`;
+function tipDetail(item) {
+  if (!item) return notFound('Tipp nicht gefunden', '#ausfluege', 'Zu den Ausflügen');
+  const date = dayFor(item);
+  const mapUrl = item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : '');
+  return `<div class="wrap page focused-page"><a class="back" href="#ausfluege/${categoryForTip(item)}">${icon('back')}Alle Ausflüge und Tipps</a>
+    <div class="detail-title">${heading(item.area || item.category, item.name)}${bookmark(item.key, item.name)}</div>
+    ${item.image ? `<div class="detail-photo"><img class="activity-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.name)}" referrerpolicy="no-referrer"></div>` : ''}
+    <p class="detail-description">${esc(item.text)}</p><div class="compact-links">${mapUrl ? compactLink(mapUrl, 'Ort in Google Maps', '', 'pin') : ''}
+    ${date ? compactLink('#tag/' + date, 'Eingeplant am ' + dateLabel(date), '', 'calendar') : compactLink('#einplanen/' + encodeURIComponent(item.key), 'In den Reiseplan aufnehmen', 'Tag auswählen', 'calendar')}</div>
+    <div class="page-actions detail-actions">${externalLink(item.source !== item.instagram ? item.source : '', item.sourceLabel || 'Weitere Informationen')}${externalLink(item.instagram, 'Auf Instagram ansehen')}${date ? `<a class="action secondary" href="#einplanen/${encodeURIComponent(item.key)}">Einplanung ändern</a>` : ''}</div></div>`;
 }
-function tipCard(tip) {
-  const mapUrl = tip.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(tip.mapQuery || '');
-  const links = [
-    {url: (tip.mapQuery || tip.mapUrl) && mapUrl, label: 'Karte', symbol: 'pin'},
-    {url: tip.instagram, label: 'Instagram', symbol: 'external'},
-    {url: tip.source !== tip.instagram ? tip.source : '', label: tip.sourceLabel || 'Weitere Quelle', symbol: 'external'}
-  ];
-  return `<article class="tip-card"><div class="tip-title"><div>
-    ${tip.area ? `<div class="mini">${esc(tip.area)}</div>` : ''}
-    <h3>${esc(tip.name)}</h3></div>${bookmark(tip.key, tip.name)}</div>
-    ${tip.userIdea ? '<span class="idea-label">Reiseidee</span>' : ''}
-    <p>${esc(tip.text)}</p><div class="tip-links">${links.filter(link => link.url).map(link =>
-      `<a class="link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(link.label)} für ${esc(tip.name)}">${esc(link.label)} ${icon(link.symbol)}</a>`
-    ).join('')}</div></article>`;
-}
-function tipGroups(items) {
-  return tipCategories.map(category => {
-    const matches = items.filter(tip => tip.category === category);
-    if (!matches.length) return '';
-    return `<section class="tip-group"><h2 class="subhead">${esc(category)}</h2>
-      <div class="grid tip-grid">${matches.map(tipCard).join('')}</div></section>`;
-  }).join('');
-}
-function searchable(text) {
-  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLocaleLowerCase('de');
-}
-function filterTips() {
-  const query = searchable(main.querySelector('#tip-search').value.trim());
-  const category = main.querySelector('#tip-category').value;
-  const scope = main.querySelector('#tip-filters').dataset.stop;
-  const matches = tips.filter(tip => (!scope || tip.stop === scope) &&
-    (!category || tip.category === category) &&
-    searchable([tip.name, tip.area, tip.category, tip.text].join(' ')).includes(query));
-  main.querySelector('#tip-count').textContent = matches.length === 1 ? '1 Eintrag' : matches.length + ' Einträge';
-  main.querySelector('#tip-results').innerHTML = matches.length ? tipGroups(matches) :
-    '<div class="panel empty"><h2>Keine passenden Tipps</h2><p>Versuche einen anderen Suchbegriff oder wähle alle Kategorien.</p><button class="action secondary" data-clear-tips>Filter zurücksetzen</button></div>';
-}
-function tipsPage(stop) {
-  const scope = stop ? tips.filter(tip => tip.stop === stop.id) : tips;
-  const categories = [...new Set(scope.map(tip => tip.category))];
-  return `<div class="wrap page tips-page">
-    ${stop ? `<a class="back" href="#tipps">${icon('back')} Alle Orte und Tipps</a>` : ''}
-    ${heading(stop ? esc(stop.name) : 'Südafrika', 'Orte und Tipps', 'Eure Reiseideen und Fundstücke aus der Instagram-Sammlung. Mit dem Lesezeichen speicherst du deine Favoriten.')}
-    <div class="tip-filters" id="tip-filters" data-stop="${esc(stop ? stop.id : '')}">
-      <label>Suche<input type="search" class="select" id="tip-search" placeholder="Ort oder Stichwort" autocomplete="off"></label>
-      <label>Kategorie<select class="select" id="tip-category"><option value="">Alle Kategorien</option>
-        ${categories.map(category => `<option value="${esc(category)}">${esc(category)}</option>`).join('')}</select></label>
-    </div>
-    <p id="tip-count" role="status" aria-live="polite"></p><div id="tip-results"></div></div>`;
-}
-function stayLink(stop) {
-  const stay = stop.stay;
-  const label = stay.provider === 'Airbnb' ? 'Auf Airbnb ansehen' : 'Zur Lodge';
-  return `<a class="link stay-link" href="${esc(stay.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(stay.name)} bei ${esc(stay.provider)} ansehen">${label} ${icon('external')}</a>`;
-}
-function stayPhoto(stop) {
-  const {name, url, image, imageAlt} = stop.stay;
-  return `<a class="stay-photo" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} beim Anbieter ansehen">
-    <span class="photo-fallback" aria-hidden="true">Foto beim Anbieter ansehen ${icon('external')}</span>
-    <img class="stay-image" src="${esc(image)}" alt="${esc(imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-  </a>`;
-}
+
 function stayDetails(stop) {
   const stay = stop.stay;
-  if (!stay.statusLabel) return '';
-  const dateLabel = value => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '';
-    return new Intl.DateTimeFormat('de-DE', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(value + 'T12:00:00Z'));
-  };
   const status = ['confirmed', 'requested', 'planned'].includes(stay.status) ? stay.status : 'neutral';
-  const dates = stay.startDate && stay.endDate ? dateLabel(stay.startDate) + ' bis ' + dateLabel(stay.endDate) : '';
-  const times = [
-    stay.checkIn ? 'Check-in ab ' + stay.checkIn + ' Uhr' : 'Check-in noch abgleichen',
-    stay.checkOut ? 'Check-out bis ' + stay.checkOut + ' Uhr' : 'Check-out noch abgleichen'
-  ].join(' · ');
-  return `<div class="stay-details"><span class="pill ${status}">${esc(stay.statusLabel)}</span>
-    ${dates ? `<p class="stay-dates">${esc(dates)}</p>` : ''}<p>${esc(times)}</p>
-    ${stay.bookingInfo ? `<p>${esc(stay.bookingInfo)}</p>` : ''}
-    ${stay.statusAsOf ? `<p class="stay-evidence">Belegstand: ${esc(dateLabel(stay.statusAsOf))}</p>` : ''}</div>`;
-}
-function staySection(stop) {
-  return `<section class="stay-section"><div class="mini">Unterkunft</div><h3>${esc(stop.stay.name)}</h3>${stayPhoto(stop)}${stayDetails(stop)}${stayLink(stop)}</section>`;
+  const times = [stay.checkIn ? 'Check-in ab ' + stay.checkIn + ' Uhr' : 'Check-in noch abgleichen', stay.checkOut ? 'Check-out bis ' + stay.checkOut + ' Uhr' : 'Check-out noch abgleichen'].join(' · ');
+  return `<div class="stay-details">${stay.statusLabel ? `<span class="pill ${status}">${esc(stay.statusLabel)}</span>` : ''}
+    <p class="stay-dates">${esc(dateRange(stop))}</p><p>${esc(times)}</p>${stay.bookingInfo ? `<p>${esc(stay.bookingInfo)}</p>` : ''}${stay.statusAsOf ? `<p class="stay-evidence">Belegstand: ${esc(dateLabel(stay.statusAsOf, {day:'numeric',month:'long',year:'numeric'}))}</p>` : ''}</div>`;
 }
 function accommodations() {
-  return `<div class="wrap page stays-page">${heading('Von West nach Ost', 'Unterkünfte entlang der Route', 'Vom Studio am Tafelberg bis zur Lodge bei Addo.')}
-    <ol class="stay-list grid">${stops.map(stop => `<li>${stayPhoto(stop)}<div class="stay-copy">
-      <a class="stay-place" href="${stopLink(stop)}"><span class="map-index">${step(stop)}</span>${esc(stop.name)}</a>
-      <h2>${esc(stop.stay.name)}</h2>${stayDetails(stop)}${stayLink(stop)}</div></li>`).join('')}</ol></div>`;
+  return `<div class="wrap page stays-page">${heading('Eure Übernachtungen', 'Unterkünfte', 'Alle Aufenthalte auf einen Blick. Details öffnen sich mit einem Tipp.')}
+    <ol class="stay-list grid">${stops.map(stop => `<li><a class="stay-card-link" href="#unterkunft/${stop.id}"><span class="stay-photo"><span class="photo-fallback" aria-hidden="true">Unterkunft ansehen ${icon('arrow')}</span><img class="stay-image" src="${esc(stop.stay.image)}" alt="${esc(stop.stay.imageAlt || stop.stay.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="stay-copy"><span class="mini">${esc(stop.name)} · ${esc(dateRange(stop))}</span><h2>${esc(stop.stay.name)}</h2><span class="stay-card-status">${esc(stop.stay.statusLabel || 'Details ansehen')}${icon('arrow')}</span></span></a></li>`).join('')}</ol></div>`;
 }
-function itineraryList(linkTo) {
-  return `<div class="map-list">${stops.map(stop => `<a href="${linkTo(stop)}"><span class="map-index">${step(stop)}</span><span><strong>${esc(stop.name)}</strong><small>${esc(stop.region)}</small></span>${icon('right')}</a>`).join('')}</div>`;
+function accommodationDetail(stop) {
+  if (!stop) return notFound('Unterkunft nicht gefunden', '#unterkuenfte', 'Zu den Unterkünften');
+  return `<div class="wrap page focused-page"><a class="back" href="#unterkuenfte">${icon('back')}Alle Unterkünfte</a>${heading(stop.name, stop.stay.name)}
+    <div class="detail-photo"><img class="stay-image" src="${esc(stop.stay.image)}" alt="${esc(stop.stay.imageAlt || stop.stay.name)}" referrerpolicy="no-referrer"></div>
+    ${stayDetails(stop)}<div class="page-actions detail-actions">${externalLink(stop.stay.url, 'Bei ' + stop.stay.provider + ' ansehen')}</div><div class="compact-links">${compactLink(stopLink(stop), 'Tage in ' + stop.name, dateRange(stop), 'calendar')}</div></div>`;
 }
-function applySlide(index) {
-  slideIndex = (index + slides.length) % slides.length;
-  const slide = slides[slideIndex];
-  const image = main.querySelector('.hero-photo');
-  image.src = photo(slide.photo);
-  image.alt = slide.alt;
-  image.style.objectPosition = slide.position;
-  main.querySelector('.slide-caption').innerHTML = icon('pin') + esc(slide.label);
+function stageCard(stop) {
+  return `<article class="catalog-card stage-card"><a class="catalog-card__main" href="${stopLink(stop)}"><span class="catalog-card__photo"><img src="${photo(stop.photo)}" alt="${esc(stop.alt)}" loading="lazy"></span><span class="catalog-card__copy"><span class="mini">Etappe ${step(stop)} · ${esc(dateRange(stop))}</span><h2>${esc(stop.name)}</h2><span class="catalog-card__excerpt">${esc(stop.summary)}</span><span class="catalog-card__foot">Etappe ansehen ${icon('arrow')}</span></span></a>${bookmark(stop.id, stop.name)}</article>`;
 }
-function filterCards() {
-  main.querySelector('.filters').innerHTML = ['', ...themes].map(theme => {
-    const total = theme ? stops.filter(stop => stop.category === theme).length : stops.length;
-    return `<button data-theme="${esc(theme)}" aria-pressed="${filter === theme}" class="${filter === theme ? 'active' : ''}">${esc(theme || 'Alle')} <span class="filter-num">${total}</span></button>`;
-  }).join('');
-  main.querySelector('#cards').innerHTML = stops.filter(stop => !filter || stop.category === filter).map(card).join('');
-}
-function overview() {
-  main.innerHTML = `<section class="hero"><img class="hero-photo" alt=""><div class="hero-shade"></div>
-    <div class="wrap hero-inner"><div class="kicker">Südafrika</div><h1>Kapstadt <em>&amp;</em><br>Garden Route</h1>
-    <p class="hero-copy">Vom Tafelberg entlang der Küste bis zu den Elefanten in Addo.</p>
-    <div class="hero-meta"><span>${icon('route')}${stops.length} Etappen</span><span>${icon('pin')}${activityList.length} Ausflugsideen</span><a href="#kalender">Zum Reisekalender</a><a href="#tipps">Orte und Tipps</a></div>
-    <div class="slide-control"><span class="slide-caption" aria-live="polite"></span><div class="slide-buttons"><button class="round-button" data-slide="-1" aria-label="Vorheriges Reisefoto">${icon('left')}</button>
-    <button class="round-button" data-slide="1" aria-label="Nächstes Reisefoto">${icon('right')}</button></div></div></div></section>
-    <section class="route-band" aria-label="Routenverlauf"><div class="wrap route-inside"><a class="route-label" href="#karte">${icon('route')} Die Route</a>
-    <div class="route-scroll"><div class="route-stops">${stops.map(stop => `<a href="${stopLink(stop)}"><span class="route-dot" aria-hidden="true"></span>${esc(stop.name)}</a>`).join('')}</div></div></div></section>
-    <div class="wrap section-main"><div class="section-head"><div><div class="kicker">Von West nach Ost</div><h2>Die Reiseetappen</h2></div>
-    <div class="filters" role="group" aria-label="Etappen nach Thema filtern"></div></div><div class="grid" id="cards"></div></div>`;
-  applySlide(slideIndex);
-  filterCards();
-}
-function detail(stop) {
-  const index = stops.indexOf(stop);
-  const ideas = activityList.filter(item => item.stop === stop);
-  const localTips = tips.filter(tip => tip.stop === stop.id).sort((a, b) => Number(Boolean(b.userIdea)) - Number(Boolean(a.userIdea)));
-  return `<div class="wrap page"><a class="back" href="#uebersicht">${icon('back')} Alle Reiseetappen</a>
-    <section class="detail-hero"><img data-place="${stop.id}" src="${photo(stop.photo)}" alt="${esc(stop.alt)}"><div class="detail-shade"></div>${bookmark(stop.id, stop.name)}
-    <div class="detail-inner"><div class="kicker">Etappe ${step(stop)} von ${stops.length}</div><h1>${esc(stop.name)}</h1>
-    <div class="hero-meta"><span>${icon('pin')}${esc(stop.region)}</span><span>${icon('route')}${esc(stop.category)}</span></div></div></section>
-    ${window.TripRouteMaps?.forStage(stop.id, {title: 'Eure Routen bei ' + stop.name}) || ''}
-    ${window.TripDayPlans?.teaser(stop) || ''}
-    ${window.TripCalendar?.renderStageLinks(stop.id) || ''}
-    <div class="columns"><section class="panel"><h2>Ausflüge in der Umgebung</h2>${ideas.map(item => activityItem(item)).join('')}</section>
-    <aside class="panel"><div class="kicker">Zur Etappe</div><h3>${esc(stop.name)}</h3><p>${esc(stop.detail)}</p>${sharedDayPlanLink(stop)}<a class="link" href="${planLink(stop)}">Im Reiseplan ansehen ${icon('arrow')}</a>${staySection(stop)}</aside></div>
-    ${localTips.length ? `<section class="stop-tips"><div class="section-head"><h2 class="subhead">Orte und Tipps zur Etappe</h2>
-      <a class="link" href="#tipps/${esc(stop.id)}">Alle Tipps zur Etappe (${localTips.length}) ${icon('arrow')}</a></div>
-      <div class="grid tip-grid">${localTips.slice(0, 3).map(tipCard).join('')}</div></section>` : ''}
-    <div class="detail-nav">${index ? `<a class="link" href="${stopLink(stops[index - 1])}">${icon('back')}${esc(stops[index - 1].name)}</a>` : '<span></span>'}
-    ${index + 1 < stops.length ? `<a class="link" href="${stopLink(stops[index + 1])}">${esc(stops[index + 1].name)} ${icon('arrow')}</a>` : '<a class="link" href="#karte">Zur Reisekarte '+icon('arrow')+'</a>'}</div></div>`;
-}
-function routePlan(stop) {
-  const ideas = activityList.filter(item => item.stop === stop);
-  const index = stops.indexOf(stop);
-  return `<div class="wrap page">${heading('Von West nach Ost', 'Der Reiseplan', 'Wähle einen Ort für einen Blick auf die nächste Etappe und mögliche Unternehmungen.')}
-    <div class="plan-calendar-link"><a class="action" href="#kalender">Dezember im Kalender ansehen</a><p>Alle Etappen nach Datum und Platz für eure Ideen.</p></div>
-    <div class="month-layout"><section class="panel"><h2>Etappe wählen</h2>${itineraryList(planLink)}</section><section class="panel day-panel" id="plan-stop">
-    <img class="day-image" src="${photo(stop.photo)}" data-place="${stop.id}" alt="${esc(stop.alt)}"><div class="day-content"><div class="mini">Etappe ${step(stop)}</div>
-    <h2>${esc(stop.name)}</h2><p>${esc(stop.detail)}</p>${window.TripRouteMaps?.forStage(stop.id, {compact: true, title: 'Anfahrt und Ausflüge'}) || ''}${window.TripDayPlans?.teaser(stop) || ''}${window.TripCalendar?.renderStageLinks(stop.id) || ''}${sharedDayPlanLink(stop)}${ideas.slice(0, 1).map(item => activityItem(item)).join('')}<a class="link" href="${stopLink(stop)}">Alle Ideen für diese Etappe ${icon('arrow')}</a>
-    ${staySection(stop)}<div class="day-foot">${index ? `<a class="action secondary" href="${planLink(stops[index - 1])}">${icon('left')} Zurück</a>` : '<span></span>'}
-    ${index + 1 < stops.length ? `<a class="action" href="${planLink(stops[index + 1])}">Nächste Etappe ${icon('right')}</a>` : '<a class="action" href="#karte">Zur Reisekarte</a>'}</div></div></section></div></div>`;
-}
-function excursions() {
-  return `<div class="wrap page">${heading('Unterwegs in Südafrika', 'Ausflüge entlang der Route', 'Wanderwege, Naturerlebnisse und Kultur von der Kapregion bis ins Ostkap.')}
-    ${stops.map(stop => `<section class="excursion-group"><div class="mini">Etappe ${step(stop)}</div>
-      <h2 class="subhead"><a href="${stopLink(stop)}">${esc(stop.name)}</a></h2>
-      <div class="grid activity-grid">${activityList.filter(item => item.stop === stop).map(item => activityItem(item)).join('')}</div></section>`).join('')}</div>`;
+function stageDetail(stop) {
+  const routeId = (window.TRIP_ROUTES?.stageRouteIds || [])[Math.max(0, stops.indexOf(stop) - 1)];
+  return `<div class="wrap page focused-page stage-page"><a class="back" href="#reiseplan">${icon('back')}Zum Reiseplan</a><div class="detail-title">${heading('Etappe ' + step(stop) + ' · ' + dateRange(stop), stop.name)}${bookmark(stop.id, stop.name)}</div>
+    <div class="stage-banner"><img src="${photo(stop.photo)}" alt="${esc(stop.alt)}"></div><p class="detail-description">${esc(stop.detail)}</p>
+    ${window.TripCalendar?.renderStageLinks(stop.id) || ''}<div class="compact-links">
+    ${compactLink('#unterkunft/' + stop.id, stop.stay.name, 'Eure Unterkunft', 'bed')}
+    ${compactLink('#ausfluege/erlebnisse/' + stop.id, 'Ausflüge bei ' + stop.name, 'Erlebnisse, Essen und Tipps', 'compass')}
+    ${routeId ? compactLink('#route/' + routeId, 'Etappenroute ansehen', 'Straßenverlauf und Navigation', 'route') : ''}</div></div>`;
 }
 function mapView() {
   const routes = window.TRIP_ROUTES?.routes || {};
-  const dayRoutes = Object.values(routes).filter(route => route.kind === 'day');
-  const routeIdeas = [...activityList.filter(item => item.userIdea).map(item => ({name: item.title, area: item.area || item.stop.name, stop: item.stop.id, url: item.mapUrl || (item.mapQuery ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery) : item.url)})), ...tips.filter(item => item.userIdea).map(item => ({name: item.name, area: item.area, stop: item.stop, url: item.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery)}))];
-  return `<div class="wrap page map-page">${heading('Eure Reise', 'Die Reisekarte', 'Wählt eine Route. Öffnet die große Karte zum Verschieben oder startet Google Maps.')}
-    ${window.TripRouteMaps?.render({routeIds: Object.keys(routes), overview: true, title: 'Von Kapstadt bis Addo'}) || '<p>Die Routenkarte konnte nicht geladen werden. Die Etappenseiten und Google-Maps-Links bleiben erreichbar.</p>'}
-    <details class="map-directory"><summary>Etappen und Tagespläne ansehen</summary><div class="map-directory__body"><section><h2>Die Etappen</h2>${itineraryList(stopLink)}<a class="link map-calendar-link" href="#kalender">Etappen im Kalender</a></section>
-    ${dayRoutes.length ? `<section class="route-ideas"><h2 class="subhead">Tagesrouten</h2><div class="grid tip-grid">${dayRoutes.map(route => `<article class="tip-card"><div class="mini">${esc((route.date || '').split('-').reverse().join('.'))}</div><h3>${esc(route.title)}</h3><p class="tip-description">${esc(route.description || route.note || '')}</p><div class="tip-links"><a class="link" href="#route/${esc(route.id)}">Route auf der Karte ${icon('route')}</a><a class="link" href="${esc(routePlanDestination(route))}">Zeiten und Tagesplan ${icon('arrow')}</a></div></article>`).join('')}</div></section>` : ''}
-    </div></details>
-    ${routeIdeas.length ? `<details class="map-directory"><summary>Weitere Orte und Ideen</summary><div class="map-directory__body"><div class="grid tip-grid">${stops.map(stop => {
-      const items = routeIdeas.filter(item => item.stop === stop.id);
-      return items.length ? `<article class="tip-card"><h3><a href="${stopLink(stop)}">${esc(stop.name)}</a></h3><ul>${items.map(item => `<li><a class="link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.name)} ${icon('pin')}</a><span>${esc(item.area)}</span></li>`).join('')}</ul></article>` : '';
-    }).join('')}</div></div></details>` : ''}</div>`;
+  const ids = window.TRIP_ROUTES?.stageRouteIds || [];
+  return `<div class="wrap page map-page">${heading('Von West nach Ost', 'Eure Reisekarte', 'Die gesamte Strecke im Überblick. Wähle darunter eine Fahrt für ihre genaue Route.')}
+    ${window.TripRouteMaps?.render({routeIds:ids, overview:true, overviewOnly:true, title:'Von Kapstadt bis Addo'}) || '<p>Die Karte ist gerade nicht verfügbar. Die einzelnen Routen bleiben erreichbar.</p>'}
+    <section class="map-stage-list"><h2>Die Etappen</h2><div class="compact-links">${ids.map((id, index) => {
+      const route = routes[id];
+      return compactLink('#route/' + id, route.title, route.date ? dateLabel(route.date) : 'Etappe ' + (index + 1), 'route');
+    }).join('')}</div></section><p class="map-help">Die Route für einen Ausflug findest du beim jeweiligen <a href="#ausfluege">Ausflug</a>. Tagesrouten stehen im <a href="#reiseplan">Reiseplan</a>.</p></div>`;
 }
 function routeDetail(id) {
   const route = window.TRIP_ROUTES?.routes?.[id];
-  if (!route) return `<div class="wrap page">${heading('Unterwegs', 'Route nicht gefunden', 'Wählt eine der Etappen oder Ausflugsrouten auf der Reisekarte.')}<a class="action" href="#karte">Zur Reisekarte</a></div>`;
+  if (!route) return notFound('Route nicht gefunden', '#karte', 'Zur Reisekarte');
   const activity = activityList.find(item => item.key === route.activityKey || route.activityKeys?.includes(item.key));
-  const stop = activity?.stop || stops.find(item => (route.stopIds || []).includes(item.id));
-  const backUrl = stop ? stopLink(stop) : '#karte';
-  const backLabel = stop ? 'Zur Etappe ' + stop.name : 'Zur Reisekarte';
   const planUrl = routePlanDestination(route);
-  return `<div class="wrap page route-detail-page"><a class="back" href="${esc(backUrl)}">${icon('back')}${esc(backLabel)}</a>
-    ${heading('Eure Fahrtroute', esc(route.title), 'Karte groß öffnen oder direkt die Navigation starten.')}
-    ${window.TripRouteMaps?.render({routeIds: [id], title: 'Eure Fahrtroute'}) || ''}
-    ${activity ? `<section class="panel"><h2>Zum Ausflug</h2><p>${esc(activity.detail)}</p><a class="link" href="${esc(activity.url)}" target="_blank" rel="noopener noreferrer">${esc(activity.label)} ${icon('external')}</a></section>` : ''}
-    <div class="page-actions">${planUrl ? `<a class="action" href="${esc(planUrl)}">Zum Tagesplan ${icon('arrow')}</a>` : ''}<a class="action secondary" href="#karte">Alle Routen ansehen ${icon('map')}</a></div></div>`;
+  return `<div class="wrap page route-detail-page"><a class="back" href="${activity ? activityLink(activity) : '#karte'}">${icon('back')}${activity ? 'Zum Ausflug' : 'Zur Reisekarte'}</a>
+    ${heading('Unterwegs', route.title)}${window.TripRouteMaps?.render({routeIds:[id], title:'Eure Fahrtroute', plainDetails:true}) || ''}
+    <div class="compact-links">${activity ? compactLink(activityLink(activity), activity.title, 'Informationen zum Ausflug', 'compass') : ''}${planUrl ? compactLink(planUrl, 'Zum Tagesplan', '', 'calendar') : ''}</div></div>`;
 }
 function savedPage() {
   const places = stops.filter(stop => saved.has(stop.id));
-  const ideas = activityList.filter(item => saved.has(item.key));
-  const savedTips = tips.filter(tip => saved.has(tip.key));
-  return `<div class="wrap page">${heading('Reiseplanung', 'Deine Merkliste', 'Gemerkte Etappen, Ausflüge und Reisetipps findest du in diesem Browser wieder.')}
-    ${!saved.size ? `<section class="panel empty">${icon('bookmark')}<h2>Noch keine Einträge</h2><p>Tippe bei einem Ort, Ausflug oder Reisetipp auf das Lesezeichen.</p><div class="empty-actions"><a class="action" href="#tipps">Orte und Tipps entdecken ${icon('arrow')}</a><a class="action secondary" href="#uebersicht">Etappen ansehen</a></div></section>` : ''}
-    ${places.length ? `<h2 class="subhead">Etappen</h2><div class="grid">${places.map(card).join('')}</div>` : ''}
-    ${ideas.length ? `<section class="panel saved-activities"><h2>Ausflüge</h2>${ideas.map(item => activityItem(item, true)).join('')}</section>` : ''}
-    ${savedTips.length ? `<section class="saved-tips"><h2 class="subhead">Orte und Tipps</h2><div class="grid tip-grid">${savedTips.map(tipCard).join('')}</div></section>` : ''}</div>`;
+  const entries = catalogEntries.filter(entry => saved.has(entry.key));
+  return `<div class="wrap page">${heading('Für später', 'Deine Merkliste', 'Gemerkte Orte und Ideen in diesem Browser.')}${!saved.size ? '<section class="panel empty"><h2>Noch keine Einträge</h2><p>Mit dem Lesezeichen speicherst du einen Ausflug oder Ort.</p><a class="action" href="#ausfluege">Ausflüge entdecken</a></section>' : ''}
+    ${places.length ? `<section class="saved-section"><h2>Etappen</h2><div class="catalog-grid">${places.map(stageCard).join('')}</div></section>` : ''}
+    ${entries.length ? `<section class="saved-section"><h2>Ausflüge und Tipps</h2><div class="catalog-grid">${entries.map(catalogCard).join('')}</div></section>` : ''}</div>`;
 }
+function notFound(title, href = '#reiseplan', label = 'Zum Reiseplan') { return `<div class="wrap page">${heading('Reisestudio', title)}<a class="action" href="${href}">${esc(label)}</a></div>`; }
+
 function render(moveFocus = false) {
   window.TripRouteMaps?.dispose(main);
-  const [route, place] = location.hash.slice(1).split('/');
+  const [route, rawPlace, rawSection] = location.hash.slice(1).split('/');
+  const place = decode(rawPlace);
+  const section = decode(rawSection);
   const stop = stops.find(item => item.id === place);
-  let title = 'Kapstadt & Garden Route';
-  let active = route || 'uebersicht';
-  if (route === 'etappe' && stop) { main.innerHTML = detail(stop); title = stop.name; active = 'uebersicht'; }
-  else if (route === 'reiseplan') { main.innerHTML = routePlan(stop || stops[0]); title = 'Reiseplan'; }
-  else if (route === 'kalender' && window.TripCalendar) { main.innerHTML = window.TripCalendar.render(place); title = 'Reisekalender'; }
-  else if (route === 'tagesplan' && window.TripDayPlans) { main.innerHTML = window.TripDayPlans.render(place); title = 'Tagesplan'; active = 'reiseplan'; }
-  else if (route === 'ausfluege') { main.innerHTML = excursions(); title = 'Ausflüge'; }
-  else if (route === 'tipps') { main.innerHTML = tipsPage(stop); filterTips(); title = 'Orte und Tipps'; }
-  else if (route === 'unterkuenfte') { main.innerHTML = accommodations(); title = 'Unterkünfte'; }
-  else if (route === 'karte') { main.innerHTML = mapView(); title = 'Reisekarte'; }
+  let title = 'Reiseplan';
+  let active = 'reiseplan';
+  if ((route === 'etappe' || route === 'reiseplan') && stop) { main.innerHTML = stageDetail(stop); title = stop.name; }
+  else if ((route === 'kalender' && /^\d{4}-\d{2}-\d{2}$/.test(place)) || route === 'tag') { main.innerHTML = window.TripPlanning.renderDay(place, section || 'ablauf'); title = 'Tagesplan ' + dateLabel(place); }
+  else if (route === 'kalender') { main.innerHTML = window.TripCalendar.render(); title = 'Reisekalender'; }
+  else if (route === 'tagesplan') { main.innerHTML = window.TripPlanning.renderArchive(place, section || 'ablauf'); title = 'Frühere Tagesplanung'; }
+  else if (route === 'buchungen') { main.innerHTML = window.TripPlanning.renderBookings(place); title = 'Offene Punkte'; active = 'buchungen'; }
+  else if (route === 'einplanen') { main.innerHTML = window.TripCalendar.renderPlanner(place); title = 'Idee einplanen'; }
+  else if (route === 'ausfluege' || route === 'tipps') { main.innerHTML = excursions(stop ? 'erlebnisse' : place || 'erlebnisse', stop?.id || section); filterCatalog(); title = 'Ausflüge'; active = 'ausfluege'; }
+  else if (route === 'ausflug') { const item = activityList.find(item => item.key === place); main.innerHTML = excursionDetail(item); title = item?.title || 'Ausflug'; active = 'ausfluege'; }
+  else if (route === 'tipp') { const item = tips.find(item => item.id === place); main.innerHTML = tipDetail(item); title = item?.name || 'Tipp'; active = 'ausfluege'; }
+  else if (route === 'unterkuenfte') { main.innerHTML = accommodations(); title = 'Unterkünfte'; active = 'unterkuenfte'; }
+  else if (route === 'unterkunft') { main.innerHTML = accommodationDetail(stop); title = stop?.stay.name || 'Unterkunft'; active = 'unterkuenfte'; }
+  else if (route === 'karte') { main.innerHTML = mapView(); title = 'Reisekarte'; active = 'karte'; }
   else if (route === 'route') { main.innerHTML = routeDetail(place); title = window.TRIP_ROUTES?.routes?.[place]?.title || 'Fahrtroute'; active = 'karte'; }
-  else if (route === 'merkliste') { main.innerHTML = savedPage(); title = 'Merkliste'; }
-  else { overview(); active = 'uebersicht'; }
+  else if (route === 'merkliste') { main.innerHTML = savedPage(); title = 'Merkliste'; active = 'merkliste'; }
+  else { main.innerHTML = window.TripCalendar.renderAgenda(); }
   document.title = title + ' | Reisestudio';
   for (const link of document.querySelectorAll('.navigation a,.saved-nav')) {
     const current = link.hash === '#' + active;
     link.classList.toggle('active', current);
     if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   }
-  const activeNav = document.querySelector('.navigation a[aria-current="page"]');
-  if (activeNav) {
-    const navigation = activeNav.parentElement;
-    if (navigation.scrollWidth > navigation.clientWidth) {
-      const position = activeNav.getBoundingClientRect().left - navigation.getBoundingClientRect().left + navigation.scrollLeft;
-      navigation.scrollLeft = Math.max(0, position - (navigation.clientWidth - activeNav.offsetWidth) / 2);
-    }
-  }
-  if (route === 'reiseplan') {
-    const current = main.querySelector('.map-list a[href="'+planLink(stop || stops[0])+'"]');
-    current.setAttribute('aria-current', 'step');
-    current.querySelector('.map-index').style.cssText = 'background:var(--ink);color:white';
-  }
   refreshSaved();
   window.TripRouteMaps?.mount(main);
-  if (moveFocus) {
-    const plan = route === 'reiseplan' && place && matchMedia('(max-width:750px)').matches ? document.querySelector('#plan-stop') : null;
-    const target = plan || main;
-    target.tabIndex = -1;
-    target.focus({preventScroll: true});
-    if (plan) plan.scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
-  }
+  if (moveFocus) { main.focus({preventScroll:true}); window.scrollTo(0, 0); }
 }
-main.addEventListener('error', event => {
-  if (event.target.matches?.('.stay-image, .activity-image')) event.target.hidden = true;
-}, true);
-main.addEventListener('input', event => {
-  if (event.target.id === 'tip-search') filterTips();
-});
-main.addEventListener('change', event => {
-  if (window.TripCalendar?.handleChange(event)) return;
-  if (event.target.id === 'tip-category') filterTips();
-});
+main.addEventListener('error', event => { if (event.target.matches?.('.stay-image,.activity-image')) event.target.hidden = true; }, true);
+main.addEventListener('input', event => { if (event.target.id === 'catalog-search') filterCatalog(); });
+main.addEventListener('change', event => { window.TripCalendar?.handleChange(event); });
 main.addEventListener('click', event => {
   if (window.TripCalendar?.handleClick(event)) return;
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.hasAttribute('data-clear-tips')) {
-    const search = main.querySelector('#tip-search');
-    search.value = '';
-    main.querySelector('#tip-category').value = '';
-    filterTips();
-    search.focus();
-    return;
-  }
   if (button.hasAttribute('data-save')) { toggleSave(button.dataset.save); return; }
-  if (button.hasAttribute('data-slide')) { applySlide(slideIndex + Number(button.dataset.slide)); return; }
-  if (button.hasAttribute('data-theme')) {
-    filter = button.dataset.theme;
-    filterCards();
-    [...main.querySelectorAll('[data-theme]')].find(item => item.dataset.theme === filter).focus({preventScroll: true});
+  if (button.hasAttribute('data-clear-catalog')) {
+    const search = main.querySelector('#catalog-search');
+    search.value = '';
+    filterCatalog();
+    search.focus();
   }
 });
 window.addEventListener('hashchange', () => render(true));
@@ -396,10 +282,9 @@ window.addEventListener('storage', event => {
     if (location.hash === '#merkliste') render(); else refreshSaved();
   }
 });
+window.TripCalendar.onUpdate = () => render(false);
 document.querySelector('.skip').addEventListener('click', event => { event.preventDefault(); main.focus(); });
 document.querySelector('#saved-icon').innerHTML = icon('bookmark');
+for (const element of document.querySelectorAll('[data-nav-icon]')) element.innerHTML = icon(element.dataset.navIcon);
 loadSelection();
 render();
-
-
-

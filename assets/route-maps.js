@@ -44,6 +44,11 @@
     const values = [distance(total('distanceMeters')), duration(total('durationSeconds'))].filter(Boolean);
     return values.length ? '<p class="route-map__stats">' + values.map(value => '<span>' + escape(value) + '</span>').join('') + '</p>' : '';
   }
+  function overviewDistance(routes) {
+    const total = routes.length && routes.every(route => Number.isFinite(route.distanceMeters)) ? routes.reduce((sum, route) => sum + route.distanceMeters, 0) : null;
+    const value = distance(total);
+    return value ? '<p class="route-map__stats">Gesamtdistanz ' + escape(value) + '</p>' : '';
+  }
   function routeChoiceLabel(route) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(route.date || '') ? route.date.slice(8) + '.' + route.date.slice(5, 7) + '.' : '';
     return (date ? date + ' · ' : '') + route.title;
@@ -57,20 +62,22 @@
     const url = safeUrl(route.googleUrl);
     return url ? '<a class="route-map__navigation" href="' + escape(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escape(route.title) + ' in Google Maps öffnen">In Google Maps navigieren <span aria-hidden="true">↗</span></a>' : '';
   }
-  function selectionContent(ids, selected) {
+  function selectionContent(ids, selected, options = {}) {
     const routes = selectedRoutes(ids, selected);
     if (!routes.length) return '<p class="route-map__empty">Für diese Auswahl ist noch keine Fahrtroute hinterlegt.</p>';
+    if (options.overviewOnly) return overviewDistance(routes);
     if (!selected) return '<div class="route-map__summary"><div><h3>Gesamte Reise</h3>' + stats(routes) + '</div><span class="route-map__count">' + routes.length + ' Fahrten</span></div>' +
       '<details class="route-map__disclosure"><summary>Etappen und Farben ansehen</summary><ol class="route-map__legend">' + routes.map((route, index) =>
         '<li><button type="button" data-route-select="' + escape(route.id) + '"><span class="route-map__swatch" style="background:' + palette[index % palette.length] + '" aria-hidden="true"></span><span>' + escape(routeChoiceLabel(route)) + '</span><span aria-hidden="true">›</span></button></li>'
       ).join('') + '</ol></details>';
     const route = routes[0];
     const places = routePlaces(route);
+    const stopsTitle = 'Stopps und Hinweise' + (places.length ? '<span>' + places.length + ' Haltepunkte</span>' : '');
     return '<div class="route-map__summary"><div><h3>' + escape(route.title) + '</h3>' + stats(routes) + '</div>' + navigation(route) + '</div>' +
-      '<details class="route-map__disclosure"><summary>Stopps und Hinweise' + (places.length ? '<span>' + places.length + ' Haltepunkte</span>' : '') + '</summary>' +
+      (options.plainDetails ? '<section class="route-map__plain-details" aria-label="Stopps und Hinweise"><h3>' + stopsTitle + '</h3>' : '<details class="route-map__disclosure"><summary>' + stopsTitle + '</summary>') +
       (route.description ? '<p class="route-map__description">' + escape(route.description) + '</p>' : '') +
       (places.length ? '<ol class="route-map__stops" aria-label="Haltepunkte in Fahrtrichtung">' + places.map((place, index) => '<li><span class="route-map__stop-number" aria-hidden="true">' + (index + 1) + '</span><span>' + escape(place.label) + '</span></li>').join('') + '</ol>' : '') +
-      (route.note ? '<p class="route-map__note">' + escape(route.note) + '</p>' : '') + '</details>' +
+      (route.note ? '<p class="route-map__note">' + escape(route.note) + '</p>' : '') + (options.plainDetails ? '</section>' : '</details>') +
       (!validGeometry(route) ? '<p class="route-map__notice">Der Straßenverlauf ist noch nicht verfügbar. Die Karte zeigt die Haltepunkte. Nutzt für die Fahrt den Google-Maps-Link.</p>' : '');
   }
   function availableKinds(ids) { return kinds.filter(kind => ids.some(id => routeKind(routeById(id)) === kind.id)); }
@@ -88,6 +95,7 @@
       .sort((first, second) => state.kind === 'day' ? String(first.date || '9999').localeCompare(String(second.date || '9999')) : 0);
   }
   function controlsMarkup(state) {
+    if (state.overviewOnly) return '';
     const groups = availableKinds(state.ids);
     if (state.ids.length < 2 && !state.overview) return '';
     const places = regions(state.ids);
@@ -108,21 +116,23 @@
   function render(options = {}) {
     const ids = uniqueIds(options.routeIds || data().stageRouteIds || []);
     if (!ids.length) return '';
-    const overview = Boolean(options.overview && stageIds(ids).length);
-    const selected = ids.includes(options.selectedId) ? options.selectedId : (overview ? '' : ids[0]);
+    const overview = Boolean((options.overview || options.overviewOnly) && stageIds(ids).length);
+    const overviewOnly = Boolean(options.overviewOnly && overview);
+    const plainDetails = Boolean(options.plainDetails);
+    const selected = overviewOnly ? '' : (ids.includes(options.selectedId) ? options.selectedId : (overview ? '' : ids[0]));
     const id = 'trip-route-map-' + (++counter);
     const title = options.title || 'Route auf der Karte';
-    const state = {id, ids, overview, selected, kind: selected ? routeKind(routeById(selected)) : 'stage', stopScope: options.stopId || ''};
+    const state = {id, ids, overview, overviewOnly, plainDetails, selected, kind: selected ? routeKind(routeById(selected)) : 'stage', stopScope: options.stopId || ''};
     state.region = regionForRoute(routeById(selected), regions(ids));
-    return '<section class="route-map' + (options.compact ? ' route-map--compact' : '') + '" data-trip-route-map data-map-id="' + id + '" data-route-ids="' + escape(JSON.stringify(ids)) + '" data-overview="' + overview + '" data-selected-route="' + escape(selected) + '" data-route-kind="' + state.kind + '" data-route-region="' + escape(state.region) + '" data-stop-scope="' + escape(state.stopScope) + '" aria-labelledby="' + id + '-title">' +
+    return '<section class="route-map' + (options.compact ? ' route-map--compact' : '') + (overviewOnly ? ' route-map--overview-only' : '') + '" data-trip-route-map data-map-id="' + id + '" data-route-ids="' + escape(JSON.stringify(ids)) + '" data-overview="' + overview + '" data-overview-only="' + overviewOnly + '" data-plain-details="' + plainDetails + '" data-selected-route="' + escape(selected) + '" data-route-kind="' + state.kind + '" data-route-region="' + escape(state.region) + '" data-stop-scope="' + escape(state.stopScope) + '" aria-labelledby="' + id + '-title">' +
       '<header class="route-map__heading"><h2 id="' + id + '-title">' + escape(title) + '</h2>' + (options.description ? '<p>' + escape(options.description) + '</p>' : '') + '</header>' +
       '<div class="route-map__controls" data-route-map-controls>' + controlsMarkup(state) + '</div>' +
       '<div class="route-map__toolbar"><button type="button" class="route-map__open" data-route-open aria-haspopup="dialog" aria-controls="' + id + '-dialog"><span aria-hidden="true">⛶</span> Karte groß öffnen</button><button type="button" class="route-map__fit" data-route-fit disabled>Route einpassen</button></div>' +
       '<div class="route-map__canvas-home" data-route-canvas-home><div class="route-map__canvas" id="' + id + '-canvas" role="region" aria-label="Straßenkarte für ' + escape(title) + '"><p class="route-map__loading">Die Karte wird beim Scrollen geladen.</p></div></div>' +
       '<p class="route-map__touch-hint">Zum Verschieben und Zoomen die große Karte öffnen.</p>' +
       '<p class="route-map__status" data-route-map-status role="status" aria-live="polite" hidden></p>' +
-      '<div class="route-map__details" data-route-map-details>' + selectionContent(ids, selected) + '</div>' +
-      '<footer class="route-map__footer"><p>Fahrzeit ohne Pausen. Startpunkt in Google Maps anpassbar.</p><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> · <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a></p></footer>' +
+      '<div class="route-map__details" data-route-map-details>' + selectionContent(ids, selected, state) + '</div>' +
+      '<footer class="route-map__footer">' + (overviewOnly ? '' : '<p>Fahrzeit ohne Pausen. Startpunkt in Google Maps anpassbar.</p>') + '<p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> · <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a></p></footer>' +
       '<dialog class="route-map__dialog" id="' + id + '-dialog" aria-labelledby="' + id + '-dialog-title" data-route-dialog><header class="route-map__dialog-header"><div><h2 id="' + id + '-dialog-title" data-route-dialog-title>Routenkarte</h2><p>Verschieben und mit zwei Fingern zoomen</p></div><button type="button" data-route-close aria-label="Große Karte schließen" autofocus>Schließen <span aria-hidden="true">×</span></button></header>' +
       '<div class="route-map__dialog-map" data-route-dialog-map><button type="button" class="route-map__dialog-fit" data-route-fit disabled>Route einpassen</button></div><p class="route-map__dialog-status" data-route-dialog-status role="status" hidden></p><footer class="route-map__dialog-footer" data-route-dialog-footer></footer></dialog></section>';
   }
@@ -192,7 +202,12 @@
         window.L.geoJSON(route.geometry, {style: {color: '#fffefa', opacity: 0.92, weight: 8}, interactive: false}).addTo(state.layers);
         const line = window.L.geoJSON(route.geometry, {style: {color, opacity: 0.96, weight: 5}}).addTo(state.layers);
         line.bindTooltip(escape(route.title), {sticky: true});
-        if (!state.selected) line.on('click', () => chooseRoute(state, route.id));
+        if (!state.selected) line.on('click', () => {
+          if (state.overviewOnly) {
+            restoreInline(state, false);
+            window.location.hash = 'route/' + encodeURIComponent(route.id);
+          } else chooseRoute(state, route.id);
+        });
         state.bounds.extend(line.getBounds());
       }
       const places = routePlaces(route);
@@ -210,7 +225,7 @@
   function updateDialog(state) {
     const routes = selectedRoutes(state.ids, state.selected);
     state.dialog.querySelector('[data-route-dialog-title]').textContent = state.selected ? routes[0]?.title || 'Routenkarte' : 'Gesamte Reise';
-    state.dialog.querySelector('[data-route-dialog-footer]').innerHTML = stats(routes) +
+    state.dialog.querySelector('[data-route-dialog-footer]').innerHTML = state.overviewOnly ? overviewDistance(routes) : stats(routes) +
       (state.selected && routes[0] ? navigation(routes[0]) : '<p>Tippt eine farbige Strecke an, um ihre Navigation zu öffnen.</p>');
   }
   function chooseRoute(state, selected, focus) {
@@ -224,7 +239,7 @@
     state.element.dataset.routeKind = state.kind;
     state.element.dataset.routeRegion = state.region;
     state.element.querySelector('[data-route-map-controls]').innerHTML = controlsMarkup(state);
-    state.element.querySelector('[data-route-map-details]').innerHTML = selectionContent(state.ids, selected);
+    state.element.querySelector('[data-route-map-details]').innerHTML = selectionContent(state.ids, selected, state);
     updateDialog(state);
     draw(state);
     if (focus) state.element.querySelector(focus)?.focus({preventScroll: true});
@@ -264,7 +279,7 @@
     if (state.expanded || state.disposed) return;
     initialize(state);
     if (typeof state.dialog.showModal !== 'function') {
-      showStatus(state, 'Die große Karte wird in diesem Browser nicht unterstützt. Die Google-Maps-Navigation steht unter der Karte bereit.');
+      showStatus(state, state.overviewOnly ? 'Die große Karte wird in diesem Browser nicht unterstützt. Die Etappenlinks auf dieser Seite bleiben verfügbar.' : 'Die große Karte wird in diesem Browser nicht unterstützt. Die Google-Maps-Navigation steht unter der Karte bereit.');
       return;
     }
     state.scrollX = window.scrollX;
@@ -283,14 +298,14 @@
       requestAnimationFrame(() => { if (!state.disposed && state.expanded) fit(state); });
     } catch {
       restoreInline(state);
-      showStatus(state, 'Die große Karte konnte nicht geöffnet werden. Die Google-Maps-Navigation bleibt verfügbar.');
+      showStatus(state, state.overviewOnly ? 'Die große Karte konnte nicht geöffnet werden. Die Etappenlinks auf dieser Seite bleiben verfügbar.' : 'Die große Karte konnte nicht geöffnet werden. Die Google-Maps-Navigation bleibt verfügbar.');
     }
   }
   function initialize(state) {
     if (state.map || !state.element.isConnected || state.disposed) return;
     if (!window.L?.map) {
       state.canvas.innerHTML = '<p class="route-map__loading">Die interaktive Karte konnte nicht geladen werden.</p>';
-      showStatus(state, 'Die Google-Maps-Navigation und die Stopps bleiben verfügbar.');
+      showStatus(state, state.overviewOnly ? 'Die Etappenlinks auf dieser Seite bleiben verfügbar.' : 'Die Google-Maps-Navigation und die Stopps bleiben verfügbar.');
       return;
     }
     state.canvas.replaceChildren();
@@ -308,7 +323,7 @@
       });
       state.tiles.on('tileerror', () => {
         state.tileErrors += 1;
-        showStatus(state, 'Die Hintergrundkarte ist teilweise nicht geladen. Straßenroute und Google-Maps-Navigation bleiben verfügbar.');
+        showStatus(state, state.overviewOnly ? 'Die Hintergrundkarte ist teilweise nicht geladen. Die Etappenlinks auf dieser Seite bleiben verfügbar.' : 'Die Hintergrundkarte ist teilweise nicht geladen. Straßenroute und Google-Maps-Navigation bleiben verfügbar.');
       });
       state.tiles.on('load', () => { if (!state.tileErrors) showStatus(state, ''); });
       state.tiles.addTo(state.map);
@@ -324,7 +339,7 @@
       if (state.map) { state.map.remove(); state.map = null; }
       state.canvas.innerHTML = '<p class="route-map__loading">Die interaktive Karte konnte nicht geladen werden.</p>';
       for (const button of state.element.querySelectorAll('[data-route-fit]')) button.disabled = true;
-      showStatus(state, 'Die Google-Maps-Navigation und die Stopps bleiben verfügbar.');
+      showStatus(state, state.overviewOnly ? 'Die Etappenlinks auf dieser Seite bleiben verfügbar.' : 'Die Google-Maps-Navigation und die Stopps bleiben verfügbar.');
     }
   }
   function clean(state) {
@@ -353,6 +368,7 @@
       const controller = new AbortController();
       const state = {
         element, ids, id: element.dataset.mapId, overview: element.dataset.overview === 'true',
+        overviewOnly: element.dataset.overviewOnly === 'true', plainDetails: element.dataset.plainDetails === 'true',
         selected: element.dataset.selectedRoute || '', kind: element.dataset.routeKind || 'stage',
         region: element.dataset.routeRegion || '', stopScope: element.dataset.stopScope || '',
         canvas: element.querySelector('.route-map__canvas'), home: element.querySelector('[data-route-canvas-home]'),

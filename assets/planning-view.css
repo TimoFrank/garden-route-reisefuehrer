@@ -1,0 +1,96 @@
+.planning-page{max-width:1000px;padding-block:24px 56px;min-width:0}
+.planning-page,.planning-page *{box-sizing:border-box}
+.planning-page a,.planning-page p,.planning-page li,.planning-page dt,.planning-page dd,.planning-page h1,.planning-page h2,.planning-page h3,.planning-page h4{overflow-wrap:anywhere}
+.planning-page a{min-height:44px}
+.planning-back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:14px;text-decoration:underline;text-underline-offset:4px}
+.planning-back:before{content:"←";text-decoration:none}
+.planning-heading{display:grid;justify-items:start;gap:13px;margin-bottom:22px;min-width:0}
+.planning-heading h1{font-size:clamp(29px,4.8vw,48px);line-height:1.12;max-width:850px;letter-spacing:-.6px}
+.planning-heading .kicker{font-size:10px;letter-spacing:1.1px;line-height:1.6;max-width:100%}
+.planning-heading>p:not(.kicker){max-width:650px;color:var(--muted);font-size:15px}
+.planning-status{display:inline-block;max-width:100%;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.5;background:var(--white)}
+.planning-status--confirmed{color:#325c42;background:#eaf0e5;border-color:#cedbc5}
+.planning-status--open{color:#744526;background:#fbf1e3;border-color:#e9d5bb}
+.planning-status--optional{color:#606560;background:#eeeee8;border-color:#dbddd3}
+.planning-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--line);border-radius:10px;background:#eeeee7;margin:0 0 25px}
+.planning-tabs a{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 7px;border-radius:6px;font-size:14px;font-weight:650;color:var(--muted);line-height:1.3}
+.planning-tabs a:hover{background:#f9f8f3;color:var(--ink)}
+.planning-tabs a[aria-current="page"]{background:var(--white);color:var(--ink);box-shadow:0 1px 5px #203b3610}
+.planning-booking-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planning-booking-tabs a{gap:7px;flex-wrap:wrap}
+.planning-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;padding:1px 5px;border-radius:5px;background:var(--sage);font-size:11px;line-height:1.6}
+.planning-content{min-width:0}
+.planning-content>h2{font-size:27px;margin-bottom:16px}
+.planning-content>.planning-lead{max-width:760px;margin-bottom:10px}
+.planning-content>.planning-muted{font-size:12px;margin-bottom:15px}
+.planning-lead{font-size:15px;line-height:1.65}
+.planning-muted{color:var(--muted);font-size:13px}
+.planning-emphasis{font-weight:650}
+.planning-timeline{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.planning-timeline>li{display:grid;grid-template-columns:135px minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.planning-timeline>li:first-child{border-top:1px solid var(--line)}
+.planning-time{font-size:13px;font-weight:650;line-height:1.55;color:var(--terra);padding-top:2px}
+.planning-timeline h3{font-family:var(--sans);font-size:16px;font-weight:650;line-height:1.4}
+.planning-timeline p{margin-top:5px;max-width:700px;font-size:14px;line-height:1.65}
+.planning-timeline .planning-item-status{font-size:12px;font-weight:600;color:var(--muted)}
+.planning-timeline .planning-links{margin-top:5px;gap:0}
+.planning-link{display:inline-flex;align-items:center;gap:5px;max-width:100%;color:var(--terra);text-decoration:underline;text-underline-offset:3px;padding-block:8px;font-size:14px;line-height:1.5}
+.planning-links,.planning-source-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.planning-links li,.planning-source-list li{min-width:0}
+.planning-links li>p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.planning-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 15px;background:var(--ink);color:var(--white);border:1px solid var(--ink);border-radius:7px;font-size:14px;font-weight:600;line-height:1.45;text-align:center}
+.planning-button--quiet{background:var(--white);color:var(--ink);border-color:var(--line)}
+.planning-empty{display:grid;justify-items:start;gap:12px;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin-top:18px;color:var(--muted)}
+.planning-info-block{border-top:1px solid var(--line);padding-top:25px;margin-top:28px}
+.planning-info-block>h3{font-size:23px;margin-bottom:14px}
+.planning-info-block>p{margin-top:10px;max-width:820px;line-height:1.7;font-size:14px}
+.planning-info-block>p:first-of-type{margin-top:0}
+.planning-info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.planning-info-cards>article{background:var(--white);padding:18px;border:1px solid var(--line);border-radius:9px}
+.planning-info-cards h4,.planning-cost-grid h4{font-family:var(--sans);font-size:15px;line-height:1.45;font-weight:650;color:var(--ink);margin:0 0 10px}
+.planning-info-cards p{font-size:14px;line-height:1.65;margin-top:9px}
+.planning-notes,.planning-packing{margin:0;padding-left:20px;display:grid;gap:10px;max-width:820px;font-size:14px;line-height:1.7}
+.planning-facts{margin:0;display:grid;gap:10px;font-size:13px}
+.planning-facts>div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:14px}
+.planning-facts dt{color:var(--muted)}
+.planning-facts dd{margin:0;color:var(--ink)}
+.planning-costs{display:grid;gap:0;margin:0;font-size:14px}
+.planning-costs>div{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2fr);gap:18px;border-bottom:1px solid var(--line);padding-block:14px}
+.planning-costs dt{font-weight:600;color:var(--ink)}
+.planning-costs dd{margin:0}
+.planning-costs dd>p{font-size:13px;color:var(--muted);margin-top:3px}
+.planning-cost-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.planning-cost-grid>article{padding:17px;background:var(--white);border:1px solid var(--line);border-radius:9px;min-width:0}
+.planning-cost-grid .planning-facts>div{grid-template-columns:85px minmax(0,1fr);gap:10px}
+.planning-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.planning-photos figure{margin:0;min-width:0}
+.planning-photos img{display:block;max-width:100%;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--sage)}
+.planning-photos figcaption{padding-top:7px;display:grid;gap:2px;font-size:12px;line-height:1.5;color:var(--muted)}
+.planning-photos figcaption strong{font-weight:500;color:var(--text)}
+.planning-photo-credit{display:inline-flex;align-items:center;gap:5px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.planning-booking-list{display:grid;gap:14px}
+.planning-booking{padding:21px;background:var(--white);border:1px solid var(--line);border-radius:10px;min-width:0}
+.planning-booking>div:first-child{display:grid;justify-items:start;gap:9px;margin-bottom:10px}
+.planning-booking h3{font-family:var(--sans);font-size:17px;font-weight:650;line-height:1.4}
+.planning-booking>p{margin-top:8px;font-size:14px;line-height:1.65}
+.planning-booking>p.planning-muted{font-size:13px}
+.planning-optional{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+.planning-optional>h3{font-size:24px;margin-bottom:15px}
+.planning-optional-overview>h2{font-size:29px;margin-bottom:9px}
+.planning-optional-overview>p{font-size:14px;color:var(--muted)}
+.planning-archive-note{border-left:3px solid #a4ad9b;background:var(--sage);padding:14px 17px;font-size:14px;line-height:1.65;margin-bottom:22px}
+.planning-task-group{margin-top:26px}
+.planning-task-group>h3{font-family:var(--sans);font-size:13px;line-height:1.5;font-weight:700;color:var(--muted);margin-bottom:10px}
+.planning-task-list{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:hidden}
+.planning-task-list>li+li{border-top:1px solid var(--line)}
+.planning-task-list a{display:flex;align-items:center;gap:15px;padding:15px 18px;min-height:70px}
+.planning-task-list a:hover{background:#f1f2e9}
+.planning-task-text{display:grid;gap:4px;flex:1;min-width:0}
+.planning-task-text strong{font-size:15px;font-weight:650;line-height:1.4;color:var(--ink)}
+.planning-task-text>span{font-size:12px;color:var(--muted);line-height:1.5}
+.planning-task-arrow{color:var(--terra);font-size:20px;flex:none}
+.planning-page .route-map{margin-top:0;min-width:0}
+.planning-content .route-map+ .planning-info-block{margin-top:24px}
+@media(min-width:800px){.planning-overview{max-width:850px}.planning-heading{margin-bottom:26px}.planning-tabs{max-width:660px}}
+@media(max-width:600px){.planning-page{padding-top:16px}.planning-heading{gap:11px;margin-bottom:18px}.planning-heading h1{font-size:30px}.planning-tabs{gap:3px;padding:4px;margin-bottom:22px}.planning-tabs a{font-size:13px;padding-inline:4px}.planning-timeline>li{grid-template-columns:1fr;gap:7px;padding:17px 0}.planning-time{font-size:12px}.planning-timeline h3{font-size:16px}.planning-info-cards,.planning-cost-grid,.planning-photos{grid-template-columns:1fr}.planning-booking{padding:17px}.planning-info-block{margin-top:24px;padding-top:22px}.planning-task-list a{padding:14px}.planning-task-text strong{font-size:14px}.planning-empty{padding:18px}.planning-content>h2{font-size:25px}}
+@media(max-width:360px){.planning-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.planning-tabs a{font-size:14px}.planning-heading h1{font-size:28px}.planning-facts>div,.planning-costs>div{grid-template-columns:1fr;gap:3px}.planning-cost-grid .planning-facts>div{grid-template-columns:1fr;gap:3px}}

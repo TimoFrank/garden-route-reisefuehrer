@@ -46,6 +46,7 @@
 .route-map__touch-hint{display:none;margin:0;padding:9px 22px 0;color:var(--muted,#60706a);font-size:11px;line-height:1.5}
 .route-map--touch .route-map__touch-hint{display:block}
 .route-map__details{padding:17px 22px 0;border-top:1px solid var(--line,#dfdfd5)}
+.route-map--overview-only .route-map__details{padding-bottom:15px}
 .route-map__summary{display:flex;justify-content:space-between;align-items:center;gap:13px 18px;flex-wrap:wrap;padding-bottom:15px}
 .route-map__summary>div:not(.route-map__navigation-group){min-width:0;flex:1 1 220px}
 .route-map__summary h3{font-size:22px;line-height:1.23;margin:0 0 7px;letter-spacing:-.3px;overflow-wrap:anywhere}
@@ -61,7 +62,10 @@
 .route-map__disclosure summary{position:relative;min-height:48px;padding:14px 20px 14px 0;font-size:14px;line-height:1.45;font-weight:650;color:var(--ink,#203b36);cursor:pointer}
 .route-map__disclosure summary span{font-size:11px;font-weight:400;color:var(--muted,#60706a);margin-left:9px;white-space:nowrap}
 .route-map__disclosure[open]{padding-bottom:17px}
-.route-map__disclosure .route-map__description{font-size:13px;line-height:1.6;color:var(--muted,#60706a);margin:3px 0 12px}
+.route-map__disclosure .route-map__description,.route-map__plain-details .route-map__description{font-size:13px;line-height:1.6;color:var(--muted,#60706a);margin:3px 0 12px}
+.route-map__plain-details{border-top:1px solid var(--line,#dfdfd5);padding:14px 0 17px}
+.route-map__plain-details h3{margin:0 0 12px;font-size:14px;line-height:1.45;font-weight:650;color:var(--ink,#203b36)}
+.route-map__plain-details h3 span{display:block;margin-top:3px;font-size:11px;font-weight:400;color:var(--muted,#60706a)}
 .route-map__stops{display:grid;gap:9px;padding:0;margin:0;list-style:none}
 .route-map__stops li{display:flex;gap:9px;align-items:baseline;font-size:13px;line-height:1.55;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .route-map__stop-number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:#f6e5d8;color:var(--terra,#a94628);font-size:11px;font-weight:750}
