@@ -1,0 +1,85 @@
+.day-plan{margin-top:36px;min-width:0;font-size:16px}
+.day-plan *{min-width:0}
+.day-plan-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:18px}
+.day-plan-heading h2{font-size:clamp(33px,3.4vw,46px);letter-spacing:-1px;max-width:24ch}
+.day-plan-eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);margin:0 0 9px}
+.day-plan-subtitle{font-size:17px;line-height:1.55;color:var(--muted);max-width:75ch;margin-top:12px}
+.day-plan-status{display:inline-flex;align-items:center;align-self:flex-start;flex:none;padding:5px 9px;border-radius:6px;background:var(--sage);color:#385d45;font-size:12px;font-weight:700;line-height:1.4}
+.day-plan-status-pending{background:#f9e9d8;color:#885020}
+.day-plan-notice{padding:16px 19px;border-left:3px solid var(--terra);border-radius:0 8px 8px 0;background:#f5eee2;color:#6c553e;font-size:15px;line-height:1.6;margin-bottom:22px;max-width:100%;overflow-wrap:anywhere}
+.day-plan-hero,.day-plan-photo{margin:0;border-radius:13px;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+.day-plan-hero{margin-bottom:24px}
+.day-plan-hero img{display:block;width:100%;height:clamp(220px,32vw,410px);object-fit:cover;object-position:center 54%;background:var(--sage)}
+.day-plan-hero figcaption,.day-plan-photo figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 18px;padding:0 15px;font-size:13px;color:var(--muted)}
+.day-plan-hero figcaption>span,.day-plan-photo figcaption>span{padding:10px 0}
+.day-plan-hero figcaption a,.day-plan-photo figcaption a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.day-plan-hero figcaption small,.day-plan-photo figcaption small{font-size:13px;padding:12px 0}
+.day-plan-section{padding:26px;border:1px solid var(--line);border-radius:13px;background:var(--white)}
+.day-plan-section h3,.day-plan-gallery-section>h3{font-size:29px;letter-spacing:-.5px;line-height:1.2}
+.day-plan-section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px}
+.day-plan-text{font-size:15px;line-height:1.65;color:var(--muted);max-width:86ch}
+.day-plan-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.day-plan-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;max-width:100%;font-size:14px;font-weight:650;color:var(--terra);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.day-plan-link>span{flex:none}
+.day-plan-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;max-width:100%;padding:10px 16px;border-radius:7px;background:var(--ink);color:white;font-size:14px;font-weight:650;text-align:center;line-height:1.5}
+.day-plan-button:hover{background:#35554d}
+.day-plan-route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:20px 0 0}
+.day-plan-route-list li{padding:12px 15px;background:#f4f5ec;border-radius:8px;border:1px solid #e1e5da}
+.day-plan-route-list p{font-size:14px;line-height:1.55;color:var(--muted);padding-bottom:4px}
+.day-plan-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.day-plan-sidebar{display:grid;gap:24px}
+.day-plan-time-note{font-size:13px;margin-top:9px}
+.day-plan-timeline{list-style:none;margin:24px 0 0;padding:0}
+.day-plan-timeline>li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:17px;position:relative;padding:0 0 25px}
+.day-plan-timeline>li:last-child{padding-bottom:0}
+.day-plan-time{font-size:14px;font-weight:700;line-height:1.55;font-variant-numeric:tabular-nums;color:var(--terra);overflow-wrap:break-word;padding-top:1px}
+.day-plan-timeline-content{padding-left:18px;border-left:2px solid #e2e7da;position:relative}
+.day-plan-timeline-content:before{content:"";position:absolute;left:-5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--white)}
+.day-plan-item-heading{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.day-plan-item-heading h4,.day-plan-booking-list h4{font-family:var(--sans);font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);margin:0}
+.day-plan-timeline-content>p,.day-plan-booking-list p{font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.day-plan-timeline-content .day-plan-links{margin-top:7px}
+.day-plan-bookings{border-color:#e7d3bb;background:#fffcf5}
+.day-plan-booking-list{list-style:none;padding:0;margin:21px 0 0;display:grid;gap:22px}
+.day-plan-booking-list>li+li{padding-top:21px;border-top:1px solid #e9dfce}
+.day-plan-booking-list .day-plan-status{margin-bottom:9px}
+.day-plan-booking-list h4{margin-bottom:8px}
+.day-plan-booking-list .day-plan-links{margin-top:7px}
+.day-plan-costs dl{padding:0;margin:20px 0 0}
+.day-plan-costs dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.day-plan-costs dt{font-size:15px;font-weight:600}
+.day-plan-costs dt>span{display:block;font-size:13px;font-weight:400;line-height:1.5;color:var(--muted);margin-top:5px}
+.day-plan-costs dd{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink);margin:0;text-align:right;max-width:14ch;overflow-wrap:break-word}
+.day-plan-cost-note{font-size:13px;margin-top:15px}
+.day-plan-gallery-section{margin-top:30px}
+.day-plan-gallery-section>h3{margin-bottom:18px}
+.day-plan-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.day-plan-photo img{display:block;width:100%;height:240px;object-fit:cover;background:var(--sage)}
+.day-plan-photo figcaption{display:block}
+.day-plan-photo figcaption>span{display:block;font-size:15px;color:var(--text);padding:14px 0 0}
+.day-plan-photo figcaption a{font-size:13px}
+.day-plan-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.day-plan-bullets{padding-left:20px;margin:18px 0 0;display:grid;gap:11px;font-size:15px;line-height:1.65;color:var(--muted)}
+.day-plan-bullets li::marker{color:var(--terra)}
+.day-plan-sources{margin-top:27px;padding-top:20px;border-top:1px solid var(--line)}
+.day-plan-sources h3{font-size:22px;margin-bottom:8px}
+.day-plan-sources p{font-size:13px;color:var(--muted);margin-bottom:5px}
+.day-plan-sources .day-plan-link{font-size:13px}
+.day-plan-summary{padding:18px;border:1px solid #ccd8c7;border-radius:10px;background:#f4f7ee}
+.day-plan-summary>h3{font-size:25px;line-height:1.2;margin:10px 0}
+.day-plan-summary>p{font-size:14px;line-height:1.6;color:var(--muted);margin-top:10px}
+.day-plan-summary .day-plan-summary-note{font-size:13px}
+.day-plan-summary-booking{margin-top:17px;padding-top:15px;border-top:1px solid #d5dfce}
+.day-plan-summary-booking>.day-plan-status{margin-bottom:8px}
+.day-plan-summary-booking>strong{display:block;font-size:14px;line-height:1.5}
+.day-plan-stage-links{display:grid;gap:12px;margin:22px 0;min-width:0}
+.day-plan-stage-link{display:flex;align-items:center;gap:17px;min-height:76px;border:1px solid #cdd8c5;border-radius:10px;padding:17px 20px;background:#f1f5e9}
+.day-plan-stage-link:hover{border-color:var(--terra)}
+.day-plan-stage-date{flex:0 0 105px;font-size:14px;font-weight:700;color:var(--terra)}
+.day-plan-stage-link>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.day-plan-stage-link strong{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2;color:var(--ink)}
+.day-plan-stage-link>span:nth-child(2)>span{display:block;margin-top:5px;font-size:13px;line-height:1.5;color:var(--muted)}
+.day-plan-stage-arrow{flex:none;color:var(--terra);font-size:22px}
+@media(max-width:1000px){.day-plan-columns{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}.day-plan-section{padding:22px}.day-plan-timeline>li{grid-template-columns:78px minmax(0,1fr);gap:12px}.day-plan-route-list{grid-template-columns:repeat(2,minmax(0,1fr))}.day-plan-section-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.day-plan-columns{grid-template-columns:1fr}.day-plan-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.day-plan-timeline>li{grid-template-columns:112px minmax(0,1fr);gap:18px}.day-plan-route-list{grid-template-columns:repeat(3,minmax(0,1fr))}.day-plan-info-grid{gap:18px}.day-plan-hero img{height:290px}}
+@media(max-width:570px){.day-plan{margin-top:28px}.day-plan-heading{gap:13px;flex-direction:column;margin-bottom:16px}.day-plan-heading h2{font-size:35px;letter-spacing:-.6px}.day-plan-subtitle{font-size:16px}.day-plan-eyebrow{font-size:11px}.day-plan-notice{font-size:14px;padding:14px 15px}.day-plan-hero img{height:230px}.day-plan-section{padding:20px 17px}.day-plan-section h3,.day-plan-gallery-section>h3{font-size:27px}.day-plan-route-list{grid-template-columns:1fr;gap:11px;margin-top:16px}.day-plan-route-list li{padding:9px 13px}.day-plan-button{width:100%}.day-plan-section-heading{align-items:stretch}.day-plan-columns,.day-plan-info-grid{gap:18px;margin-top:18px}.day-plan-sidebar,.day-plan-info-grid{grid-template-columns:1fr}.day-plan-timeline>li{grid-template-columns:1fr;gap:7px;padding-bottom:23px}.day-plan-time{padding-left:19px}.day-plan-item-heading h4,.day-plan-booking-list h4{font-size:16px}.day-plan-timeline-content>p,.day-plan-booking-list p{font-size:14px}.day-plan-timeline-content{padding-left:17px}.day-plan-item-heading{gap:7px}.day-plan-link{font-size:14px}.day-plan-gallery{gap:16px}.day-plan-photo img{height:220px}.day-plan-info-grid{margin-top:18px}.day-plan-stage-link{padding:16px;gap:11px;flex-wrap:wrap}.day-plan-stage-date{flex-basis:100%;font-size:13px}.day-plan-stage-link strong{font-size:23px}.day-plan-stage-link>span:nth-child(2){flex-basis:calc(100% - 34px)}.day-plan-costs dl>div{gap:10px}.day-plan-costs dd{font-size:16px;max-width:12ch}}
